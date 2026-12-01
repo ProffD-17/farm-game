@@ -12,7 +12,7 @@ Players.PlayerAdded:Connect(function(player)
 
     -- give player checkpoint value with their last checkpoint or 0 if they have no checkpoint
     local checkpoint = Instance.new("IntValue")
-    checkpoint.Name = "Checkpoint"
+    checkpoint.Name = "checkpoint"
     checkpoint.Parent = player
     if success then
         checkpoint.Value = data or 0
@@ -25,7 +25,7 @@ end)
 -- a fuction to save the players checkpoint to the data store
 local function saveCheckpoint(player)
     -- check the players checkpoint value
-    local checkpoint = player:FindFirstChild("Checkpoint")
+    local checkpoint = player:FindFirstChild("checkpoint")
     if not checkpoint then
         return
     end
