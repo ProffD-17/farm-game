@@ -1,5 +1,17 @@
 local Players = game:GetService("Players")
 
+
+local function teleportToLastCheckpoint(humanoidRootPart)
+	local checkpoint = playerCheckpoint[Players:GetPlayerFromCharacter(humanoidRootPart.Parent).UserId]
+	if not checkpoint then
+		checkpoint = game.Workspace.SpawnLocation
+	end
+	local checkPointCFrame = checkpoint.CFrame
+	local heightOffset = Vector3.new(0, 10, 0)
+	humanoidRootPart.CFrame = checkPointCFrame + heightOffset
+end
+
+
 local function startGame()
 	local baseplate = game.Workspace.Baseplate
 	baseplate:Destroy()
@@ -13,12 +25,13 @@ local function startGame()
 		local humanoidRootPart = partParent:FindFirstChild("HumanoidRootPart")
 		local player = Players:GetPlayerFromCharacter(partParent)
 		if player and humanoidRootPart and humanoid and humanoid.Health > 0 then
-			local spawnCFrame = game.Workspace.SpawnLocation.CFrame
-			local heightOffset = Vector3.new(0, 10, 0)
-			humanoidRootPart.CFrame = spawnCFrame + heightOffset
+			teleportToLastCheckpoint(humanoidRootPart)
 		end
 	end)
 end
+
+
+
 
 startGame()
 
@@ -29,7 +42,6 @@ local function startLasers()
 		laser.Touched:Connect(function(partTouched)
 			local partParent = partTouched.Parent
 			local humanoid = partParent:FindFirstChild("Humanoid")
-			local humanoidRootPart = partParent:FindFirstChild("HumanoidRootPart")
 			if humanoid and humanoid.Health > 0 then
 				humanoid.Health = 0
 			end
@@ -73,3 +85,22 @@ local function startMovingPlatforms()
 end
 
 startMovingPlatforms()
+
+playerCheckpoint = {}
+
+local function startCheckpoints()
+	local checkpoints = game.Workspace.Checkpoints:GetChildren()
+	for _, checkpoint in ipairs(checkpoints) do
+		checkpoint.Touched:Connect(function(partTouched)
+			local partParent = partTouched.Parent
+			local humanoid = partParent:FindFirstChild("Humanoid")
+			local humanoidRootPart = partParent:FindFirstChild("HumanoidRootPart")
+			local player = Players:GetPlayerFromCharacter(partParent)
+			if player and humanoidRootPart and humanoid and humanoid.Health > 0 then
+				playerCheckpoint[player.UserId] = checkpoint
+			end
+		end)
+	end
+end
+
+startCheckpoints()
