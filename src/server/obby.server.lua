@@ -2,11 +2,24 @@ local Players = game:GetService("Players")
 
 
 local function teleportToLastCheckpoint(humanoidRootPart)
-	local checkpoint = playerCheckpoint[Players:GetPlayerFromCharacter(humanoidRootPart.Parent).UserId]
-	if not checkpoint then
-		checkpoint = game.Workspace.SpawnLocation
+	-- get players checkpoint number
+	local player = Players:GetPlayerFromCharacter(humanoidRootPart.Parent)
+	local CheckpointNumber = player:FindFirstChild("Checkpoint").Value
+	-- set to spawn if no checkpoint number is found
+	if not CheckpointNumber then
+		CheckpointNumber = 0
 	end
-	local checkPointCFrame = checkpoint.CFrame
+	-- find checkpoint with matching checkpoint number and teleport player to it
+	local checkpoints = game.Workspace.Checkpoints:GetChildren()
+	for _, checkpoint in ipairs(checkpoints) do
+		if checkpoint:GetAttribute("CheckpointNumber") == CheckpointNumber then
+			local checkPointCFrame = checkpoint.CFrame
+			local heightOffset = Vector3.new(0, 10, 0)
+			humanoidRootPart.CFrame = checkPointCFrame + heightOffset
+			return
+		end
+	end
+	local checkPointCFrame = game.Workspace.SpawnLocation.CFrame
 	local heightOffset = Vector3.new(0, 10, 0)
 	humanoidRootPart.CFrame = checkPointCFrame + heightOffset
 end
@@ -86,8 +99,6 @@ end
 
 startMovingPlatforms()
 
-playerCheckpoint = {}
-
 local function startCheckpoints()
 	local checkpoints = game.Workspace.Checkpoints:GetChildren()
 	for _, checkpoint in ipairs(checkpoints) do
@@ -97,7 +108,7 @@ local function startCheckpoints()
 			local humanoidRootPart = partParent:FindFirstChild("HumanoidRootPart")
 			local player = Players:GetPlayerFromCharacter(partParent)
 			if player and humanoidRootPart and humanoid and humanoid.Health > 0 then
-				playerCheckpoint[player.UserId] = checkpoint
+				player.Checkpoint.Value = checkpoint:GetAttribute("checkpointNumber")
 			end
 		end)
 	end
