@@ -59,7 +59,7 @@ local function startGame()
 	
 	local teleportPart = game.Workspace.TeleportPart
 	teleportPart.CanCollide = false
-	teleportPart.Transparency = 0.1
+	teleportPart.Transparency = 0.75
 	teleportPart.Touched:Connect(function(partTouched)
 		local partParent = partTouched.Parent
 		local humanoid = partParent:FindFirstChild(("Humanoid"))
@@ -148,20 +148,22 @@ local function startDisappearingPlatforms()
 					local disappeared = {Transparency = 1}
 					local disappearTween = TweenService:Create(platform, tweenInfo, disappeared)
 					local function disappear()
+						print("disappearing")
 						disappearTween:Play()
 						disappearTween.Completed:Wait()
-						print("finished tween")
 						platform.CanCollide = false
+						print("disappeared")
 					end
 					local disappearingDelay = platform:FindFirstChild("disappearingDelay").Value or 3
 					local function reappear()
 						platform.CanCollide = true
 						platform.Transparency = 0
+						print("reappeared")
+						debounce = false
 					end
 					disappear()
 					task.delay(disappearingDelay, reappear)
 				end
-				debounce = false
 			end)
 		end
 
