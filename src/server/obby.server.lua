@@ -13,7 +13,6 @@ local function teleportToLastCheckpoint(player)
 	else
 		checkpointNumber = checkpointNumber.Value
 	end
-	print(checkpointNumber)
 	-- find checkpoint with matching checkpoint number and teleport player to it
 	local checkpoints = game.Workspace.Checkpoints:GetChildren()
 	for _, checkpoint in ipairs(checkpoints) do
