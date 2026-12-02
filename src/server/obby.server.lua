@@ -5,18 +5,19 @@ local function teleportToLastCheckpoint(player)
 	-- get players checkpoint number
 	local character = player.Character or player.CharacterAdded:Wait()
 	local humanoidRootPart = character:WaitForChild("HumanoidRootPart")
-	local CheckpointNumber = player:FindFirstChild("checkpoint")
+	local checkpointNumber = player:FindFirstChild("checkpoint")
 	
 	-- set to spawn if no checkpoint number is found
-	if not CheckpointNumber then
-		CheckpointNumber = 0
+	if not checkpointNumber then
+		checkpointNumber = 0
 	else
-		CheckpointNumber = CheckpointNumber.Value
+		checkpointNumber = checkpointNumber.Value
 	end
+	print(checkpointNumber)
 	-- find checkpoint with matching checkpoint number and teleport player to it
 	local checkpoints = game.Workspace.Checkpoints:GetChildren()
 	for _, checkpoint in ipairs(checkpoints) do
-		if checkpoint:FindFirstChild("checkpointNumber").Value == CheckpointNumber then
+		if checkpoint:FindFirstChild("checkpointNumber").Value == checkpointNumber then
 			local checkPointCFrame = checkpoint.CFrame
 			local heightOffset = Vector3.new(0, 10, 0)
 			humanoidRootPart.CFrame = checkPointCFrame + heightOffset
@@ -123,7 +124,7 @@ startMovingPlatforms()
 
 
 local teleportToLastCheckpointEvent = game.ReplicatedStorage.Shared:WaitForChild("teleportPlayerToLastCheckpoint")
-teleportToLastCheckpointEvent.OnServerInvoke = function(player)
+teleportToLastCheckpointEvent.OnServerEvent:Connect(function(player)
 	teleportToLastCheckpoint(player)
-end
+end)
 
