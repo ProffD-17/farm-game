@@ -39,7 +39,7 @@ local function startCheckpointListeners()
 			local humanoid = partParent:FindFirstChild("Humanoid")
 			local humanoidRootPart = partParent:FindFirstChild("HumanoidRootPart")
 			local player = Players:GetPlayerFromCharacter(partParent)
-			if player and humanoidRootPart and humanoid and humanoid.Health > 0 then
+			if player and humanoidRootPart and humanoid and humanoid.Health > 0 and checkpoint:FindFirstChild("checkpointNumber").Value > player.checkpoint.Value then
 				player.checkpoint.Value = checkpoint:FindFirstChild("checkpointNumber").Value
 			end
 		end)
