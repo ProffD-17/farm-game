@@ -1,9 +1,10 @@
 local Players = game:GetService("Players")
 
 
-local function teleportToLastCheckpoint(humanoidRootPart)
+local function teleportToLastCheckpoint(player)
 	-- get players checkpoint number
-	local player = Players:GetPlayerFromCharacter(humanoidRootPart.Parent)
+	local character = player.Character or player.CharacterAdded:Wait()
+	local humanoidRootPart = character:WaitForChild("HumanoidRootPart")
 	local CheckpointNumber = player:FindFirstChild("checkpoint")
 	
 	-- set to spawn if no checkpoint number is found
@@ -12,7 +13,6 @@ local function teleportToLastCheckpoint(humanoidRootPart)
 	else
 		CheckpointNumber = CheckpointNumber.Value
 	end
-	print("Checkpoint Number: " .. CheckpointNumber)
 	-- find checkpoint with matching checkpoint number and teleport player to it
 	local checkpoints = game.Workspace.Checkpoints:GetChildren()
 	for _, checkpoint in ipairs(checkpoints) do
@@ -49,10 +49,7 @@ startCheckpointListeners()
 
 -- send user to last checkpoint when they join
 Players.PlayerAdded:Connect(function(player)
-	player.CharacterAdded:Connect(function(character)
-		local humanoidRootPart = character:WaitForChild("HumanoidRootPart")
-		teleportToLastCheckpoint(humanoidRootPart)
-	end)
+	teleportToLastCheckpoint(player)
 end)
 
 
@@ -69,16 +66,10 @@ local function startGame()
 		local humanoidRootPart = partParent:FindFirstChild("HumanoidRootPart")
 		local player = Players:GetPlayerFromCharacter(partParent)
 		if player and humanoidRootPart and humanoid and humanoid.Health > 0 then
-			teleportToLastCheckpoint(humanoidRootPart)
+			teleportToLastCheckpoint(player)
 		end
 	end)
-
-	teleportToLastCheckpoint(game.Players.LocalPlayer.Character:FindFirstChild("HumanoidRootPart"))
 end
-
-
-
-
 startGame()
 
 
@@ -94,7 +85,6 @@ local function startLasers()
 		end)
 	end
 end
-
 startLasers()
 
 
@@ -129,6 +119,11 @@ local function startMovingPlatforms()
 		end
     end
 end
-
 startMovingPlatforms()
+
+
+local teleportToLastCheckpointEvent = game.ReplicatedStorage.Shared:WaitForChild("teleportPlayerToLastCheckpoint")
+teleportToLastCheckpointEvent.OnServerInvoke = function(player)
+	teleportToLastCheckpoint(player)
+end
 
