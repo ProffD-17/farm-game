@@ -1,4 +1,5 @@
 local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
 
 
 local function teleportToLastCheckpoint(player)
@@ -83,6 +84,15 @@ local function startLasers()
 				humanoid.Health = 0
 			end
 		end)
+		local moving = laser:FindFirstChild("moving").Value or false
+		if moving then
+			local startPosition = laser.Position
+			local endPosition = laser:FindFirstChild("endPosition").Value
+			local moveTime = laser:FindFirstChild("movementTime").Value or 3
+			local moveLaserTweenInfo = TweenInfo.new(moveTime, Enum.EasingStyle.Linear, Enum.EasingDirection.InOut, -1, true, 0)
+			local moveLaserTween = TweenService:Create(laser, moveLaserTweenInfo, {Position = endPosition})
+			moveLaserTween:Play()
+		end	
 	end
 end
 startLasers()
