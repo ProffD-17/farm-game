@@ -1,31 +1,7 @@
 local Players = game:GetService("Players")
 local TweenService = game:GetService("TweenService")
 
-
-local function teleportToLastCheckpoint(player)
-	-- get players checkpoint number
-	local character = player.Character or player.CharacterAdded:Wait()
-	local humanoidRootPart = character:WaitForChild("HumanoidRootPart")
-	local leaderstats = player:WaitForChild("leaderstats")
-	-- set to spawn if no checkpoint number is found
-	local checkpointNumber = leaderstats:WaitForChild("checkpoint").Value or 0
-	-- find checkpoint with matching checkpoint number and teleport player to it
-	local checkpointsFolder = game.Workspace:WaitForChild("Checkpoints")
-	for _, checkpoint in ipairs(checkpointsFolder:GetChildren()) do
-		-- make sure all childern are loaded
-		checkpointsFolder:WaitForChild(checkpoint.Name)
-		if checkpoint:WaitForChild("checkpointNumber").Value == checkpointNumber then
-			local checkPointCFrame = checkpoint.CFrame
-			local heightOffset = Vector3.new(0, 10, 0)
-			humanoidRootPart.CFrame = checkPointCFrame + heightOffset
-			return
-		end
-	end
-	print("no matching checkpoints")
-	local checkPointCFrame = game.Workspace.SpawnLocation.CFrame
-	local heightOffset = Vector3.new(0, 10, 0)
-	humanoidRootPart.CFrame = checkPointCFrame + heightOffset
-end
+local Functions = require(game.ServerScriptService.Server.Modules.Functions)
 
 
 -- update players checkpoint value when they touch a checkpoint
@@ -48,7 +24,7 @@ startCheckpointListeners()
 
 -- send user to last checkpoint when they join
 Players.PlayerAdded:Connect(function(player)
-	teleportToLastCheckpoint(player)
+	Functions.teleportToLastCheckpoint(player)
 end)
 
 
@@ -65,7 +41,7 @@ local function startGame()
 		local humanoidRootPart = partParent:FindFirstChild("HumanoidRootPart")
 		local player = Players:GetPlayerFromCharacter(partParent)
 		if player and humanoidRootPart and humanoid and humanoid.Health > 0 then
-			teleportToLastCheckpoint(player)
+			Functions.teleportToLastCheckpoint(player)
 		end
 	end)
 end
@@ -129,7 +105,7 @@ startMovingPlatforms()
 
 local teleportToLastCheckpointEvent = game.ReplicatedStorage.Shared:WaitForChild("teleportPlayerToLastCheckpoint")
 teleportToLastCheckpointEvent.OnServerEvent:Connect(function(player)
-	teleportToLastCheckpoint(player)
+	Functions.teleportToLastCheckpoint(player)
 end)
 
 

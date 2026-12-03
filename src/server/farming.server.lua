@@ -2,7 +2,7 @@ local workspace = game:WaitForChild("Workspace")
 local DataStoreService = game:GetService("DataStoreService")
 local seedCountStore = DataStoreService:GetDataStore("SeedCountStore")
 local Players = game:GetService("Players")
-
+local Functions = require(game.ServerScriptService.Server.Modules.Functions)
 
 -- give a player a int value with thier seed count
 local function giveSeedCount(player)
@@ -10,9 +10,14 @@ local function giveSeedCount(player)
     local seedCount = Instance.new("IntValue")
     seedCount.Name = "seedCount"
     seedCount.Parent = leaderstats
-    seedCount.Value = pcall(function()
+    local success, seedCountFromDatastore = pcall(function()
         return seedCountStore:GetAsync(player.UserId)
-    end) or 0
+    end)
+    if (not success) or (not seedCountFromDatastore) then
+        seedCount.Value = 0
+    else
+        seedCount.Value = seedCountFromDatastore
+    end
 end
 
 -- give player thier seed cont when they join
@@ -20,7 +25,8 @@ Players.PlayerAdded:Connect(giveSeedCount)
 
 -- save players seed count to datastore
 local function saveSeedCount(player)
-    local seedCount = player:FindFirstChild("seedCount")
+    local leaderstats = player:WaitForChild("leaderstats")
+    local seedCount = leaderstats:FindFirstChild("seedCount")
     if not seedCount then
         giveSeedCount(player)
         return
@@ -45,7 +51,7 @@ plusSeed.Touched:Connect(function(hit)
         local hitParent = hit.Parent
         local humanoid = hitParent:FindFirstChild("Humanoid")
         if not humanoid then return end
-        if humanoid.Health > 0 then
+        if not (humanoid.Health > 0) then
             debounce = false
             return
         end
@@ -58,6 +64,7 @@ plusSeed.Touched:Connect(function(hit)
         end
         playerSeedCount += 1
         saveSeedCount(player)
+        Functions.teleportToLastCheckpoint(player)
         debounce = false
     end
 end)
