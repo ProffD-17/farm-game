@@ -6,11 +6,10 @@ function Functions.teleportToLastCheckpoint(player)
 	local humanoidRootPart = character:WaitForChild("HumanoidRootPart")
 	local leaderstats = player:WaitForChild("leaderstats")
 	-- set to spawn if no checkpoint number is found
-	local checkpoint = leaderstats:WaitForChild("checkpoint")
-	local checkpointNumber = checkpoint and checkpoint.Value or 0
+	local checkpointNumberCounter = leaderstats:WaitForChild("checkpoint")
+	local checkpointNumber = checkpointNumberCounter and checkpointNumberCounter.Value or 0
 	-- find checkpoint with matching checkpoint number and teleport player to it
 	local checkpointsFolder = game.Workspace:WaitForChild("Checkpoints")
-    print("players checkpoint: " .. checkpointNumber)
 	for _, checkpoint in ipairs(checkpointsFolder:GetChildren()) do
 		-- make sure all childern are loaded
 		checkpointsFolder:WaitForChild(checkpoint.Name)
@@ -20,8 +19,6 @@ function Functions.teleportToLastCheckpoint(player)
 			humanoidRootPart.CFrame = checkPointCFrame + heightOffset
 			return
 		end
-		print("checkpoint number" .. checkpoint:FindFirstChild("checkpointNumber").Value)
-		print("no match")
 	end
 	print("no matching checkpoints")
 	local checkPointCFrame = game.Workspace.SpawnLocation.CFrame
