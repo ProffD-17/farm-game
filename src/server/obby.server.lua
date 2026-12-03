@@ -6,7 +6,7 @@ local function teleportToLastCheckpoint(player)
 	-- get players checkpoint number
 	local character = player.Character or player.CharacterAdded:Wait()
 	local humanoidRootPart = character:WaitForChild("HumanoidRootPart")
-	local checkpointNumber = player:FindFirstChild("checkpoint")
+	local checkpointNumber = player.leaderstats:FindFirstChild("checkpoint")
 	
 	-- set to spawn if no checkpoint number is found
 	if not checkpointNumber then
@@ -39,8 +39,8 @@ local function startCheckpointListeners()
 			local humanoid = partParent:FindFirstChild("Humanoid")
 			local humanoidRootPart = partParent:FindFirstChild("HumanoidRootPart")
 			local player = Players:GetPlayerFromCharacter(partParent)
-			if player and humanoidRootPart and humanoid and humanoid.Health > 0 and checkpoint:FindFirstChild("checkpointNumber").Value > player.checkpoint.Value then
-				player.checkpoint.Value = checkpoint:FindFirstChild("checkpointNumber").Value
+			if player and humanoidRootPart and humanoid and humanoid.Health > 0 and checkpoint:FindFirstChild("checkpointNumber").Value > player.leaderstats.checkpoint.Value then
+				player.leaderstats.checkpoint.Value = checkpoint:FindFirstChild("checkpointNumber").Value
 			end
 		end)
 	end
@@ -86,7 +86,6 @@ local function startLasers()
 		end)
 		local moving = laser:FindFirstChild("moving").Value or false
 		if moving then
-			local startPosition = laser.Position
 			local endPosition = laser:FindFirstChild("endPosition").Value
 			local moveTime = laser:FindFirstChild("movementTime").Value or 3
 			local moveLaserTweenInfo = TweenInfo.new(moveTime, Enum.EasingStyle.Linear, Enum.EasingDirection.InOut, -1, true, 0)
