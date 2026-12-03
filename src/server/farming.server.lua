@@ -1,5 +1,4 @@
-workspace = game:WaitForChild("Workspace")
-local plusSeed = workspace:WaitForChild("plusSeed")
+local workspace = game:WaitForChild("Workspace")
 local DataStoreService = game:GetService("DataStoreService")
 local seedCountStore = DataStoreService:GetDataStore("SeedCountStore")
 local Players = game:GetService("Players")
@@ -36,28 +35,30 @@ local function saveSeedCount(player)
 end
 
 -- give player + 1 seed when they touch seed at the end of obby
+local plusSeed = workspace:WaitForChild("plusSeed")
 local debounce = false
-plusSeed.AncestryChanged:Connect(function(hit)
+plusSeed.Touched:Connect(function(hit)
+    print("hit pre debounce")
     if not debounce then
+        print("hit seed and function running")
         debounce = true
         local hitParent = hit.Parent
-        local humanoid = hitParent.Character:FindFirstChild("Humanoid")
-        if humanoid then
-            if not humanoid:FindFirstChild("HumanoidRootPart").Health > 0 then
-                debounce = false
-                return
-            end
-            local player = game.Players:GetPlayerFromCharacter(hitParent)
-            local playerSeedCount = player:FindFirstChild("seedCount")
-            if not playerSeedCount then
-                giveSeedCount(player)
-                debounce = false
-                return
-            end
-            playerSeedCount += 1
-            saveSeedCount(player)
+        local humanoid = hitParent:FindFirstChild("Humanoid")
+        if not humanoid then return end
+        if humanoid.Health > 0 then
             debounce = false
+            return
         end
+        local player = game.Players:GetPlayerFromCharacter(hitParent)
+        local playerSeedCount = player:FindFirstChild("seedCount")
+        if not playerSeedCount then
+            giveSeedCount(player)
+            debounce = false
+            return
+        end
+        playerSeedCount += 1
+        saveSeedCount(player)
+        debounce = false
     end
 end)
 
