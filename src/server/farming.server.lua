@@ -59,7 +59,6 @@ plusSeed.Touched:Connect(function(hit)
     
     -- dont do function if it is currently running
     if functionActive then return end
-    print("giving seed")
     -- set status of function to running
     functionActive = true
     -- check it is and alive player that hit the seed
@@ -67,10 +66,8 @@ plusSeed.Touched:Connect(function(hit)
     local humanoid = hitParent:FindFirstChild("Humanoid")
     if (not humanoid) or (not (humanoid.Health > 0)) then
         functionActive = false
-        print("not human")
         return
     end
-    print("human verified")
     -- get players seed count
     local player = game.Players:GetPlayerFromCharacter(hitParent)
     local leaderstats = player:FindFirstChild("leaderstats")
@@ -83,12 +80,11 @@ plusSeed.Touched:Connect(function(hit)
     end
     -- increment it
     playerSeedCount.Value += 1
-    print("seeds: ", playerSeedCount.Value)
     saveSeedCount(player)
     -- should teleport to spawn and seed should have like a 10s cooldown
 
     Functions.resetProgress(player)
-    print("updated and tped")
+    local checkpoint = leaderstats:FindFirstChild("checkpoint")
     functionActive = false
 end)
 
