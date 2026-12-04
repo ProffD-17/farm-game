@@ -43,13 +43,20 @@ local function saveSeedCount(player)
     end
 end
 
+
+
+
 -- give player + 1 seed when they touch seed at the end of obby
+
+-- store players that have touched the seed in the last 10 secs and therefore are on cooldown
+
 -- get seed object
 local workspace = game:WaitForChild("Workspace")
 local plusSeed = workspace:WaitForChild("plusSeed")
 -- functionActive so they only trigger it one time when they touch it
 local functionActive = false
 plusSeed.Touched:Connect(function(hit)
+    
     -- dont do function if it is currently running
     if functionActive then return end
     print("giving seed")

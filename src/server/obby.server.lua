@@ -37,6 +37,7 @@ local function startCheckpointListeners()
 			local player = Players:GetPlayerFromCharacter(partParent)
 			if player and humanoidRootPart and humanoid and humanoid.Health > 0 and checkpoint:FindFirstChild("checkpointNumber").Value > player.leaderstats.checkpoint.Value then
 				player.leaderstats.checkpoint.Value = checkpoint:FindFirstChild("checkpointNumber").Value
+				print("updated checkpoint because of touch")
 			end
 		end)
 	end
