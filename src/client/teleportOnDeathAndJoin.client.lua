@@ -8,13 +8,18 @@ teleportToLastCheckpoint:FireServer()
 local Players = game:GetService("Players")
 local player = Players.LocalPlayer
 local function listenForDeath(character)
+    print("listening for death")
     local humanoid = character:WaitForChild("Humanoid")
     humanoid.Died:Connect(function()
         print("player died")
-        player.CharacterAdded:Wait()
-        local rootPart = character:WaitForChild("HumanoidRootPart")
+        local newCharacter = player.CharacterAdded:Wait()
+        local rootPart = newCharacter:WaitForChild("HumanoidRootPart")
         teleportToLastCheckpoint:FireServer()
     end)
 end
 
+if player.Character then
+    listenForDeath(player.Character)
+end
 player.CharacterAdded:Connect(listenForDeath)
+print("script ran")
