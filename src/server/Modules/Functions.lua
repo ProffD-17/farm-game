@@ -34,21 +34,24 @@ local workspace = game:WaitForChild("Workspace")
 local start = workspace:WaitForChild("SpawnLocation")
 local startCFrame = start.CFrame
 function Functions.teleportToStart(player)
+	print("teleport started")
 	local character = player.Character
 	local humanoidRootPart = character:FindFirstChild("HumanoidRootPart")
 	local heightOffset = Vector3.new(0, 10, 0)
 	humanoidRootPart.CFrame = startCFrame + heightOffset
+	print("teleport finished")
 end
 
 
 -- reset players progress in the obby by reseting thier checkpoint and moving them back to the start
 function Functions.resetProgress(player)
+	print("reseting progress")
 	-- teleport to start first so players checkpoint isnt reset before they are teleported
 	Functions.teleportToStart(player)
+	print("teleport should be finished")
 	-- reset checkpoint to start
 	CheckpointDatastoreFunctions.updateCheckpoint(player, 0)
 	print("players checkpoint: ", player.leaderstats.checkpoint.Value)
-	
 end
 
 return Functions

@@ -65,14 +65,15 @@ plusSeed.Touched:Connect(function(hit)
     -- check it is and alive player that hit the seed
     local hitParent = hit.Parent
     local humanoid = hitParent:FindFirstChild("Humanoid")
-    if not humanoid then return end
-    if not (humanoid.Health > 0) then
+    if (not humanoid) or (not (humanoid.Health > 0)) then
         functionActive = false
+        print("not human")
         return
     end
+    print("human verified")
     -- get players seed count
     local player = game.Players:GetPlayerFromCharacter(hitParent)
-    local leaderstats = player:WaitForChild("leaderstats")
+    local leaderstats = player:FindFirstChild("leaderstats")
     local playerSeedCount = leaderstats:FindFirstChild("seedCount")
     if not playerSeedCount then
         print("no seed count")
