@@ -10,7 +10,9 @@ local player = Players.LocalPlayer
 local function listenForDeath(character)
     local humanoid = character:WaitForChild("Humanoid")
     humanoid.Died:Connect(function()
+        print("player died")
         player.CharacterAdded:Wait()
+        local rootPart = character:WaitForChild("HumanoidRootPart")
         teleportToLastCheckpoint:FireServer()
     end)
 end
