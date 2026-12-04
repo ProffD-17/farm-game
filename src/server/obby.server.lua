@@ -1,6 +1,8 @@
+-- get game services
 local Players = game:GetService("Players")
 local TweenService = game:GetService("TweenService")
 
+-- get external functions from a module script
 local Functions = require(game.ServerScriptService.Server.Modules.Functions)
 
 
@@ -19,7 +21,6 @@ local function startCheckpointListeners()
 		end)
 	end
 end
-
 startCheckpointListeners()
 
 -- send user to last checkpoint when they join

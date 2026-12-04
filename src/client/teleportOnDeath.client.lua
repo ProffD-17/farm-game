@@ -1,23 +1,23 @@
--- triger the teleportToLastCheckpoint event when the player joins or dies
+-- triger the teleportToLastCheckpoint event when the player dies
+
+-- get remote function that triggers teleport
 local teleportToLastCheckpoint = game.ReplicatedStorage.Shared:WaitForChild("teleportPlayerToLastCheckpoint")
-
--- when player joins
-teleportToLastCheckpoint:FireServer()
-
--- when player dies
+-- get local player
 local Players = game:GetService("Players")
 local player = Players.LocalPlayer
+-- listen for players death
 local function listenForDeath(character)
-    print("listening for death")
     local humanoid = character:WaitForChild("Humanoid")
     humanoid.Died:Connect(function()
-        print("player died")
+        -- make sure character is loaded
         local newCharacter = player.CharacterAdded:Wait()
-        local rootPart = newCharacter:WaitForChild("HumanoidRootPart")
+        newCharacter:WaitForChild("HumanoidRootPart")
+        -- teleport player
         teleportToLastCheckpoint:FireServer()
     end)
 end
 
+-- start listener when player joins
 if player.Character then
     listenForDeath(player.Character)
 end

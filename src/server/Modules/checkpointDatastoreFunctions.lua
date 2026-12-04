@@ -21,5 +21,12 @@ function CheckpointDatastoreFunctions.saveCheckpoint(player)
     end
 end
 
+function CheckpointDatastoreFunctions.updateCheckpoint(player, newCheckpointNumber)
+    local leaderstats = player:FindFirstChild("leaderstats")
+    local checkpointCounter = leaderstats:FindFirstChild("checkpoint")
+    checkpointCounter.Value = newCheckpointNumber
+    CheckpointDatastoreFunctions.saveCheckpoint(player)
+end
+
 
 return CheckpointDatastoreFunctions
