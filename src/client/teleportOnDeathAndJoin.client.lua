@@ -22,4 +22,3 @@ if player.Character then
     listenForDeath(player.Character)
 end
 player.CharacterAdded:Connect(listenForDeath)
-print("script ran")

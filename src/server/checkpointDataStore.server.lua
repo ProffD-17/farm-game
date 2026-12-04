@@ -26,23 +26,6 @@ Players.PlayerAdded:Connect(function(player)
     end
 end)
 
--- a fuction to save the players checkpoint to the data store
-local function saveCheckpoint(player)
-    -- check the players checkpoint value
-    local checkpoint = player.leaderstats:FindFirstChild("checkpoint")
-    if not checkpoint then
-        return
-    end
-    -- save the players checkpoint to the data store
-    local success, error = pcall(function()
-        playerCheckpointStore:SetAsync(player.UserId, checkpoint.Value)
-    end)
-
-    if not success then
-        warn("Failed to save checkpoint for player " .. player.Name .. ": " .. error)
-    end
-end
-
 -- save the players checkpoint when they leave the game
 Players.PlayerRemoving:Connect(function(player)
     saveCheckpoint(player)

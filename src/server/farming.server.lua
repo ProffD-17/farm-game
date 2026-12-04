@@ -44,7 +44,6 @@ end
 local plusSeed = workspace:WaitForChild("plusSeed")
 local debounce = false
 plusSeed.Touched:Connect(function(hit)
-    print("hit")
     if debounce then return end
     debounce = true
     local hitParent = hit.Parent
@@ -54,11 +53,9 @@ plusSeed.Touched:Connect(function(hit)
         debounce = false
         return
     end
-    print("alive human touched")
     local player = game.Players:GetPlayerFromCharacter(hitParent)
     local leaderstats = player:WaitForChild("leaderstats")
     local playerSeedCount = leaderstats:FindFirstChild("seedCount")
-    print(playerSeedCount)
     if not playerSeedCount then
         print("no seed count")
         giveSeedCount(player)
@@ -68,7 +65,8 @@ plusSeed.Touched:Connect(function(hit)
     playerSeedCount.Value += 1
     saveSeedCount(player)
     -- should teleport to spawn and seed should have like a 10s cooldown
-    Functions.teleportToLastCheckpoint(player)
+
+    Functions.resetProgress(player)
     print("updated and tped")
     debounce = false
 end)

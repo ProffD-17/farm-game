@@ -1,3 +1,4 @@
+local Players = game:GetService("Players")
 local Functions = {}
 
 function Functions.teleportToLastCheckpoint(player)
@@ -16,11 +17,10 @@ function Functions.teleportToLastCheckpoint(player)
 	print("Player checkpoint:", checkpointNumber)
 	print("Number of checkpoints:", #checkpointsFolder:GetChildren())
 	for _, checkpoint in pairs(checkpointsFolder:GetChildren()) do
-		print("Checking:", checkpoint.Name)
-		print("Checkpoint number:", checkpoint.checkpointNumber.Value)
+		print("checking:", checkpoint.Name)
+		print("checkpoint number:", checkpoint.checkpointNumber.Value)
 		-- make sure all childern are loaded
 		checkpointsFolder:WaitForChild(checkpoint.Name)
-		print("checkpoint: ", checkpoint.Name)
 		if checkpoint:WaitForChild("checkpointNumber").Value == checkpointNumber then
 			local checkPointCFrame = checkpoint.CFrame
 			local heightOffset = Vector3.new(0, 10, 0)
@@ -34,6 +34,14 @@ function Functions.teleportToLastCheckpoint(player)
 	local checkPointCFrame = game.Workspace.SpawnLocation.CFrame
 	local heightOffset = Vector3.new(0, 10, 0)
 	humanoidRootPart.CFrame = checkPointCFrame + heightOffset
+end
+
+-- reset players progress in the obby by reseting thier checkpoint and moving them back to the start
+function Functions.resetProgress(player)
+	-- reset checkpoint
+	
+	-- teleport to start
+	
 end
 
 return Functions
