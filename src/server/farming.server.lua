@@ -68,6 +68,11 @@ plusSeed.Touched:Connect(function(hit)
         functionActive = false
         return
     end
+    -- make seed and text dissapear and not touchable so it looks like it was collected
+    plusSeed.CanCollide = false
+    plusSeed.Transparency = 1
+    plusSeed.getSeedBillboard.Enabled = false
+
     -- get players seed count
     local player = game.Players:GetPlayerFromCharacter(hitParent)
     local leaderstats = player:FindFirstChild("leaderstats")
@@ -81,10 +86,13 @@ plusSeed.Touched:Connect(function(hit)
     -- increment it
     playerSeedCount.Value += 1
     saveSeedCount(player)
-    -- should teleport to spawn and seed should have like a 10s cooldown
 
     Functions.resetProgress(player)
-    local checkpoint = leaderstats:FindFirstChild("checkpoint")
+    -- make seed visible again
+    plusSeed.CanCollide = true
+    plusSeed.Transparency = 0
+    plusSeed.getSeedBillboard.Enabled = true
+
     functionActive = false
 end)
 
