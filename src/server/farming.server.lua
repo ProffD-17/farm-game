@@ -6,12 +6,15 @@ local Players = game:GetService("Players")
 -- PLAYER GETTING SEEDS LOGIC
 -- get seed count datastore
 local seedCountStore = DataStoreService:GetDataStore("SeedCountStore")
+-- plant count datastore
+local plantCountStore = DataStoreService:GetDataStore("PlantCountStore")
 -- get functions from module script
 local Functions = require(game.ServerScriptService.Server.Modules.Functions)
+local CheckpointDatastoreFunctions = require(game.ServerScriptService.Server.Modules.checkpointDatastoreFunctions)
 
--- give a player a int value with thier seed count and plant count
-local function giveLeaderstats(player)
-    local leaderstats = player:WaitForChild("leaderstats")
+-- give a player a seedCount int value in leaderstats
+local function giveSeedCount(player)
+    local leaderstats = player:FindFirstChild("leaderstats")
     local seedCount = Instance.new("IntValue")
     seedCount.Name = "seedCount"
     seedCount.Parent = leaderstats
@@ -24,6 +27,35 @@ local function giveLeaderstats(player)
         seedCount.Value = seedCountFromDatastore
     end
 end
+
+-- give a player a plantCount int value in leaderstats
+local function givePlantCount(player)
+    local leaderstats = player:FindFirstChild("leaderstats")
+    local plantCount = Instance.new("IntValue")
+    plantCount.Name = "plantCount"
+    plantCount.Parent = leaderstats
+    local success, plantCountFromDatastore = pcall(function()
+        return plantCountStore:GetAsync(player.UserId)
+    end)
+    if (not success) or (not plantCountFromDatastore) then
+        plantCount.Value = 0
+    else
+        plantCount.Value = plantCountFromDatastore
+    end
+end
+
+-- give a player a int value with thier seed count and plant count and thier checkpoint
+local function giveLeaderstats(player)
+    -- make leaderstats
+    local leaderstats = Instance.new("Folder")
+    leaderstats.Name = "leaderstats"
+    -- give player leaderstats
+    leaderstats.Parent = player
+    giveSeedCount(player)
+    CheckpointDatastoreFunctions.givePlayerCheckpoint(player)
+    givePlantCount(player)
+end
+
 
 -- give player thier seed count when they join or a new one if they dont have one and plantCount
 Players.PlayerAdded:Connect(giveLeaderstats)
@@ -96,10 +128,6 @@ end)
 
 
 -- PLANTING SEED LOGIC
-
-
-
-
 -- set a plant to be visible
 local function setPlantVisible(plant)
     -- if plant is a model set the individual parts to visible
@@ -186,22 +214,24 @@ plantPrompt.Triggered:Connect(function(player)
     growPlant()
 end)
 
-
-
+-- reset plant to plantable and no stage visible
 local function resetPlant()
     local plantStages = workspace:FindFirstChild("Plants"):GetChildren()
     for _, plant in plantStages do
         setPlantInvisible(plant)
     end
     harvestPrompt.Enabled = false
+    plantPrompt.Enabled = true
 end
 
 resetPlant()
 
+-- handle player harvesting fully grown plant
 harvestPrompt.Triggered:Connect(function(player)
     resetPlant()
     local leaderstats = player:FindFirstChild("leaderstats")
     local plantCount = leaderstats:FindFirstChild("plantCount")
+    plantCount.Value += 1
 end)
 
 

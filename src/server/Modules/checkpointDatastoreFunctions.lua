@@ -36,5 +36,24 @@ function CheckpointDatastoreFunctions.updateCheckpoint(player, newCheckpointNumb
     CheckpointDatastoreFunctions.saveCheckpoint(player, {checkpointNumber = newCheckpointNumber})
 end
 
+function CheckpointDatastoreFunctions.givePlayerCheckpoint(player)
+    -- get the players last checkpoint from the data store
+    local success, data = pcall(function()
+        return playerCheckpointStore:GetAsync(player.UserId)
+    end)
+
+    -- give player checkpoint value with their last checkpoint or 0 if they have no checkpoint
+    local leaderstats = player:FindFirstChild("leaderstats")
+    local checkpoint = Instance.new("IntValue")
+    checkpoint.Name = "checkpoint"
+    checkpoint.Parent = leaderstats
+    if success then
+        checkpoint.Value = data or 0
+    else
+        warn("Failed to load checkpoint for player " .. player.Name)
+        checkpoint.Value = 0
+    end
+end
+
 
 return CheckpointDatastoreFunctions
