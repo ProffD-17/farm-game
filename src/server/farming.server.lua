@@ -105,5 +105,54 @@ plantPrompt.Triggered:Connect(function(player)
 end)
 
 
+-- set a plant to be visible
+local function setPlantVisible(plant)
+    -- if plant is a model set the individual parts to visible
+    if plant.ClassName == "Model" then
+        local parts = plant:GetChildren()
+        for _, part in parts do
+            part.Transparency = 0
+            part.CanCollide = true
+        end
+        return
+    end
+    plant.Transparency = 0
+    plant.CanCollide = true
+end
+
+-- set a plant to be invisible
+local function setPlantInvisible(plant)
+    -- if plant is a model set the individual parts to invisible
+    if plant.ClassName == "Model" then
+        local parts = plant:GetChildren()
+        for _, part in parts do
+            part.Transparency = 1
+            part.CanCollide = false
+        end
+        return
+    end
+    plant.Transparency = 1
+    plant.CanCollide = false
+end
+
+-- set a plant to be visible and the rest to be invisible based on a number input
+local function setPlant(plantNumber)
+    -- get plants
+    local plantsFolder = workspace:FindFirstChild("Plants")
+    local plants = plantsFolder:GetChildren()
+    -- validate inputs
+    if plantNumber > #plants or plantNumber <= 0 then return end
+    -- find selected plant and set it to invisible but set the others to invisible
+    for _, plant in plants do
+        if plant.Name == "plant" .. plantNumber then
+            setPlantVisible(plant)
+        else
+            setPlantInvisible(plant)
+        end
+    end
+end
+setPlant(4)
+
+
 
 
