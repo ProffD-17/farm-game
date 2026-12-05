@@ -9,8 +9,8 @@ local seedCountStore = DataStoreService:GetDataStore("SeedCountStore")
 -- get functions from module script
 local Functions = require(game.ServerScriptService.Server.Modules.Functions)
 
--- give a player a int value with thier seed count
-local function giveSeedCount(player)
+-- give a player a int value with thier seed count and plant count
+local function giveLeaderstats(player)
     local leaderstats = player:WaitForChild("leaderstats")
     local seedCount = Instance.new("IntValue")
     seedCount.Name = "seedCount"
@@ -25,8 +25,8 @@ local function giveSeedCount(player)
     end
 end
 
--- give player thier seed count when they join or a new one if they dont have one
-Players.PlayerAdded:Connect(giveSeedCount)
+-- give player thier seed count when they join or a new one if they dont have one and plantCount
+Players.PlayerAdded:Connect(giveLeaderstats)
 
 -- save players seed count to datastore
 local function saveSeedCount(player)
@@ -147,19 +147,27 @@ local function setPlant(plantNumber)
     end
 end
 
+
+local plantpot = workspace:WaitForChild("plantPot")
+local plantpotFront = plantpot:WaitForChild("plantPotFront")
+local plantPrompt = plantpotFront:WaitForChild("plantSeedPrompt")
+local harvestPrompt = plantpotFront:WaitForChild("harvestPrompt")
+harvestPrompt.Enabled = false
+
 -- make the plant appear to grow by changing its stage
 local function growPlant()
+    plantPrompt.Enabled = false
     local plantStages = #workspace:FindFirstChild("Plants"):GetChildren()
     for i = 1, plantStages do
         setPlant(i)
         task.wait(1)
     end
+    -- when plant is grown take away option to plant and give option to harvest
+    harvestPrompt.Enabled = true
 end
 
 -- grow plant when seed is planted if player has a seed
-local plantpot = workspace:WaitForChild("plantPot")
-local plantpotDirt = plantpot:WaitForChild("plantPotDirt")
-local plantPrompt = plantpotDirt:WaitForChild("plantSeedPrompt")
+
 plantPrompt.Triggered:Connect(function(player)
     -- check players seeds
     local leaderstats = player:FindFirstChild("leaderstats")
@@ -173,6 +181,8 @@ plantPrompt.Triggered:Connect(function(player)
         print("you need a seed to plant a seed")
         return
     end
+    seedCounter.Value -= 1
+    saveSeedCount(player)
     growPlant()
 end)
 
@@ -183,9 +193,16 @@ local function resetPlant()
     for _, plant in plantStages do
         setPlantInvisible(plant)
     end
+    harvestPrompt.Enabled = false
 end
 
 resetPlant()
+
+harvestPrompt.Triggered:Connect(function(player)
+    resetPlant()
+    local leaderstats = player:FindFirstChild("leaderstats")
+    local plantCount = leaderstats:FindFirstChild("plantCount")
+end)
 
 
 -- REMOVE BEFORE FINAL GAME
