@@ -2,6 +2,8 @@
 local DataStoreService = game:GetService("DataStoreService")
 local Players = game:GetService("Players")
 
+
+-- PLAYER GETTING SEEDS LOGIC
 -- get seed count datastore
 local seedCountStore = DataStoreService:GetDataStore("SeedCountStore")
 -- get functions from module script
@@ -43,11 +45,7 @@ local function saveSeedCount(player)
     end
 end
 
-
-
-
 -- give player + 1 seed when they touch seed at the end of obby
-
 -- store players that have touched the seed in the last 10 secs and therefore are on cooldown
 
 -- get seed object
@@ -97,8 +95,14 @@ plusSeed.Touched:Connect(function(hit)
 end)
 
 
+-- PLANTING SEED LOGIC
 
-
+local plantpot = workspace:WaitForChild("plantPot")
+local plantpotDirt = plantpot:WaitForChild("plantPotDirt")
+local plantPrompt = plantpotDirt:WaitForChild("plantSeedPrompt")
+plantPrompt.Triggered:Connect(function(player)
+    print(player.Name .. " touched me")
+end)
 
 
 
