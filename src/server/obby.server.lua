@@ -7,6 +7,7 @@ local Functions = require(game.ServerScriptService.Server.Modules.Functions)
 local CheckpointDatastoreFunctions = require(game.ServerScriptService.Server.Modules.checkpointDatastoreFunctions)
 
 
+-- REMOVE FOR FINAL GAME
 -- let me tp to end for testing
 local tpToEndPart = game.Workspace:FindFirstChild("tpToEnd")
 local running = false
@@ -24,6 +25,7 @@ tpToEndPart.Touched:Connect(function(hit)
 	end
 	running = false
 end)
+
 
 
 -- update players checkpoint value when they touch a checkpoint

@@ -156,11 +156,23 @@ local function growPlant()
     end
 end
 
--- grow plant when seed is planted
+-- grow plant when seed is planted if player has a seed
 local plantpot = workspace:WaitForChild("plantPot")
 local plantpotDirt = plantpot:WaitForChild("plantPotDirt")
 local plantPrompt = plantpotDirt:WaitForChild("plantSeedPrompt")
 plantPrompt.Triggered:Connect(function(player)
+    -- check players seeds
+    local leaderstats = player:FindFirstChild("leaderstats")
+    local seedCounter = leaderstats:FindFirstChild("seedCount")
+    if not seedCounter then
+        print("you need a seed to plant a seed")
+        return
+    end
+    local seedCount = seedCounter.Value
+    if not (seedCount > 0) then
+        print("you need a seed to plant a seed")
+        return
+    end
     growPlant()
 end)
 
@@ -174,3 +186,18 @@ local function resetPlant()
 end
 
 resetPlant()
+
+
+-- REMOVE BEFORE FINAL GAME
+-- let me reset my seeds for testing
+local resetSeedsPart = workspace:WaitForChild("resetSeeds")
+resetSeedsPart.Touched:Connect(function(hit)
+    local hitParent = hit.Parent
+    local humanoid = hitParent:FindFirstChild("Humanoid")
+    if humanoid and humanoid.Health > 0 then
+        local player = Players:GetPlayerFromCharacter(hitParent)
+        local leaderstats = player:FindFirstChild("leaderstats")
+        local seedCounter = leaderstats:FindFirstChild("seedCount")
+        seedCounter.Value = 0
+    end
+end)
