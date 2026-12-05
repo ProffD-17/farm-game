@@ -97,12 +97,7 @@ end)
 
 -- PLANTING SEED LOGIC
 
-local plantpot = workspace:WaitForChild("plantPot")
-local plantpotDirt = plantpot:WaitForChild("plantPotDirt")
-local plantPrompt = plantpotDirt:WaitForChild("plantSeedPrompt")
-plantPrompt.Triggered:Connect(function(player)
-    print(player.Name .. " touched me")
-end)
+
 
 
 -- set a plant to be visible
@@ -151,8 +146,31 @@ local function setPlant(plantNumber)
         end
     end
 end
-setPlant(4)
+
+-- make the plant appear to grow by changing its stage
+local function growPlant()
+    local plantStages = #workspace:FindFirstChild("Plants"):GetChildren()
+    for i = 1, plantStages do
+        setPlant(i)
+        task.wait(1)
+    end
+end
+
+-- grow plant when seed is planted
+local plantpot = workspace:WaitForChild("plantPot")
+local plantpotDirt = plantpot:WaitForChild("plantPotDirt")
+local plantPrompt = plantpotDirt:WaitForChild("plantSeedPrompt")
+plantPrompt.Triggered:Connect(function(player)
+    growPlant()
+end)
 
 
 
+local function resetPlant()
+    local plantStages = workspace:FindFirstChild("Plants"):GetChildren()
+    for _, plant in plantStages do
+        setPlantInvisible(plant)
+    end
+end
 
+resetPlant()
