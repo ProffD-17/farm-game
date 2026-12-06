@@ -165,7 +165,7 @@ harvestPrompt.Triggered:Connect(function(player)
 end)
 
 
--- REMOVE BEFORE FINAL GAME
+--[[
 -- let me reset my seeds for testing
 local resetSeedsPart = workspace:WaitForChild("resetSeeds")
 resetSeedsPart.Touched:Connect(function(hit)
@@ -178,3 +178,4 @@ resetSeedsPart.Touched:Connect(function(hit)
         seedCounter.Value = 0
     end
 end)
+]]

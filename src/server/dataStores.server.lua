@@ -24,8 +24,8 @@ Players.PlayerAdded:Connect(giveLeaderstats)
 -- save the players progress when they leave the game
 Players.PlayerRemoving:Connect(function(player)
     DatastoreFunctions.saveCheckpoint(player)
-    DatastoreFunctions.savePlants(player)
-    DatastoreFunctions.saveSeeds(player)
+    DatastoreFunctions.savePlantCount(player)
+    DatastoreFunctions.saveSeedCount(player)
 end)
 
 

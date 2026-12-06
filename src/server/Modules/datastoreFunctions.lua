@@ -115,4 +115,21 @@ function DatastoreFunctions.givePlantCount(player)
     end
 end
 
+-- save players plant count to datastore
+function DatastoreFunctions.savePlantCount(player)
+    local leaderstats = player:WaitForChild("leaderstats")
+    local plantCount = leaderstats:FindFirstChild("plantCount")
+    if not plantCount then
+        DatastoreFunctions.givePlantCount(player)
+        plantCount = leaderstats:FindFirstChild("plantCount")
+    end
+    plantCount = plantCount.Value
+    local success, error = pcall(function()
+        plantCountStore:SetAsync(player.UserId, plantCount)
+    end)
+    if not success then
+        warn(error)
+    end
+end
+
 return DatastoreFunctions
