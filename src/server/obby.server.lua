@@ -4,7 +4,7 @@ local TweenService = game:GetService("TweenService")
 
 -- get external functions from a module script
 local Functions = require(game.ServerScriptService.Server.Modules.Functions)
-local CheckpointDatastoreFunctions = require(game.ServerScriptService.Server.Modules.checkpointDatastoreFunctions)
+local DatastoreFunctions = require(game.ServerScriptService.Server.Modules.datastoreFunctions)
 
 
 -- REMOVE FOR FINAL GAME
@@ -20,12 +20,11 @@ tpToEndPart.Touched:Connect(function(hit)
 	local humanoid = hit.Parent:FindFirstChild("Humanoid")
 	if humanoid and humanoid.Health > 0 then
 		local player = Players:GetPlayerFromCharacter(hit.Parent)
-		CheckpointDatastoreFunctions.updateCheckpoint(player, lastCheckpoint)
+		DatastoreFunctions.updateCheckpoint(player, lastCheckpoint)
 		Functions.teleportToLastCheckpoint(player)
 	end
 	running = false
 end)
-
 
 
 -- update players checkpoint value when they touch a checkpoint

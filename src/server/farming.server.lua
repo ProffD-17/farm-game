@@ -4,7 +4,7 @@ local Players = game:GetService("Players")
 
 -- get functions from module script
 local Functions = require(game.ServerScriptService.Server.Modules.Functions)
-local CheckpointDatastoreFunctions = require(game.ServerScriptService.Server.Modules.checkpointDatastoreFunctions)
+local DatastoreFunctions = require(game.ServerScriptService.Server.Modules.datastoreFunctions)
 
 -- GETTING SEEDS LOGIC
 -- give player + 1 seed when they touch seed at the end of obby
@@ -39,13 +39,13 @@ plusSeed.Touched:Connect(function(hit)
     local playerSeedCount = leaderstats:FindFirstChild("seedCount")
     if not playerSeedCount then
         print("no seed count")
-        CheckpointDatastoreFunctions.giveSeedCount(player)
+        DatastoreFunctions.giveSeedCount(player)
         functionActive = false
         return
     end
     -- increment it
     playerSeedCount.Value += 1
-    CheckpointDatastoreFunctions.saveSeedCount(player)
+    DatastoreFunctions.saveSeedCount(player)
 
     Functions.resetProgress(player)
     -- make seed visible again
@@ -140,7 +140,7 @@ plantPrompt.Triggered:Connect(function(player)
         return
     end
     seedCounter.Value -= 1
-    CheckpointDatastoreFunctions.saveSeedCount(player)
+    DatastoreFunctions.saveSeedCount(player)
     growPlant()
 end)
 

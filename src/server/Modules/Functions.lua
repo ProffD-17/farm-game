@@ -1,7 +1,7 @@
 local Players = game:GetService("Players")
 local Functions = {}
 
-local CheckpointDatastoreFunctions = require(game.ServerScriptService.Server.Modules.checkpointDatastoreFunctions)
+local DatastoreFunctions = require(game.ServerScriptService.Server.Modules.datastoreFunctions)
 
 function Functions.teleportToLastCheckpoint(player)
 	-- get players checkpoint number
@@ -53,7 +53,7 @@ function Functions.resetProgress(player)
 	-- delay because player is touching after/while being teleported and it is setting it after it is reset
 	task.wait(1)
 	-- reset checkpoint to start
-	CheckpointDatastoreFunctions.updateCheckpoint(player, 0)
+	DatastoreFunctions.updateCheckpoint(player, 0)
 	print("players checkpoint: ", player.leaderstats.checkpoint.Value)
 end
 
