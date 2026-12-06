@@ -29,6 +29,7 @@ function Functions.teleportToLastCheckpoint(player)
 	humanoidRootPart.CFrame = checkPointCFrame + heightOffset
 end
 
+
 -- reset players position to the set start
 local workspace = game:WaitForChild("Workspace")
 local start = workspace:WaitForChild("SpawnLocation")

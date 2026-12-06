@@ -2,81 +2,11 @@
 local DataStoreService = game:GetService("DataStoreService")
 local Players = game:GetService("Players")
 
-
--- PLAYER GETTING SEEDS LOGIC
--- get seed count datastore
-local seedCountStore = DataStoreService:GetDataStore("SeedCountStore")
--- plant count datastore
-local plantCountStore = DataStoreService:GetDataStore("PlantCountStore")
 -- get functions from module script
 local Functions = require(game.ServerScriptService.Server.Modules.Functions)
 local CheckpointDatastoreFunctions = require(game.ServerScriptService.Server.Modules.checkpointDatastoreFunctions)
 
--- give a player a seedCount int value in leaderstats
-local function giveSeedCount(player)
-    local leaderstats = player:FindFirstChild("leaderstats")
-    local seedCount = Instance.new("IntValue")
-    seedCount.Name = "seedCount"
-    seedCount.Parent = leaderstats
-    local success, seedCountFromDatastore = pcall(function()
-        return seedCountStore:GetAsync(player.UserId)
-    end)
-    if (not success) or (not seedCountFromDatastore) then
-        seedCount.Value = 0
-    else
-        seedCount.Value = seedCountFromDatastore
-    end
-end
-
--- give a player a plantCount int value in leaderstats
-local function givePlantCount(player)
-    local leaderstats = player:FindFirstChild("leaderstats")
-    local plantCount = Instance.new("IntValue")
-    plantCount.Name = "plantCount"
-    plantCount.Parent = leaderstats
-    local success, plantCountFromDatastore = pcall(function()
-        return plantCountStore:GetAsync(player.UserId)
-    end)
-    if (not success) or (not plantCountFromDatastore) then
-        plantCount.Value = 0
-    else
-        plantCount.Value = plantCountFromDatastore
-    end
-end
-
--- give a player a int value with thier seed count and plant count and thier checkpoint
-local function giveLeaderstats(player)
-    -- make leaderstats
-    local leaderstats = Instance.new("Folder")
-    leaderstats.Name = "leaderstats"
-    -- give player leaderstats
-    leaderstats.Parent = player
-    giveSeedCount(player)
-    CheckpointDatastoreFunctions.givePlayerCheckpoint(player)
-    givePlantCount(player)
-end
-
-
--- give player thier seed count when they join or a new one if they dont have one and plantCount
-Players.PlayerAdded:Connect(giveLeaderstats)
-
--- save players seed count to datastore
-local function saveSeedCount(player)
-    local leaderstats = player:WaitForChild("leaderstats")
-    local seedCount = leaderstats:FindFirstChild("seedCount")
-    if not seedCount then
-        giveSeedCount(player)
-        seedCount = leaderstats:FindFirstChild("seedCount")
-    end
-    seedCount = seedCount.Value
-    local success, error = pcall(function()
-        seedCountStore:SetAsync(player.UserId, seedCount)
-    end)
-    if not success then
-        warn(error)
-    end
-end
-
+-- GETTING SEEDS LOGIC
 -- give player + 1 seed when they touch seed at the end of obby
 -- store players that have touched the seed in the last 10 secs and therefore are on cooldown
 
@@ -109,13 +39,13 @@ plusSeed.Touched:Connect(function(hit)
     local playerSeedCount = leaderstats:FindFirstChild("seedCount")
     if not playerSeedCount then
         print("no seed count")
-        giveSeedCount(player)
+        CheckpointDatastoreFunctions.giveSeedCount(player)
         functionActive = false
         return
     end
     -- increment it
     playerSeedCount.Value += 1
-    saveSeedCount(player)
+    CheckpointDatastoreFunctions.saveSeedCount(player)
 
     Functions.resetProgress(player)
     -- make seed visible again
@@ -210,7 +140,7 @@ plantPrompt.Triggered:Connect(function(player)
         return
     end
     seedCounter.Value -= 1
-    saveSeedCount(player)
+    CheckpointDatastoreFunctions.saveSeedCount(player)
     growPlant()
 end)
 
