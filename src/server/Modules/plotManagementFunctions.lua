@@ -42,7 +42,6 @@ function PlotManagementFunctions.newPlot()
         newPlot.Parent = plotsFolder
         -- add the plot to active plots
         PlotManagementFunctions.activePlots[plotID] = {plotID = plotID, plotFolder = newPlot}
-        -- add all the things a plot needs like the start farm, plantpot and obby
         -- add farm model
         local farmModel = ServerStorage.PlotStorage.farm
         local newFarm = farmModel:Clone()
@@ -50,6 +49,10 @@ function PlotManagementFunctions.newPlot()
         -- spawn new farm 50 somethings away from the last one
         local newFarmPosition = lastFarmPosition + Vector3.new(0, 0, 75)
         newFarm:PivotTo(newFarmPosition)
+
+        -- add the farm position to the plot info
+        local plotInfo = PlotManagementFunctions.activePlots[plotID]
+        plotInfo["farmPosition"] = newFarmPosition
 
         return newPlot
     end
@@ -63,7 +66,26 @@ function PlotManagementFunctions.givePlot(player)
     local plotID = plotFolder:GetAttribute("plotID")
     local plotInfo = PlotManagementFunctions.activePlots[plotID]
     plotInfo["player"] = player
+    return plotFolder
 end
 
+
+function PlotManagementFunctions.loadStage(plot, stageNumber)
+    local stageFolderName = "Stage" .. stageNumber
+    print(stageFolderName)
+    local stage = ServerStorage.PlotStorage.Stages:FindFirstChild(stageFolderName)
+    local stageModel = stage.StageModel
+    local cloneStage = stageModel:Clone()
+    cloneStage.Parent = plot
+    local plotID = plot:GetAttribute("plotID")
+    local plotInfo = PlotManagementFunctions.activePlots[plotID]
+    local plotFarmPosition = plotInfo.farmPosition
+    local stageOffset = Vector3.new(-50, 0, 0) -- CHANGE TO MAKE STAGES SPACE PROPERLY LATER
+    if stageNumber == 1 then
+        -- offset is different for first stage
+        stageOffset = Vector3.new(-70, 0, 0)
+    end
+    cloneStage:PivotTo(plotFarmPosition + stageOffset)
+end
 
 return PlotManagementFunctions

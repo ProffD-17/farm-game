@@ -36,7 +36,8 @@ local function startCheckpointListenerForStage(plotFolder, stageNumber)
 	for _, stage in pairs(stages) do
 		local stageName = "Stage" .. stageNumber
 		if stage.Name == stageName then
-			local checkpoint = stage:FindFirstChild("checkpoint")
+			local stageModel = stage.StageModel
+			local checkpoint = stageModel:FindFirstChild("checkpoint")
 			-- add event listener to checkpoint
 			checkpoint.Touched:Connect(function(partTouched)
 				-- check it is an alive player that touched
@@ -82,7 +83,8 @@ local function startLasers(plotFolder, stageNumber)
 	for _, stage in pairs(stages) do
 		local stageName = "Stage" .. stageNumber
 		if stage.Name == stageName then
-			local lasersFolder = stage:FindFirstChild("Lasers")
+			local stageModel = stage.StageModel
+			local lasersFolder = stageModel:FindFirstChild("Lasers")
 			local lasers = lasersFolder:GetChildren()
 			for _, laser in pairs(lasers) do
 				-- make lasers deadly on touch
@@ -194,20 +196,24 @@ end
 
 
 local function startGame(plot)
+	PlotManagementFunctions.loadStage(plot, 1)
 	-- delete baseplate
 	local baseplate = game.Workspace.Baseplate
 	baseplate:Destroy()
+	--[[
 	activateTeleportPart()
 	startDisappearingPlatforms()
 	startMovingPlatforms()
 	startLasers()
+	]]
 end
 
 
 
 Players.PlayerAdded:Connect(function(player)
 	-- give player a plot when they join
-	PlotManagementFunctions.givePlot(player)
+	local plotFolder = PlotManagementFunctions.givePlot(player)
+	startGame(plotFolder)
 
 	-- send user to last checkpoint when they join
 	-- Functions.teleportToLastCheckpoint(player)
