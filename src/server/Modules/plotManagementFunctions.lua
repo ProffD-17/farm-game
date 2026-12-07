@@ -21,7 +21,24 @@ function PlotManagementFunctions.newPlot()
             availablePlots[notAvailablePlotID] = nil
         end
     end
+    -- create new plot instance
     print(availablePlots)
+    local availablePlotsLength = 0
+    for key, value in pairs(availablePlots) do
+        availablePlotsLength += 1
+    end
+    print(availablePlotsLength)
+    if availablePlotsLength > 0 then
+        local plotName, plotInfo = next(availablePlots)
+        local plotID = plotInfo["plotID"]
+        local plotsFolder = game.Workspace:WaitForChild("Plots")
+        local newPlot = Instance.new("Folder")
+        newPlot.Name = "Plot" .. plotID
+        newPlot:SetAttribute("plotID", plotID)
+        newPlot.Parent = plotsFolder
+        print(newPlot)
+        -- add all the things a plot needs like the start farm, plantpot and obby
+    end
 end
 
 
