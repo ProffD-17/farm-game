@@ -5,7 +5,7 @@ local ServerStorage = game:GetService("ServerStorage")
 local PlotManagementFunctions = {}
 
 -- store plot info
-PlotManagementFunctions.activePlots = {{plotID = 2}}
+PlotManagementFunctions.activePlots = {}
 
 -- last farm model spawn set to the first one to start
 local lastFarmPosition = CFrame.new(0, 2, 0)

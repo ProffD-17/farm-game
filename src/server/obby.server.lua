@@ -4,7 +4,7 @@ local TweenService = game:GetService("TweenService")
 
 -- get external functions from a module script
 local Functions = require(game.ServerScriptService.Server.Modules.Functions)
-local DatastoreFunctions = require(game.ServerScriptService.Server.Modules.datastoreFunctions)
+local plotManagementFunctions = require(game.ServerScriptService.Server.Modules.plotManagementFunctions)
 
 
 --[[
@@ -29,47 +29,64 @@ end)
 
 
 -- update players checkpoint value when they touch a checkpoint
-local function startCheckpointListeners()
-	local checkpoints = game.Workspace.Checkpoints:GetChildren()
-	for _, checkpoint in ipairs(checkpoints) do
-		checkpoint.Touched:Connect(function(partTouched)
-			local partParent = partTouched.Parent
-			local humanoid = partParent:FindFirstChild("Humanoid")
-			local humanoidRootPart = partParent:FindFirstChild("HumanoidRootPart")
-			local player = Players:GetPlayerFromCharacter(partParent)
-			if player and humanoidRootPart and humanoid and humanoid.Health > 0 and checkpoint:FindFirstChild("checkpointNumber").Value > player.leaderstats.checkpoint.Value then
-				player.leaderstats.checkpoint.Value = checkpoint:FindFirstChild("checkpointNumber").Value
-				print("updated checkpoint because of touch")
-			end
-		end)
+local function startCheckpointListenerForStage(plotID, stageNumber)
+	-- get plot from plotID
+	local plots = plotManagementFunctions.activePlots
+	local selectedPlot
+	for _, plot in pairs(plots) do
+		if plot.plotID == plotID then
+			selectedPlot = plot
+		end
+	end
+	if selectedPlot == nil then return end
+	-- find checkpoint in specified stage
+	local stagesFolder = selectedPlot:FindFirstChild("Stages")
+	local stages = stagesFolder:GetChildren()
+	for _, stage in pairs(stages) do
+		local stageName = "Stage" .. stageNumber
+		if stage.Name == stageName then
+			local checkpoint = stage:FindFirstChild("checkpoint")
+			-- add event listener to checkpoint
+			checkpoint.Touched:Connect(function(partTouched)
+				-- check it is an alive player that touched
+				local partParent = partTouched.Parent
+				local humanoid = partParent:FindFirstChild("Humanoid")
+				local humanoidRootPart = partParent:FindFirstChild("HumanoidRootPart")
+				local player = Players:GetPlayerFromCharacter(partParent)
+				if player and humanoidRootPart and humanoid and humanoid.Health > 0 and checkpoint:FindFirstChild("checkpointNumber").Value > player.leaderstats.checkpoint.Value then
+					-- update players checkpoint counter
+					player.leaderstats.checkpoint.Value = stageNumber
+				end
+			end)
+			return
+		end
 	end
 end
-startCheckpointListeners()
+
+
 
 -- send user to last checkpoint when they join
 Players.PlayerAdded:Connect(function(player)
 	Functions.teleportToLastCheckpoint(player)
 end)
 
-
-local function startGame()
-	local baseplate = game.Workspace.Baseplate
-	baseplate:Destroy()
-	
+-- start the touch listener on the teleport part(part at the bottom that teleports you back to the start when you fall)
+local function activateTeleportPart()
 	local teleportPart = game.Workspace.TeleportPart
-	teleportPart.CanCollide = false
-	teleportPart.Transparency = 0.75
-	teleportPart.Touched:Connect(function(partTouched)
-		local partParent = partTouched.Parent
-		local humanoid = partParent:FindFirstChild(("Humanoid"))
-		local humanoidRootPart = partParent:FindFirstChild("HumanoidRootPart")
-		local player = Players:GetPlayerFromCharacter(partParent)
-		if player and humanoidRootPart and humanoid and humanoid.Health > 0 then
-			Functions.teleportToLastCheckpoint(player)
-		end
-	end)
+		teleportPart.CanCollide = false
+		teleportPart.Transparency = 0.75
+		teleportPart.Touched:Connect(function(partTouched)
+			local partParent = partTouched.Parent
+			local humanoid = partParent:FindFirstChild(("Humanoid"))
+			local humanoidRootPart = partParent:FindFirstChild("HumanoidRootPart")
+			local player = Players:GetPlayerFromCharacter(partParent)
+			if player and humanoidRootPart and humanoid and humanoid.Health > 0 then
+				Functions.teleportToLastCheckpoint(player)
+			end
+		end)
 end
-startGame()
+
+
 
 
 local function startLasers()
@@ -92,7 +109,7 @@ local function startLasers()
 		end	
 	end
 end
-startLasers()
+
 
 
 local function movePlatform(platform, startPosition, endPosition, movementTime)
@@ -124,7 +141,7 @@ local function startMovingPlatforms()
 		end
     end
 end
-startMovingPlatforms()
+
 
 
 local teleportToLastCheckpointEvent = game.ReplicatedStorage.Shared:WaitForChild("teleportPlayerToLastCheckpoint")
@@ -174,4 +191,21 @@ local function startDisappearingPlatforms()
 		end
 	end
 end
-startDisappearingPlatforms()
+
+local function loadStage(plotID, stage)
+	startCheckpointListenerForStage(plotID, stage)
+end
+
+
+local function startGame()
+	-- delete baseplate
+	local baseplate = game.Workspace.Baseplate
+	baseplate:Destroy()
+	activateTeleportPart()
+	startDisappearingPlatforms()
+	startMovingPlatforms()
+	startLasers()
+	startCheckpointListeners()
+end
+
+startGame()
