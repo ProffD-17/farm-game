@@ -69,6 +69,8 @@ function PlotManagementFunctions.givePlot(player)
     return plotFolder
 end
 
+-- store position of last spawned stage
+local lastStagePosition
 
 function PlotManagementFunctions.loadStage(plot, stageNumber)
     local stageFolderName = "Stage" .. stageNumber
@@ -80,12 +82,18 @@ function PlotManagementFunctions.loadStage(plot, stageNumber)
     local plotID = plot:GetAttribute("plotID")
     local plotInfo = PlotManagementFunctions.activePlots[plotID]
     local plotFarmPosition = plotInfo.farmPosition
-    local stageOffset = Vector3.new(-50, 0, 0) -- CHANGE TO MAKE STAGES SPACE PROPERLY LATER
+    local stagePostion
     if stageNumber == 1 then
         -- offset is different for first stage
-        stageOffset = Vector3.new(-70, 0, 0)
+        local stageOffset = Vector3.new(-70, 0, 0)
+        stagePostion = plotFarmPosition + stageOffset
+        cloneStage:PivotTo(stagePostion)
+    else
+        local stageOffset = Vector3.new(-71, 0, 0) -- CHANGE TO MAKE STAGES SPACE PROPERLY LATER
+        stagePostion = lastStagePosition + stageOffset
+        cloneStage:PivotTo(stagePostion)
     end
-    cloneStage:PivotTo(plotFarmPosition + stageOffset)
+    lastStagePosition = stagePostion
 end
 
 return PlotManagementFunctions
