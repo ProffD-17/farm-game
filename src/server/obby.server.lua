@@ -4,7 +4,7 @@ local TweenService = game:GetService("TweenService")
 
 -- get external functions from a module script
 local Functions = require(game.ServerScriptService.Server.Modules.Functions)
-local plotManagementFunctions = require(game.ServerScriptService.Server.Modules.plotManagementFunctions)
+local PlotManagementFunctions = require(game.ServerScriptService.Server.Modules.plotManagementFunctions)
 
 
 --[[
@@ -64,11 +64,6 @@ local function startCheckpointListenerForStage(plotID, stageNumber)
 end
 
 
-
--- send user to last checkpoint when they join
-Players.PlayerAdded:Connect(function(player)
-	Functions.teleportToLastCheckpoint(player)
-end)
 
 -- start the touch listener on the teleport part(part at the bottom that teleports you back to the start when you fall)
 local function activateTeleportPart()
@@ -197,7 +192,7 @@ local function loadStage(plotID, stage)
 end
 
 
-local function startGame()
+local function startGame(plot)
 	-- delete baseplate
 	local baseplate = game.Workspace.Baseplate
 	baseplate:Destroy()
@@ -205,7 +200,15 @@ local function startGame()
 	startDisappearingPlatforms()
 	startMovingPlatforms()
 	startLasers()
-	startCheckpointListeners()
 end
 
-startGame()
+
+
+Players.PlayerAdded:Connect(function(player)
+	-- give player a plot when they join
+	PlotManagementFunctions.givePlot(player)
+
+	-- send user to last checkpoint when they join
+	-- Functions.teleportToLastCheckpoint(player)
+	
+end)

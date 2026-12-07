@@ -40,6 +40,8 @@ function PlotManagementFunctions.newPlot()
         newPlot.Name = "Plot" .. plotID
         newPlot:SetAttribute("plotID", plotID)
         newPlot.Parent = plotsFolder
+        -- add the plot to active plots
+        PlotManagementFunctions.activePlots[plotID] = {plotID = plotID, plotFolder = newPlot}
         -- add all the things a plot needs like the start farm, plantpot and obby
         -- add farm model
         local farmModel = ServerStorage.PlotStorage.farm
@@ -48,7 +50,19 @@ function PlotManagementFunctions.newPlot()
         -- spawn new farm 50 somethings away from the last one
         local newFarmPosition = lastFarmPosition + Vector3.new(0, 0, 75)
         newFarm:PivotTo(newFarmPosition)
+
+        return newPlot
     end
+end
+
+-- make a new plot and give it to the player
+function PlotManagementFunctions.givePlot(player)
+    local plotFolder = PlotManagementFunctions.newPlot()
+    -- give the plot folder the attribute of the player
+    plotFolder:SetAttribute("player", player)
+    local plotID = plotFolder:GetAttribute("plotID")
+    local plotInfo = PlotManagementFunctions.activePlots[plotID]
+    plotInfo["player"] = player
 end
 
 
