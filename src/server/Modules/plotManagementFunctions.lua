@@ -16,9 +16,14 @@ function PlotManagementFunctions.newPlot()
         availablePlots["plot" .. i] = {plotID = i}
     end
     for _, plot in PlotManagementFunctions.activePlots do
-        if availablePlots[plot.plotID] ~= nil then
+        print(_)
+        print(plot)
+        print(plot.plotID)
+        print(availablePlots["plot" .. plot.plotID])
+        if availablePlots["plot" .. plot.plotID] ~= nil then
+            print(plot.plotID)
             local notAvailablePlotID = plot.plotID
-            availablePlots[notAvailablePlotID] = nil
+            availablePlots["plot" .. notAvailablePlotID] = nil
         end
     end
     -- create new plot instance
