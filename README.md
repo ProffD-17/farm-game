@@ -56,3 +56,15 @@ If I continue this project on next week I will:
 ![The start of the obby](readme_images/obby_start.png)
 ![Me doing the obby](readme_images/obby_middle.png)
 ![A grown sunflower ready to be harvested](readme_images/sunflower.png)
+
+
+
+
+# The Week 2(of this project) plan
+- different seeds 
+- different plants
+- different juces
+- sell juces
+
+- obby stages unlocked
+- full multiplayer, seperate plots?
