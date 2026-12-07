@@ -29,18 +29,9 @@ end)
 
 
 -- update players checkpoint value when they touch a checkpoint
-local function startCheckpointListenerForStage(plotID, stageNumber)
-	-- get plot from plotID
-	local plots = plotManagementFunctions.activePlots
-	local selectedPlot
-	for _, plot in pairs(plots) do
-		if plot.plotID == plotID then
-			selectedPlot = plot
-		end
-	end
-	if selectedPlot == nil then return end
+local function startCheckpointListenerForStage(plotFolder, stageNumber)
 	-- find checkpoint in specified stage
-	local stagesFolder = selectedPlot:FindFirstChild("Stages")
+	local stagesFolder = plotFolder:FindFirstChild("Stages")
 	local stages = stagesFolder:GetChildren()
 	for _, stage in pairs(stages) do
 		local stageName = "Stage" .. stageNumber
@@ -84,24 +75,34 @@ end
 
 
 
-local function startLasers()
-	local lasers = game.Workspace.Lasers:GetChildren()
-	for _, laser in ipairs(lasers) do
-		laser.Touched:Connect(function(partTouched)
-			local partParent = partTouched.Parent
-			local humanoid = partParent:FindFirstChild("Humanoid")
-			if humanoid and humanoid.Health > 0 then
-				humanoid.Health = 0
+local function startLasers(plotFolder, stageNumber)
+	-- find lasers in specified stage
+	local stagesFolder = plotFolder:FindFirstChild("Stages")
+	local stages = stagesFolder:GetChildren()
+	for _, stage in pairs(stages) do
+		local stageName = "Stage" .. stageNumber
+		if stage.Name == stageName then
+			local lasersFolder = stage:FindFirstChild("Lasers")
+			local lasers = lasersFolder:GetChildren()
+			for _, laser in pairs(lasers) do
+				-- make lasers deadly on touch
+				laser.Touched:Connect(function(partTouched)
+					local partParent = partTouched.Parent
+					local humanoid = partParent:FindFirstChild("Humanoid")
+					if humanoid and humanoid.Health > 0 then
+						humanoid.Health = 0
+					end
+				end)
+				local moving = laser:FindFirstChild("moving").Value or false
+				if moving then
+					local endPosition = laser:FindFirstChild("endPosition").Value
+					local moveTime = laser:FindFirstChild("movementTime").Value or 3
+					local moveLaserTweenInfo = TweenInfo.new(moveTime, Enum.EasingStyle.Linear, Enum.EasingDirection.InOut, -1, true, 0)
+					local moveLaserTween = TweenService:Create(laser, moveLaserTweenInfo, {Position = endPosition})
+					moveLaserTween:Play()
+				end	
 			end
-		end)
-		local moving = laser:FindFirstChild("moving").Value or false
-		if moving then
-			local endPosition = laser:FindFirstChild("endPosition").Value
-			local moveTime = laser:FindFirstChild("movementTime").Value or 3
-			local moveLaserTweenInfo = TweenInfo.new(moveTime, Enum.EasingStyle.Linear, Enum.EasingDirection.InOut, -1, true, 0)
-			local moveLaserTween = TweenService:Create(laser, moveLaserTweenInfo, {Position = endPosition})
-			moveLaserTween:Play()
-		end	
+		end
 	end
 end
 
@@ -187,8 +188,8 @@ local function startDisappearingPlatforms()
 	end
 end
 
-local function loadStage(plotID, stage)
-	startCheckpointListenerForStage(plotID, stage)
+local function loadStage(plotFolder, stage)
+	startCheckpointListenerForStage(plotFolder, stage)
 end
 
 
