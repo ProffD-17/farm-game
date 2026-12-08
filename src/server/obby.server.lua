@@ -214,8 +214,8 @@ Players.PlayerAdded:Connect(function(player)
 	-- give player a plot when they join
 	local plotFolder = PlotManagementFunctions.givePlot(player)
 	startGame(plotFolder)
-	task.wait(10)
 	PlotManagementFunctions.loadStage(plotFolder, 2)
+	PlotManagementFunctions.loadStage(plotFolder, 3)
 
 	-- send user to last checkpoint when they join
 	-- Functions.teleportToLastCheckpoint(player)

@@ -83,13 +83,14 @@ function PlotManagementFunctions.loadStage(plot, stageNumber)
     local plotInfo = PlotManagementFunctions.activePlots[plotID]
     local plotFarmPosition = plotInfo.farmPosition
     local stagePostion
+    -- technically pivot should be changed if the stage contains a laser or anything else that adds height but since it is only 0.5 studs for lasers it is not important right now
     if stageNumber == 1 then
         -- offset is different for first stage
         local stageOffset = Vector3.new(-70, 0, 0)
         stagePostion = plotFarmPosition + stageOffset
         cloneStage:PivotTo(stagePostion)
     else
-        local stageOffset = Vector3.new(-71, 0, 0) -- CHANGE TO MAKE STAGES SPACE PROPERLY LATER
+        local stageOffset = Vector3.new(-80, 0, 0)
         stagePostion = lastStagePosition + stageOffset
         cloneStage:PivotTo(stagePostion)
     end
