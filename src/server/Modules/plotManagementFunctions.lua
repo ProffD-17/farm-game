@@ -55,6 +55,11 @@ function PlotManagementFunctions.newPlot()
         local plotInfo = PlotManagementFunctions.activePlots[plotID]
         plotInfo["farmPosition"] = newFarmPosition
 
+        -- make stages folder
+        local stagesFolder = Instance.new("Folder")
+        stagesFolder.Name = "Stages"
+        stagesFolder.Parent = newPlot
+
         return newPlot
     end
 end
@@ -115,7 +120,7 @@ function PlotManagementFunctions.loadStage(plot, stageNumber)
     local stage = ServerStorage.PlotStorage.Stages:FindFirstChild(stageFolderName)
     -- clone folder into plot in workspace
     local cloneStage = stage:Clone()
-    cloneStage.Parent = plot
+    cloneStage.Parent = plot:FindFirstChild("Stages")
     local cloneStageModel = cloneStage.StageModel
     local stagePostion
     -- technically pivot should be changed if the stage contains a laser or anything else that adds height but since it is only 0.5 studs for lasers it is not important right now
@@ -136,7 +141,7 @@ function PlotManagementFunctions.loadStage(plot, stageNumber)
     -- store last stage position so next stage knows where to offset from
     lastStagePosition = stagePostion
     -- start stage things
-    --startLasers(plot, stageNumber)
+    startLasers(plot, stageNumber)
 
 end
 
