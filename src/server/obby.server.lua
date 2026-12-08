@@ -76,37 +76,7 @@ end
 
 
 
-local function startLasers(plotFolder, stageNumber)
-	-- find lasers in specified stage
-	local stagesFolder = plotFolder:FindFirstChild("Stages")
-	local stages = stagesFolder:GetChildren()
-	for _, stage in pairs(stages) do
-		local stageName = "Stage" .. stageNumber
-		if stage.Name == stageName then
-			local stageModel = stage.StageModel
-			local lasersFolder = stageModel:FindFirstChild("Lasers")
-			local lasers = lasersFolder:GetChildren()
-			for _, laser in pairs(lasers) do
-				-- make lasers deadly on touch
-				laser.Touched:Connect(function(partTouched)
-					local partParent = partTouched.Parent
-					local humanoid = partParent:FindFirstChild("Humanoid")
-					if humanoid and humanoid.Health > 0 then
-						humanoid.Health = 0
-					end
-				end)
-				local moving = laser:FindFirstChild("moving").Value or false
-				if moving then
-					local endPosition = laser:FindFirstChild("endPosition").Value
-					local moveTime = laser:FindFirstChild("movementTime").Value or 3
-					local moveLaserTweenInfo = TweenInfo.new(moveTime, Enum.EasingStyle.Linear, Enum.EasingDirection.InOut, -1, true, 0)
-					local moveLaserTween = TweenService:Create(laser, moveLaserTweenInfo, {Position = endPosition})
-					moveLaserTween:Play()
-				end	
-			end
-		end
-	end
-end
+
 
 
 
@@ -216,6 +186,7 @@ Players.PlayerAdded:Connect(function(player)
 	startGame(plotFolder)
 	PlotManagementFunctions.loadStage(plotFolder, 2)
 	PlotManagementFunctions.loadStage(plotFolder, 3)
+	PlotManagementFunctions.loadStage(plotFolder, 4)
 
 	-- send user to last checkpoint when they join
 	-- Functions.teleportToLastCheckpoint(player)

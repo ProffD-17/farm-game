@@ -1,5 +1,6 @@
 local Players = game:GetService("Players")
 local ServerStorage = game:GetService("ServerStorage")
+local TweenService = game:GetService("TweenService")
 -- functions for managing plots
 
 local PlotManagementFunctions = {}
@@ -69,32 +70,74 @@ function PlotManagementFunctions.givePlot(player)
     return plotFolder
 end
 
+
+-- make lasers deadly on touch and start moving lasers going back and forward
+local function startLasers(plotFolder, stageNumber)
+	-- find lasers in specified stage
+	local stagesFolder = plotFolder:FindFirstChild("Stages")
+	local stages = stagesFolder:GetChildren()
+	for _, stage in pairs(stages) do
+		local stageName = "Stage" .. stageNumber
+		if stage.Name == stageName then
+			local stageModel = stage.StageModel
+			local lasersFolder = stageModel:FindFirstChild("Lasers")
+            -- only run if stage has lasers
+            if not lasersFolder then return end
+			local lasers = lasersFolder:GetChildren()
+			for _, laser in pairs(lasers) do
+				-- make lasers deadly on touch
+				laser.Touched:Connect(function(partTouched)
+					local partParent = partTouched.Parent
+					local humanoid = partParent:FindFirstChild("Humanoid")
+					if humanoid and humanoid.Health > 0 then
+						humanoid.Health = 0
+					end
+				end)
+				local moving = laser:FindFirstChild("moving").Value or false
+				if moving then
+					local endPosition = laser:FindFirstChild("endPosition").Value
+					local moveTime = laser:FindFirstChild("movementTime").Value or 3
+					local moveLaserTweenInfo = TweenInfo.new(moveTime, Enum.EasingStyle.Linear, Enum.EasingDirection.InOut, -1, true, 0)
+					local moveLaserTween = TweenService:Create(laser, moveLaserTweenInfo, {Position = endPosition})
+					moveLaserTween:Play()
+				end	
+			end
+		end
+	end
+end
+
 -- store position of last spawned stage
 local lastStagePosition
 
 function PlotManagementFunctions.loadStage(plot, stageNumber)
     local stageFolderName = "Stage" .. stageNumber
-    print(stageFolderName)
+    -- find stage in server storage
     local stage = ServerStorage.PlotStorage.Stages:FindFirstChild(stageFolderName)
-    local stageModel = stage.StageModel
-    local cloneStage = stageModel:Clone()
+    -- clone folder into plot in workspace
+    local cloneStage = stage:Clone()
     cloneStage.Parent = plot
-    local plotID = plot:GetAttribute("plotID")
-    local plotInfo = PlotManagementFunctions.activePlots[plotID]
-    local plotFarmPosition = plotInfo.farmPosition
+    local cloneStageModel = cloneStage.StageModel
     local stagePostion
     -- technically pivot should be changed if the stage contains a laser or anything else that adds height but since it is only 0.5 studs for lasers it is not important right now
     if stageNumber == 1 then
+        -- get position of stages farm
+        local plotID = plot:GetAttribute("plotID")
+        local plotInfo = PlotManagementFunctions.activePlots[plotID]
+        local plotFarmPosition = plotInfo.farmPosition
         -- offset is different for first stage
         local stageOffset = Vector3.new(-70, 0, 0)
         stagePostion = plotFarmPosition + stageOffset
-        cloneStage:PivotTo(stagePostion)
+        cloneStageModel:PivotTo(stagePostion)
     else
         local stageOffset = Vector3.new(-80, 0, 0)
         stagePostion = lastStagePosition + stageOffset
-        cloneStage:PivotTo(stagePostion)
+        cloneStageModel:PivotTo(stagePostion)
     end
+    -- store last stage position so next stage knows where to offset from
     lastStagePosition = stagePostion
+    -- start stage things
+    --startLasers(plot, stageNumber)
+
 end
 
 return PlotManagementFunctions
