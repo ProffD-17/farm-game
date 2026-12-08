@@ -100,12 +100,27 @@ local function startLasers(plotFolder, stageNumber)
 				end)
 				local moving = laser:FindFirstChild("moving").Value or false
 				if moving then
-					local endPosition = laser:FindFirstChild("endPosition").Value
-					local moveTime = laser:FindFirstChild("movementTime").Value or 3
+					local moveDirection = laser:FindFirstChild("moveDirection").Value
+                    local moveDistance = laser:FindFirstChild("moveDistance").Value
+					local moveTime = laser:FindFirstChild("movementTime").Value
 					local moveLaserTweenInfo = TweenInfo.new(moveTime, Enum.EasingStyle.Linear, Enum.EasingDirection.InOut, -1, true, 0)
+                    local laserPosition = laser.Position
+                    local endPosition
+                    if moveDirection == "Z" then
+                        endPosition = Vector3.new(0, 0, moveDistance) + laserPosition
+                    elseif moveDirection == "X" then
+                        endPosition = Vector3.new(moveDistance, 0, 0) + laserPosition
+                    else
+                        -- assume Y
+                        endPosition = Vector3.new(0, moveDistance, 0) + laserPosition
+                    end
+                    print("start pos: ", laserPosition)
+                    print("end pos: ", endPosition)
+                    print(moveDirection)
+                    print(moveDistance)
 					local moveLaserTween = TweenService:Create(laser, moveLaserTweenInfo, {Position = endPosition})
 					moveLaserTween:Play()
-				end	
+				end
 			end
 		end
 	end
