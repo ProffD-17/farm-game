@@ -141,8 +141,74 @@ local function startLasers(plotFolder, stageNumber)
 	end
 end
 
+
 -- dissapearing platforms
-local function startDisappearingPlatforms(plotFolder, stageNumber)
+local function startDisappearingPlatforms(platforms)
+    for _, platform in pairs(platforms) do
+        local dissapearing = platform:FindFirstChild("disappearing")
+        if dissapearing.Value then
+            -- stops it from running multiple times at once
+            local debounce = false
+            -- disappear on touch
+            platform.Touched:Connect(function(partTouched)
+                if debounce then return end
+                debounce = true
+                local partParent = partTouched.Parent
+                local humanoid = partParent:FindFirstChild("Humanoid")
+                local disapearingTime = platform:FindFirstChild("disappearingTime").Value
+                if humanoid and humanoid.Health > 0 then
+                    -- make the platform fade away then disappear
+                    local tweenInfo = TweenInfo.new(disapearingTime, Enum.EasingStyle.Linear)
+                    local disappeared = {Transparency = 1}
+                    local disappearTween = TweenService:Create(platform, tweenInfo, disappeared)
+                    local function disappear()
+                        disappearTween:Play()
+                        disappearTween.Completed:Wait()
+                        platform.CanCollide = false
+                    end
+                    -- make the platform reappear
+                    local function reappear()
+                        platform.CanCollide = true
+                        platform.Transparency = 0
+                        print("reappeared")
+                        debounce = false
+                    end
+                    disappear()
+                    -- reappear after a delay
+                    local disappearingDelay = platform:FindFirstChild("disappearingDelay").Value
+                    task.delay(disappearingDelay, reappear)
+                end
+                debounce = false
+            end)
+        end
+    end
+end
+
+
+local function movePlatform(platform, endPosition, movementTime)
+	local tweenInfo = TweenInfo.new(movementTime, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true)
+	local tweenMove = TweenService:Create(platform, tweenInfo, {Position = endPosition})
+	tweenMove:Play()
+end
+
+
+local function startMovingPlatforms(platforms)
+    for _, platform in pairs(platforms) do
+        local moving = platform:FindFirstChild("moving")
+		if moving.Value then
+			local startPosition = platform.Position
+			local moveSize = Vector3.new(0, 10, 0)
+			local endPosition = startPosition + moveSize
+			local movementTime = platform:FindFirstChild("movementTime").Value
+			task.spawn(function()
+				movePlatform(platform, endPosition, movementTime)
+			end)
+		end
+    end
+end
+
+
+local function startPlatforms(plotFolder, stageNumber)
     -- find platforms in specified stage
 	local stagesFolder = plotFolder:FindFirstChild("Stages")
 	local stages = stagesFolder:GetChildren()
@@ -152,47 +218,12 @@ local function startDisappearingPlatforms(plotFolder, stageNumber)
 			local stageModel = stage.StageModel
 			local platformsFolder = stageModel:FindFirstChild("Platforms")
             local platforms = platformsFolder:GetChildren()
-            for _, platform in pairs(platforms) do
-                local dissapearing = platform:FindFirstChild("disappearing")
-                if dissapearing.Value then
-                    -- stops it from running multiple times at once
-                    local debounce = false
-                    -- disappear on touch
-                    platform.Touched:Connect(function(partTouched)
-                        if debounce then return end
-                        debounce = true
-                        local partParent = partTouched.Parent
-                        local humanoid = partParent:FindFirstChild("Humanoid")
-                        local disapearingTime = platform:FindFirstChild("disappearingTime").Value
-                        if humanoid and humanoid.Health > 0 then
-                            -- make the platform fade away then disappear
-                            local tweenInfo = TweenInfo.new(disapearingTime, Enum.EasingStyle.Linear)
-                            local disappeared = {Transparency = 1}
-                            local disappearTween = TweenService:Create(platform, tweenInfo, disappeared)
-                            local function disappear()
-                                disappearTween:Play()
-                                disappearTween.Completed:Wait()
-                                platform.CanCollide = false
-                            end
-                            -- make the platform reappear
-                            local function reappear()
-                                platform.CanCollide = true
-                                platform.Transparency = 0
-                                print("reappeared")
-                                debounce = false
-                            end
-                            disappear()
-                            -- reappear after a delay
-                            local disappearingDelay = platform:FindFirstChild("disappearingDelay").Value
-                            task.delay(disappearingDelay, reappear)
-                        end
-                        debounce = false
-                    end)
-                end
-            end
+            startDisappearingPlatforms(platforms)
+            startMovingPlatforms(platforms)
 		end
 	end
 end
+
 
 -- store position of last spawned stage
 local lastStagePosition
@@ -225,7 +256,7 @@ function PlotManagementFunctions.loadStage(plot, stageNumber)
     lastStagePosition = stagePostion
     -- start stage things
     startLasers(plot, stageNumber)
-    startDisappearingPlatforms(plot, stageNumber)
+    startPlatforms(plot, stageNumber)
 end
 
 return PlotManagementFunctions

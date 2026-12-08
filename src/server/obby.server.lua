@@ -78,40 +78,6 @@ end
 
 
 
-
-
-local function movePlatform(platform, startPosition, endPosition, movementTime)
-	local tweenInfo = TweenInfo.new(movementTime, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut)
-	local tweenUp = TweenService:Create(platform, tweenInfo, {Position = endPosition})
-	local tweenDown = TweenService:Create(platform, tweenInfo, {Position = startPosition})
-	while true do
-		tweenUp:Play()
-		tweenUp.Completed:Wait()
-		tweenDown:Play()
-		tweenDown.Completed:Wait()
-	end
-end
-
-
-local function startMovingPlatforms()
-    local platforms = game.Workspace.Platforms:GetChildren()
-    for _, platform in pairs(platforms) do
-        local moving = platform:FindFirstChild("moving")
-        local startPosition = platform.Position
-        
-		if moving.Value then
-			local moveSize = Vector3.new(0, 10, 0)
-			local endPosition = startPosition + moveSize
-			local movementTime = platform:FindFirstChild("movementTime").Value
-			task.spawn(function()
-				movePlatform(platform, startPosition, endPosition, movementTime)
-			end)
-		end
-    end
-end
-
-
-
 local teleportToLastCheckpointEvent = game.ReplicatedStorage.Shared:WaitForChild("teleportPlayerToLastCheckpoint")
 teleportToLastCheckpointEvent.OnServerEvent:Connect(function(player)
 	Functions.teleportToLastCheckpoint(player)
