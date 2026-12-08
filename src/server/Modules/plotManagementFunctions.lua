@@ -73,6 +73,22 @@ function PlotManagementFunctions.newPlot()
     end
 end
 
+
+-- get plot folder from player
+function PlotManagementFunctions.plotFolderFromPlayer(player)
+    local activePlots = PlotManagementFunctions.activePlots
+	local plotFolder
+	for plotID, plotInfo in activePlots do
+		local plotOwner = plotInfo.player
+		if plotOwner == player then
+			plotFolder = plotInfo.plotFolder
+			break
+		end
+	end
+    return plotFolder
+end
+
+
 -- make a new plot and give it to the player
 function PlotManagementFunctions.givePlot(player)
     local plotFolder = PlotManagementFunctions.newPlot()
@@ -81,13 +97,6 @@ function PlotManagementFunctions.givePlot(player)
     local plotID = plotFolder:GetAttribute("plotID")
     local plotInfo = PlotManagementFunctions.activePlots[plotID]
     plotInfo["player"] = player
-    -- put player on plots start
-    local plotFarm = plotFolder:FindFirstChild("farm")
-    local farmDirt = plotFarm:FindFirstChild("Dirt")
-    local spawnOffset = Vector3.new(0, 10, 0)
-    local plotStartPosition = farmDirt.CFrame + spawnOffset
-    local character = player.Character or player.CharacterAdded:Wait()
-    character:PivotTo(plotStartPosition)
     return plotFolder
 end
 
@@ -231,10 +240,8 @@ local function startCheckpointListener(plotFolder, stageNumber)
 		if stage.Name == stageName then
 			local stageModel = stage.StageModel
 			local checkpoint = stageModel:FindFirstChild("checkpoint")
-            print(checkpoint)
 			-- add event listener to checkpoint
 			checkpoint.Touched:Connect(function(partTouched)
-                print("Touched checkpoint: ", checkpoint.Name)
 				-- check it is an alive player that touched
 				local partParent = partTouched.Parent
 				local humanoid = partParent:FindFirstChild("Humanoid")
@@ -243,7 +250,6 @@ local function startCheckpointListener(plotFolder, stageNumber)
 				if player and humanoidRootPart and humanoid and humanoid.Health > 0 and stageNumber > player.leaderstats.checkpoint.Value then
 					-- update players checkpoint counter
 					player.leaderstats.checkpoint.Value = stageNumber
-                    print("updated checkpoint")
 				end
 			end)
             break

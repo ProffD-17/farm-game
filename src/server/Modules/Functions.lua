@@ -4,49 +4,49 @@ local Functions = {}
 local DatastoreFunctions = require(game.ServerScriptService.Server.Modules.datastoreFunctions)
 local PlotManagementFunctions = require(game.ServerScriptService.Server.Modules.plotManagementFunctions)
 
+
+-- teleport player to the start of their plot(middle of farm)
+function Functions.teleportToStart(player)
+    local plotFolder = PlotManagementFunctions.plotFolderFromPlayer(player)
+    -- put player on plots start
+    local plotFarm = plotFolder:FindFirstChild("farm")
+    local farmDirt = plotFarm:FindFirstChild("Dirt")
+    local spawnOffset = Vector3.new(0, 10, 0)
+    local plotStartPosition = farmDirt.CFrame + spawnOffset
+    local character = player.Character or player.CharacterAdded:Wait()
+    character:PivotTo(plotStartPosition)
+end
+
+
 -- teleport player to thier last saved checkpoint
 function Functions.teleportToLastCheckpoint(player)
-	-- get plot number
-	local activePlots = PlotManagementFunctions.activePlots
-	
 	-- wait for player to load
 	local character = player.Character or player.CharacterAdded:Wait()
 	local humanoidRootPart = character:WaitForChild("HumanoidRootPart")
 	-- get players checkpoint number
 	local leaderstats = player:WaitForChild("leaderstats")
-	-- set to spawn if no checkpoint number is found
 	local checkpointNumberCounter = leaderstats:WaitForChild("checkpoint")
 	local checkpointNumber = checkpointNumberCounter and checkpointNumberCounter.Value or 0
-	-- find checkpoint with matching checkpoint number and teleport player to it
-	local checkpointsFolder = game.Workspace:WaitForChild("Checkpoints")
-	for _, checkpoint in pairs(checkpointsFolder:GetChildren()) do
-		-- make sure all childern are loaded
-		checkpointsFolder:WaitForChild(checkpoint.Name)
-		if checkpoint:WaitForChild("checkpointNumber").Value == checkpointNumber then
-			local checkPointCFrame = checkpoint.CFrame
-			local heightOffset = Vector3.new(0, 10, 0)
-			humanoidRootPart.CFrame = checkPointCFrame + heightOffset
-			return
-		end
+	-- teleport to start if player has no checkpoint
+	if checkpointNumber == 0 then
+		Functions.teleportToStart(player)
+		return
 	end
-	local checkPointCFrame = game.Workspace.SpawnLocation.CFrame
+	-- find checkpoint in stage with matching checkpoint number and teleport player to it
+	local stageName = "Stage" .. checkpointNumber
+	print(stageName)
+	-- get plot folder
+	local plotFolder = PlotManagementFunctions.plotFolderFromPlayer(player)
+	-- find stage
+	local stageFolder = plotFolder:FindFirstChild("Stages")
+	local stage = stageFolder:FindFirstChild(stageName)
+	-- find checkpoint
+	local stageModel = stage.StageModel
+	local checkpoint = stageModel.checkpoint
+	-- teleport player to checkpoint
+	local checkPointCFrame = checkpoint.CFrame
 	local heightOffset = Vector3.new(0, 10, 0)
 	humanoidRootPart.CFrame = checkPointCFrame + heightOffset
-end
-
-
--- NOT UPDATED
--- reset players position to the set start
-local workspace = game:WaitForChild("Workspace")
-local start = workspace:WaitForChild("SpawnLocation")
-local startCFrame = start.CFrame
-function Functions.teleportToStart(player)
-	print("teleport started")
-	local character = player.Character
-	local humanoidRootPart = character:FindFirstChild("HumanoidRootPart")
-	local heightOffset = Vector3.new(0, 10, 0)
-	humanoidRootPart.CFrame = startCFrame + heightOffset
-	print("teleport finished")
 end
 
 
