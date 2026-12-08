@@ -175,6 +175,7 @@ startGame()
 
 
 Players.PlayerAdded:Connect(function(player)
+	print("Player joined: ", player)
 	-- give player a plot when they join
 	local plotFolder = PlotManagementFunctions.givePlot(player)
 	PlotManagementFunctions.loadStage(plotFolder, 1)

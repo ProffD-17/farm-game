@@ -13,6 +13,7 @@ local lastFarmPosition
 
 -- make a new plot
 function PlotManagementFunctions.newPlot()
+    print("giving plot")
     -- find a available plot id by ruling out all in use ones
     -- dummy table of all possible plots
     local availablePlots = {}
@@ -50,11 +51,13 @@ function PlotManagementFunctions.newPlot()
         -- spawn new farm 50 somethings away from the last one
         local newFarmPosition
         if not lastFarmPosition then
+            -- make first farm spawn in the middle of the world
             newFarmPosition = CFrame.new(0, 2, 0)
         else
-            -- set next to last one
+            -- set next to last one plus offset
             newFarmPosition = lastFarmPosition + Vector3.new(0, 0, 75)
         end
+        lastFarmPosition = newFarmPosition
 
         newFarm:PivotTo(newFarmPosition)
 
@@ -74,6 +77,7 @@ end
 -- make a new plot and give it to the player
 function PlotManagementFunctions.givePlot(player)
     local plotFolder = PlotManagementFunctions.newPlot()
+    print("plot given")
     -- give the plot folder the attribute of the player
     plotFolder:SetAttribute("player", player)
     local plotID = plotFolder:GetAttribute("plotID")
