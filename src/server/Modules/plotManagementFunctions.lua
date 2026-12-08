@@ -13,7 +13,6 @@ local lastFarmPosition
 
 -- make a new plot
 function PlotManagementFunctions.newPlot()
-    print("giving plot")
     -- find a available plot id by ruling out all in use ones
     -- dummy table of all possible plots
     local availablePlots = {}
@@ -77,7 +76,6 @@ end
 -- make a new plot and give it to the player
 function PlotManagementFunctions.givePlot(player)
     local plotFolder = PlotManagementFunctions.newPlot()
-    print("plot given")
     -- give the plot folder the attribute of the player
     plotFolder:SetAttribute("player", player)
     local plotID = plotFolder:GetAttribute("plotID")
@@ -89,7 +87,6 @@ function PlotManagementFunctions.givePlot(player)
     local spawnOffset = Vector3.new(0, 10, 0)
     local plotStartPosition = farmDirt.CFrame + spawnOffset
     local character = player.Character or player.CharacterAdded:Wait()
-    print(plotStartPosition)
     character:PivotTo(plotStartPosition)
     return plotFolder
 end
@@ -170,7 +167,6 @@ local function startDisappearingPlatforms(platforms)
                     local function reappear()
                         platform.CanCollide = true
                         platform.Transparency = 0
-                        print("reappeared")
                         debounce = false
                     end
                     disappear()
@@ -225,6 +221,37 @@ local function startPlatforms(plotFolder, stageNumber)
 end
 
 
+-- update players checkpoint value when they touch a checkpoint
+local function startCheckpointListener(plotFolder, stageNumber)
+	-- find checkpoint in specified stage
+	local stagesFolder = plotFolder:FindFirstChild("Stages")
+	local stages = stagesFolder:GetChildren()
+	for _, stage in pairs(stages) do
+		local stageName = "Stage" .. stageNumber
+		if stage.Name == stageName then
+			local stageModel = stage.StageModel
+			local checkpoint = stageModel:FindFirstChild("checkpoint")
+            print(checkpoint)
+			-- add event listener to checkpoint
+			checkpoint.Touched:Connect(function(partTouched)
+                print("Touched checkpoint: ", checkpoint.Name)
+				-- check it is an alive player that touched
+				local partParent = partTouched.Parent
+				local humanoid = partParent:FindFirstChild("Humanoid")
+				local humanoidRootPart = partParent:FindFirstChild("HumanoidRootPart")
+				local player = Players:GetPlayerFromCharacter(partParent)
+				if player and humanoidRootPart and humanoid and humanoid.Health > 0 and stageNumber > player.leaderstats.checkpoint.Value then
+					-- update players checkpoint counter
+					player.leaderstats.checkpoint.Value = stageNumber
+                    print("updated checkpoint")
+				end
+			end)
+            break
+		end
+	end
+end
+
+
 -- store position of last spawned stage
 local lastStagePosition
 
@@ -257,6 +284,7 @@ function PlotManagementFunctions.loadStage(plot, stageNumber)
     -- start stage things
     startLasers(plot, stageNumber)
     startPlatforms(plot, stageNumber)
+    startCheckpointListener(plot, stageNumber)
 end
 
 return PlotManagementFunctions

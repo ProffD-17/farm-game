@@ -2,12 +2,17 @@ local Players = game:GetService("Players")
 local Functions = {}
 
 local DatastoreFunctions = require(game.ServerScriptService.Server.Modules.datastoreFunctions)
+local PlotManagementFunctions = require(game.ServerScriptService.Server.Modules.plotManagementFunctions)
 
+-- teleport player to thier last saved checkpoint
 function Functions.teleportToLastCheckpoint(player)
-	-- get players checkpoint number
+	-- get plot number
+	local activePlots = PlotManagementFunctions.activePlots
+	
+	-- wait for player to load
 	local character = player.Character or player.CharacterAdded:Wait()
-	if not character then return end
 	local humanoidRootPart = character:WaitForChild("HumanoidRootPart")
+	-- get players checkpoint number
 	local leaderstats = player:WaitForChild("leaderstats")
 	-- set to spawn if no checkpoint number is found
 	local checkpointNumberCounter = leaderstats:WaitForChild("checkpoint")
@@ -30,6 +35,7 @@ function Functions.teleportToLastCheckpoint(player)
 end
 
 
+-- NOT UPDATED
 -- reset players position to the set start
 local workspace = game:WaitForChild("Workspace")
 local start = workspace:WaitForChild("SpawnLocation")

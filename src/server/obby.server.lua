@@ -28,36 +28,11 @@ end)
 ]]
 
 
--- update players checkpoint value when they touch a checkpoint
-local function startCheckpointListenerForStage(plotFolder, stageNumber)
-	-- find checkpoint in specified stage
-	local stagesFolder = plotFolder:FindFirstChild("Stages")
-	local stages = stagesFolder:GetChildren()
-	for _, stage in pairs(stages) do
-		local stageName = "Stage" .. stageNumber
-		if stage.Name == stageName then
-			local stageModel = stage.StageModel
-			local checkpoint = stageModel:FindFirstChild("checkpoint")
-			-- add event listener to checkpoint
-			checkpoint.Touched:Connect(function(partTouched)
-				-- check it is an alive player that touched
-				local partParent = partTouched.Parent
-				local humanoid = partParent:FindFirstChild("Humanoid")
-				local humanoidRootPart = partParent:FindFirstChild("HumanoidRootPart")
-				local player = Players:GetPlayerFromCharacter(partParent)
-				if player and humanoidRootPart and humanoid and humanoid.Health > 0 and checkpoint:FindFirstChild("checkpointNumber").Value > player.leaderstats.checkpoint.Value then
-					-- update players checkpoint counter
-					player.leaderstats.checkpoint.Value = stageNumber
-				end
-			end)
-			return
-		end
-	end
-end
 
 
 
--- start the touch listener on the teleport part(part at the bottom that teleports you back to the start when you fall)
+
+-- start the touch listener on the teleport part(part at the bottom that teleports you back to the start when you fall
 local function activateTeleportPart()
 	local teleportPart = game.Workspace.TeleportPart
 		teleportPart.CanCollide = false
@@ -74,24 +49,18 @@ local function activateTeleportPart()
 end
 
 
-
-
-
-
 local teleportToLastCheckpointEvent = game.ReplicatedStorage.Shared:WaitForChild("teleportPlayerToLastCheckpoint")
 teleportToLastCheckpointEvent.OnServerEvent:Connect(function(player)
 	Functions.teleportToLastCheckpoint(player)
 end)
 
 
-
-
-
-
 local function startGame()
 	-- delete baseplate
 	local baseplate = game.Workspace.Baseplate
 	baseplate:Destroy()
+	-- maybe move this to StageModel so it spawns in as needed if I have time
+	activateTeleportPart()
 end
 startGame()
 
