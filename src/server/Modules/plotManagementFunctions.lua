@@ -8,8 +8,8 @@ local PlotManagementFunctions = {}
 -- store plot info
 PlotManagementFunctions.activePlots = {}
 
--- last farm model spawn set to the first one to start
-local lastFarmPosition = CFrame.new(0, 2, 0)
+-- keep track of where last farm was spawned
+local lastFarmPosition
 
 -- make a new plot
 function PlotManagementFunctions.newPlot()
@@ -21,7 +21,6 @@ function PlotManagementFunctions.newPlot()
         availablePlots["plot" .. i] = {plotID = i}
     end
     for _, plot in PlotManagementFunctions.activePlots do
-        print(availablePlots["plot" .. plot.plotID])
         if availablePlots["plot" .. plot.plotID] ~= nil then
             local notAvailablePlotID = plot.plotID
             availablePlots["plot" .. notAvailablePlotID] = nil
@@ -34,6 +33,7 @@ function PlotManagementFunctions.newPlot()
     end
     if availablePlotsLength > 0 then
         -- create new plot instance
+        -- get first available plot
         local plotName, plotInfo = next(availablePlots)
         local plotID = plotInfo["plotID"]
         local plotsFolder = game.Workspace:WaitForChild("Plots")
@@ -48,11 +48,18 @@ function PlotManagementFunctions.newPlot()
         local newFarm = farmModel:Clone()
         newFarm.Parent = newPlot
         -- spawn new farm 50 somethings away from the last one
-        local newFarmPosition = lastFarmPosition + Vector3.new(0, 0, 75)
+        local newFarmPosition
+        if not lastFarmPosition then
+            newFarmPosition = CFrame.new(0, 2, 0)
+        else
+            -- set next to last one
+            newFarmPosition = lastFarmPosition + Vector3.new(0, 0, 75)
+        end
+
         newFarm:PivotTo(newFarmPosition)
 
         -- add the farm position to the plot info
-        local plotInfo = PlotManagementFunctions.activePlots[plotID]
+        plotInfo = PlotManagementFunctions.activePlots[plotID]
         plotInfo["farmPosition"] = newFarmPosition
 
         -- make stages folder
@@ -72,6 +79,14 @@ function PlotManagementFunctions.givePlot(player)
     local plotID = plotFolder:GetAttribute("plotID")
     local plotInfo = PlotManagementFunctions.activePlots[plotID]
     plotInfo["player"] = player
+    -- put player on plots start
+    local plotFarm = plotFolder:FindFirstChild("farm")
+    local farmDirt = plotFarm:FindFirstChild("Dirt")
+    local spawnOffset = Vector3.new(0, 10, 0)
+    local plotStartPosition = farmDirt.CFrame + spawnOffset
+    local character = player.Character or player.CharacterAdded:Wait()
+    print(plotStartPosition)
+    character:PivotTo(plotStartPosition)
     return plotFolder
 end
 
@@ -114,10 +129,6 @@ local function startLasers(plotFolder, stageNumber)
                         -- assume Y
                         endPosition = Vector3.new(0, moveDistance, 0) + laserPosition
                     end
-                    print("start pos: ", laserPosition)
-                    print("end pos: ", endPosition)
-                    print(moveDirection)
-                    print(moveDistance)
 					local moveLaserTween = TweenService:Create(laser, moveLaserTweenInfo, {Position = endPosition})
 					moveLaserTween:Play()
 				end

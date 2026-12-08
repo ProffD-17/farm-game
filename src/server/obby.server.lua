@@ -165,25 +165,19 @@ local function loadStage(plotFolder, stage)
 end
 
 
-local function startGame(plot)
-	PlotManagementFunctions.loadStage(plot, 1)
+local function startGame()
 	-- delete baseplate
 	local baseplate = game.Workspace.Baseplate
 	baseplate:Destroy()
-	--[[
-	activateTeleportPart()
-	startDisappearingPlatforms()
-	startMovingPlatforms()
-	startLasers()
-	]]
 end
+startGame()
 
 
 
 Players.PlayerAdded:Connect(function(player)
 	-- give player a plot when they join
 	local plotFolder = PlotManagementFunctions.givePlot(player)
-	startGame(plotFolder)
+	PlotManagementFunctions.loadStage(plotFolder, 1)
 	PlotManagementFunctions.loadStage(plotFolder, 2)
 	PlotManagementFunctions.loadStage(plotFolder, 3)
 	PlotManagementFunctions.loadStage(plotFolder, 4)
