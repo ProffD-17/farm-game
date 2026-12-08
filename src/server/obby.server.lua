@@ -119,50 +119,7 @@ end)
 
 
 
--- dissapearing platforms
-local function startDisappearingPlatforms()
-	local platforms = game.Workspace.Platforms:GetChildren()
-	for _, platform in pairs(platforms) do
-		local dissapearing = platform:FindFirstChild("disappearing")
-		if dissapearing.Value then
-			-- stops it from running multiple times at once
-			local debounce = false
-			platform.Touched:Connect(function(partTouched)
-				if debounce then return end
-				debounce = true
-				local partParent = partTouched.Parent
-				local humanoid = partParent:FindFirstChild("Humanoid")
-				local disapearingTime = platform:FindFirstChild("disappearingTime").Value or 2
-				if humanoid and humanoid.Health > 0 then
-					local tweenInfo = TweenInfo.new(disapearingTime, Enum.EasingStyle.Linear)
-					local disappeared = {Transparency = 1}
-					local disappearTween = TweenService:Create(platform, tweenInfo, disappeared)
-					local function disappear()
-						print("disappearing")
-						disappearTween:Play()
-						disappearTween.Completed:Wait()
-						platform.CanCollide = false
-						print("disappeared")
-					end
-					local disappearingDelay = platform:FindFirstChild("disappearingDelay").Value or 3
-					local function reappear()
-						platform.CanCollide = true
-						platform.Transparency = 0
-						print("reappeared")
-						debounce = false
-					end
-					disappear()
-					task.delay(disappearingDelay, reappear)
-				end
-				debounce = false
-			end)
-		end
-	end
-end
 
-local function loadStage(plotFolder, stage)
-	startCheckpointListenerForStage(plotFolder, stage)
-end
 
 
 local function startGame()
