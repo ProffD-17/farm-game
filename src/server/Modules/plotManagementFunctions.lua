@@ -329,12 +329,13 @@ function PlotManagementFunctions.spawnSeed(plot)
         return
     end
     local lastCheckpointCFrame = lastCheckpoint.CFrame
-    local heightOffset = Vector3.new(0, 5, 0)
+    local heightOffset = Vector3.new(0, 3, 0)
     local seedCFrame = lastCheckpointCFrame + heightOffset
     -- make seed
     local seed = ServerStorage.PlotStorage.plusSeed
     local newSeed = seed:Clone()
     newSeed.Parent = plot
+    newSeed.CFrame = seedCFrame
 end
 
 

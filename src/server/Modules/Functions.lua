@@ -34,12 +34,17 @@ function Functions.teleportToLastCheckpoint(player)
 	end
 	-- find checkpoint in stage with matching checkpoint number and teleport player to it
 	local stageName = "Stage" .. checkpointNumber
-	print(stageName)
 	-- get plot folder
 	local plotFolder = PlotManagementFunctions.plotFolderFromPlayer(player)
 	-- find stage
 	local stageFolder = plotFolder:FindFirstChild("Stages")
 	local stage = stageFolder:FindFirstChild(stageName)
+	-- dont let player teleport to stage that is not spawned in
+	if not stage then
+		warn("Tried to teleport to stage that is not spawned")
+		Functions.teleportToStart(player)
+		return
+	end
 	-- find checkpoint
 	local stageModel = stage.StageModel
 	local checkpoint = stageModel.checkpoint
