@@ -56,5 +56,5 @@ Players.PlayerAdded:Connect(function(player)
 	Functions.teleportToLastCheckpoint(player)
 
 	-- test grow plant
-	FarmingFunctions.growPlant(plotFolder, "Strawberry")
+	FarmingFunctions.growPlant(plotFolder, "Sunflower")
 end)

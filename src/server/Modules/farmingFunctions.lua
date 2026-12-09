@@ -77,22 +77,24 @@ populatePlantNames()
 
 -- TODO
 -- remove all  spawned plant stage models in the plot
-local function clearPlant(plot)
-
+local function clearPlant(plotPlantFolder)
+    local plants = plotPlantFolder:GetChildren()
+    for _, plant in plants do
+        plant:Destroy()
+    end
 end
 
 
-local function setPlantStage(plant, plantpot, stage, plot)
+-- set a plots plant to a stage of a plant
+local function setPlantStage(plant, plantpot, stage, plotPlantFolder)
     -- remove previous stages
-    clearPlant(plot)
+    clearPlant(plotPlantFolder)
     -- get plant stage model
     local plantStageModelName = "Stage" .. stage
-    print(plantStageModelName)
     local plantStageModel = plant:FindFirstChild(plantStageModelName)
     -- clone plant stage model
-    print(plantStageModel)
     local plantStage = plantStageModel:Clone()
-    plantStage.Parent = plot
+    plantStage.Parent = plotPlantFolder
     -- find top of plantpot
     local plantpotCFrame, plantpotSize = plantpot:GetBoundingBox()
     -- find bottom of plant stage model
@@ -106,6 +108,13 @@ end
 
 -- grow a plant in a plot
 function FarmingFunctions.growPlant(plot, plantName)
+    -- store plant in a folder called Plant in plot
+    local plotPlantFolder = plot:FindFirstChild("Plant")
+    if not plotPlantFolder then
+        plotPlantFolder = Instance.new("Folder")
+        plotPlantFolder.Name = "Plant"
+        plotPlantFolder.Parent = plot
+    end
     print("Growing plant")
     -- check plant name is a valid plant
     if not Functions.isInTable(plantNames, plantName) then return end
@@ -116,14 +125,13 @@ function FarmingFunctions.growPlant(plot, plantName)
     local plantsFolder = game.ServerStorage.PlantStorage.Plants
     local plant = plantsFolder:FindFirstChild(plantName)
     -- change plant stage every second
-    local STAGE_CHANGE_DELAY = 5
+    local STAGE_CHANGE_DELAY = 1
     local plantStages = plant:GetChildren()
     local plantStagesCount = #plantStages
     print(plantStagesCount)
     for i = 1, plantStagesCount do
-        setPlantStage(plant, plantpot, i, plot)
+        setPlantStage(plant, plantpot, i, plotPlantFolder)
         task.wait(STAGE_CHANGE_DELAY)
-        print("stage updated")
     end
 end
 
