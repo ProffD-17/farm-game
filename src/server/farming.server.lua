@@ -80,25 +80,12 @@ local function growPlant()
     -- when plant is grown take away option to plant and give option to harvest
     harvestPrompt.Enabled = true
 end
+]]
 
 -- grow plant when seed is planted if player has a seed
 
 plantPrompt.Triggered:Connect(function(player)
-    -- check players seeds
-    local leaderstats = player:FindFirstChild("leaderstats")
-    local seedCounter = leaderstats:FindFirstChild("seedCount")
-    if not seedCounter then
-        print("you need a seed to plant a seed")
-        return
-    end
-    local seedCount = seedCounter.Value
-    if not (seedCount > 0) then
-        print("you need a seed to plant a seed")
-        return
-    end
-    seedCounter.Value -= 1
-    DatastoreFunctions.saveSeedCount(player)
-    growPlant()
+    
 end)
 
 -- reset plant to plantable and no stage visible
@@ -122,6 +109,7 @@ harvestPrompt.Triggered:Connect(function(player)
 end)
 
 
+--[[
 
 -- let me reset my seeds for testing
 local resetSeedsPart = workspace:WaitForChild("resetSeeds")

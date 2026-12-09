@@ -49,12 +49,11 @@ Players.PlayerAdded:Connect(function(player)
 	PlotManagementFunctions.loadStage(plotFolder, 2)
 	PlotManagementFunctions.loadStage(plotFolder, 3)
 	PlotManagementFunctions.loadStage(plotFolder, 4)
+	-- spawn seed
 	PlotManagementFunctions.spawnSeed(plotFolder)
 	FarmingFunctions.startSeed(plotFolder)
 
 	-- send user to last checkpoint when they join
 	Functions.teleportToLastCheckpoint(player)
-
-	-- test grow plant
-	FarmingFunctions.growPlant(plotFolder, "Strawberry")
+	
 end)

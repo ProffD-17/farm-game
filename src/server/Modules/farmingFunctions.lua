@@ -105,7 +105,6 @@ local function setPlantStage(plant, plantpot, stage, plotPlantFolder)
     -- save rotation
     local plantRotation = plantStage:GetPivot().Rotation
     local newPlantPosition = plantpot:GetPivot().Position + Vector3.new(0, offset, 0)
-
     plantStage:PivotTo(CFrame.new(newPlantPosition) * plantRotation)
 end
 
@@ -137,6 +136,43 @@ function FarmingFunctions.growPlant(plot, plantName)
         setPlantStage(plant, plantpot, i, plotPlantFolder)
         task.wait(STAGE_CHANGE_DELAY)
     end
+end
+
+
+-- start the harvest prompt listener on a plot
+function FarmingFunctions.startHarvestPrompt(plot)
+    
+end
+
+
+-- start the plant prompt listener on a plot
+function FarmingFunctions.startPlantPrompt(plot)
+    -- get plant prompt
+    local plantpot = plot.plantpot
+    local plantPrompt = plantpot.plantPotFront.plantSeedPrompt
+    -- disable harvest prompt
+    local harvestPrompt = plantpot.plantPotFront.harvestSeedPrompt
+    harvestPrompt.Enabled = false
+    plantPrompt.Triggered:Connect(function(player)
+        -- check players seeds
+        local leaderstats = player:FindFirstChild("leaderstats")
+        local seedCounter = leaderstats:FindFirstChild("seedCount")
+        if not seedCounter then
+            print("you need a seed to plant a seed")
+            return
+        end
+        local seedCount = seedCounter.Value
+        if not (seedCount > 0) then
+            print("you need a seed to plant a seed")
+            return
+        end
+        -- take away seed
+        seedCounter.Value -= 1
+        DatastoreFunctions.saveSeedCount(player)
+        -- grow plant
+        local plant = "Strawberry"
+        FarmingFunctions.growPlant(plot, plant)
+    end)
 end
 
 
