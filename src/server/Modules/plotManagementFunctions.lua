@@ -320,6 +320,18 @@ local function findLastCheckpoint(plot)
 end
 
 
+-- remove all of the seeds from a plot
+function PlotManagementFunctions.removeAllSeeds(plot)
+    local stageFolder = plot:FindFirstChild("Stages")
+    local stages = stageFolder:GetChildren()
+    for _, stage in stages do
+        local seed = stage:FindFirstChild("plusSeed")
+        seed:Destroy()
+    end
+end
+
+
+
 -- place a seed on the last checkpoint of the stage
 function PlotManagementFunctions.spawnSeed(plot)
     -- calculate position of seed
@@ -336,6 +348,7 @@ function PlotManagementFunctions.spawnSeed(plot)
     local newSeed = seed:Clone()
     newSeed.Parent = plot
     newSeed.CFrame = seedCFrame
+    newSeed.Name = "plusSeed"
 end
 
 

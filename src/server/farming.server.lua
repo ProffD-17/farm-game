@@ -6,55 +6,10 @@ local Players = game:GetService("Players")
 local Functions = require(game.ServerScriptService.Server.Modules.Functions)
 local DatastoreFunctions = require(game.ServerScriptService.Server.Modules.datastoreFunctions)
 
--- GETTING SEEDS LOGIC
--- give player + 1 seed when they touch seed at the end of obby
+
 -- store players that have touched the seed in the last 10 secs and therefore are on cooldown
 
--- get seed object
-local workspace = game:WaitForChild("Workspace")
-local plusSeed = workspace:WaitForChild("plusSeed")
--- functionActive so they only trigger it one time when they touch it
-local functionActive = false
-plusSeed.Touched:Connect(function(hit)
-    
-    -- dont do function if it is currently running
-    if functionActive then return end
-    -- set status of function to running
-    functionActive = true
-    -- check it is and alive player that hit the seed
-    local hitParent = hit.Parent
-    local humanoid = hitParent:FindFirstChild("Humanoid")
-    if (not humanoid) or (not (humanoid.Health > 0)) then
-        functionActive = false
-        return
-    end
-    -- make seed and text dissapear and not touchable so it looks like it was collected
-    plusSeed.CanCollide = false
-    plusSeed.Transparency = 1
-    plusSeed.getSeedBillboard.Enabled = false
 
-    -- get players seed count
-    local player = game.Players:GetPlayerFromCharacter(hitParent)
-    local leaderstats = player:FindFirstChild("leaderstats")
-    local playerSeedCount = leaderstats:FindFirstChild("seedCount")
-    if not playerSeedCount then
-        print("no seed count")
-        DatastoreFunctions.giveSeedCount(player)
-        functionActive = false
-        return
-    end
-    -- increment it
-    playerSeedCount.Value += 1
-    DatastoreFunctions.saveSeedCount(player)
-
-    Functions.resetProgress(player)
-    -- make seed visible again
-    plusSeed.CanCollide = true
-    plusSeed.Transparency = 0
-    plusSeed.getSeedBillboard.Enabled = true
-
-    functionActive = false
-end)
 
 
 -- PLANTING SEED LOGIC
