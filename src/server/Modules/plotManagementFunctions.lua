@@ -69,6 +69,14 @@ function PlotManagementFunctions.newPlot()
         stagesFolder.Name = "Stages"
         stagesFolder.Parent = newPlot
 
+        -- put plantpot in farm
+        local plantpot = game.ServerStorage.PlantStorage.plantpot
+        local newPlantpot = plantpot:Clone()
+        newPlantpot.Parent = newPlot
+        newPlantpot.Name = "plantpot"
+        local plantpotPositionOffset = Vector3.new(0, 0.5, 10)
+        newPlantpot:PivotTo(newFarmPosition + plantpotPositionOffset)
+
         return newPlot
     end
 end
