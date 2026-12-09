@@ -293,4 +293,46 @@ function PlotManagementFunctions.loadStage(plot, stageNumber)
     startCheckpointListener(plot, stageNumber)
 end
 
+
+-- get the amount of stages in a plot that are spawned in
+local function activeStageCount(plot)
+    local stagesFolder = plot:FindFirstChild("Stages")
+    if not stagesFolder then return end
+    local stages = stagesFolder:GetChildren()
+    if not stages then return end
+    return #stages
+end
+
+
+-- get the last checkpoint in the plot
+local function findLastCheckpoint(plot)
+    local lastStageNumber = activeStageCount(plot)
+    if not lastStageNumber then return 0 end
+    local lastStageName = "Stage" .. lastStageNumber
+    local stageFolder = plot:FindFirstChild("Stages")
+    if not stageFolder then return end
+    local lastStage = stageFolder:FindFirstChild(lastStageName)
+    if not lastStage then return end
+    local checkpoint = lastStage:FindFirstChild("checkpoint")
+    return checkpoint
+end
+
+
+-- place a seed on the last checkpoint of the stage
+function PlotManagementFunctions.spawnSeed(plot)
+    -- calculate position of seed
+    local lastCheckpoint = findLastCheckpoint(plot)
+    if not lastCheckpoint then
+        warn("No checkpoints")
+        return
+    end
+    local lastCheckpointCFrame = lastCheckpoint.CFrame
+    local heightOffset = Vector3.new(0, 5, 0)
+    local seedCFrame = lastCheckpointCFrame + heightOffset
+    -- make seed
+    local seed = ServerStorage.PlotStorage.plusSeed
+    local newSeed = seed:Clone()
+end
+
+
 return PlotManagementFunctions

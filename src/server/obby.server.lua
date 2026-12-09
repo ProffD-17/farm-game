@@ -1,35 +1,9 @@
 -- get game services
 local Players = game:GetService("Players")
-local TweenService = game:GetService("TweenService")
 
 -- get external functions from a module script
 local Functions = require(game.ServerScriptService.Server.Modules.Functions)
 local PlotManagementFunctions = require(game.ServerScriptService.Server.Modules.plotManagementFunctions)
-
-
---[[
--- let me tp to end for testing
-local tpToEndPart = game.Workspace:FindFirstChild("tpToEnd")
-local running = false
-tpToEndPart.Touched:Connect(function(hit)
-	if running then return end
-	running = true
-	-- CHANGE IF LAST CHECKPOINT CHANGES
-	local lastCheckpoint = 4
-
-	local humanoid = hit.Parent:FindFirstChild("Humanoid")
-	if humanoid and humanoid.Health > 0 then
-		local player = Players:GetPlayerFromCharacter(hit.Parent)
-		DatastoreFunctions.updateCheckpoint(player, lastCheckpoint)
-		Functions.teleportToLastCheckpoint(player)
-	end
-	running = false
-end)
-]]
-
-
-
-
 
 
 -- start the touch listener on the teleport part(part at the bottom that teleports you back to the start when you fall
@@ -74,6 +48,7 @@ Players.PlayerAdded:Connect(function(player)
 	PlotManagementFunctions.loadStage(plotFolder, 2)
 	PlotManagementFunctions.loadStage(plotFolder, 3)
 	PlotManagementFunctions.loadStage(plotFolder, 4)
+	PlotManagementFunctions.spawnSeed(plotFolder)
 
 	-- send user to last checkpoint when they join
 	Functions.teleportToLastCheckpoint(player)
