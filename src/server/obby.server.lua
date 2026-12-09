@@ -54,4 +54,7 @@ Players.PlayerAdded:Connect(function(player)
 
 	-- send user to last checkpoint when they join
 	Functions.teleportToLastCheckpoint(player)
+
+	-- test grow plant
+	FarmingFunctions.growPlant(plotFolder, "Strawberry")
 end)

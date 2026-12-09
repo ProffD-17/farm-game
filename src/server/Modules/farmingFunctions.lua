@@ -73,12 +73,58 @@ local function populatePlantNames()
     end
 end
 populatePlantNames()
-print(plantNames)
 
 
+-- TODO
+-- remove all  spawned plant stage models in the plot
+local function clearPlant(plot)
 
+end
+
+
+local function setPlantStage(plant, plantpot, stage, plot)
+    -- remove previous stages
+    clearPlant(plot)
+    -- get plant stage model
+    local plantStageModelName = "Stage" .. stage
+    print(plantStageModelName)
+    local plantStageModel = plant:FindFirstChild(plantStageModelName)
+    -- clone plant stage model
+    print(plantStageModel)
+    local plantStage = plantStageModel:Clone()
+    plantStage.Parent = plot
+    -- find top of plantpot
+    local plantpotCFrame, plantpotSize = plantpot:GetBoundingBox()
+    -- find bottom of plant stage model
+    local plantStageCFrame, plantStageSize = plantStage:GetBoundingBox()
+    -- offset to make plant stage sit flush with plantpot
+    local offset = plantpotSize.Y / 2 + plantStageSize.Y / 2
+    -- move plant to on top of plantpot
+    plantStage:PivotTo(plantpot:GetPivot() + Vector3.new(0, offset, 0))
+end
+
+
+-- grow a plant in a plot
 function FarmingFunctions.growPlant(plot, plantName)
-    
+    print("Growing plant")
+    -- check plant name is a valid plant
+    if not Functions.isInTable(plantNames, plantName) then return end
+    -- get plant pot
+    local plantpot = plot:FindFirstChild("plantpot")
+    if not plantpot then return end
+    -- get plant folder containing the plant stages
+    local plantsFolder = game.ServerStorage.PlantStorage.Plants
+    local plant = plantsFolder:FindFirstChild(plantName)
+    -- change plant stage every second
+    local STAGE_CHANGE_DELAY = 5
+    local plantStages = plant:GetChildren()
+    local plantStagesCount = #plantStages
+    print(plantStagesCount)
+    for i = 1, plantStagesCount do
+        setPlantStage(plant, plantpot, i, plot)
+        task.wait(STAGE_CHANGE_DELAY)
+        print("stage updated")
+    end
 end
 
 
