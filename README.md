@@ -29,6 +29,8 @@ rojo serve
 ## Demo video
 Here is a demo video of me showcasing the main features of the game: https://drive.google.com/file/d/1E-3tdEBb2d3E7xhkNmNQNyTdusdPeWAm/view
 
+If the link says you are unable to view the video you will either need to install google drive or download the video to watch it.
+
 ## Features
 - Deadly lasers
 - Moving platforms and lasers
