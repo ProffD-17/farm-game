@@ -3,6 +3,8 @@ local Functions = require(game.ServerScriptService.Server.Modules.Functions)
 local DatastoreFunctions = require(game.ServerScriptService.Server.Modules.datastoreFunctions)
 
 
+local FarmingFunctions = {}
+
 -- get seed from plot
 local function seedFromPlot(plot)
     local seed = plot:FindFirstChild("plusSeed")
@@ -11,7 +13,7 @@ end
 
 -- start touch listener for seed for a plot
 
-local function startSeed(plot)
+function FarmingFunctions.startSeed(plot)
     -- GETTING SEEDS LOGIC - give player + 1 seed when they touch seed at the end of obby
     -- get seed
     local seed = seedFromPlot(plot)
@@ -61,3 +63,6 @@ local function startSeed(plot)
         functionActive = false
     end)
 end
+
+
+return FarmingFunctions

@@ -4,6 +4,7 @@ local Players = game:GetService("Players")
 -- get external functions from a module script
 local Functions = require(game.ServerScriptService.Server.Modules.Functions)
 local PlotManagementFunctions = require(game.ServerScriptService.Server.Modules.plotManagementFunctions)
+local FarmingFunctions = require(game.ServerScriptService.Server.Modules.farmingFunctions)
 
 
 -- start the touch listener on the teleport part(part at the bottom that teleports you back to the start when you fall
@@ -47,6 +48,7 @@ Players.PlayerAdded:Connect(function(player)
 	PlotManagementFunctions.loadStage(plotFolder, 1)
 	PlotManagementFunctions.loadStage(plotFolder, 2)
 	PlotManagementFunctions.spawnSeed(plotFolder)
+	FarmingFunctions.startSeed(plotFolder)
 
 	-- send user to last checkpoint when they join
 	Functions.teleportToLastCheckpoint(player)
