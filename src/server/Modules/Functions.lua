@@ -6,6 +6,17 @@ local DatastoreFunctions = require(game.ServerScriptService.Server.Modules.datas
 local PlotManagementFunctions = require(game.ServerScriptService.Server.Modules.plotManagementFunctions)
 
 
+-- check if a value is in a table
+function Functions.isInTable(table, value)
+	for _, item in ipairs(table) do
+		if item == value then
+			return true
+		end
+	end
+	return false
+end
+
+
 -- teleport player to the start of their plot(middle of farm)
 function Functions.teleportToStart(player)
     local plotFolder = PlotManagementFunctions.plotFolderFromPlayer(player)
