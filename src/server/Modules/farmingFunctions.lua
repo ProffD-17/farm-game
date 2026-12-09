@@ -65,4 +65,21 @@ function FarmingFunctions.startSeed(plot)
 end
 
 
+local plantNames = {}
+local function populatePlantNames()
+    local plants = game.ServerStorage.PlantStorage.Plants:GetChildren()
+    for _, plant in plants do
+        table.insert(plantNames, plant.Name)
+    end
+end
+populatePlantNames()
+print(plantNames)
+
+
+
+function FarmingFunctions.growPlant(plot, plantName)
+    
+end
+
+
 return FarmingFunctions
