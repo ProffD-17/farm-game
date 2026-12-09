@@ -102,7 +102,11 @@ local function setPlantStage(plant, plantpot, stage, plotPlantFolder)
     -- offset to make plant stage sit flush with plantpot
     local offset = plantpotSize.Y / 2 + plantStageSize.Y / 2
     -- move plant to on top of plantpot
-    plantStage:PivotTo(plantpot:GetPivot() + Vector3.new(0, offset, 0))
+    -- save rotation
+    local plantRotation = plantStage:GetPivot().Rotation
+    local newPlantPosition = plantpot:GetPivot().Position + Vector3.new(0, offset, 0)
+
+    plantStage:PivotTo(CFrame.new(newPlantPosition) * plantRotation)
 end
 
 
