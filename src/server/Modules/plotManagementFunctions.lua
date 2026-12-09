@@ -313,7 +313,9 @@ local function findLastCheckpoint(plot)
     if not stageFolder then return end
     local lastStage = stageFolder:FindFirstChild(lastStageName)
     if not lastStage then return end
-    local checkpoint = lastStage:FindFirstChild("checkpoint")
+    local stageModel = lastStage:FindFirstChild("StageModel")
+    if not stageModel then return end
+    local checkpoint = stageModel:FindFirstChild("checkpoint")
     return checkpoint
 end
 
@@ -332,6 +334,7 @@ function PlotManagementFunctions.spawnSeed(plot)
     -- make seed
     local seed = ServerStorage.PlotStorage.plusSeed
     local newSeed = seed:Clone()
+    newSeed.Parent = plot
 end
 
 
