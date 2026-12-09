@@ -320,14 +320,12 @@ local function findLastCheckpoint(plot)
 end
 
 
--- remove all of the seeds from a plot
+-- remove all of the seeds from a plot recursivly
 function PlotManagementFunctions.removeAllSeeds(plot)
-    local stageFolder = plot:FindFirstChild("Stages")
-    local stages = stageFolder:GetChildren()
-    for _, stage in stages do
-        local seed = stage:FindFirstChild("plusSeed")
-        seed:Destroy()
-    end
+    local seed = plot:FindFirstChild("plusSeed")
+    if not seed then return end
+    seed:Destroy()
+    PlotManagementFunctions.removeAllSeeds(plot)
 end
 
 

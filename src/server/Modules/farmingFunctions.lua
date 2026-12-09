@@ -18,7 +18,7 @@ function FarmingFunctions.startSeed(plot)
     -- get seed
     local seed = seedFromPlot(plot)
     if not seed then
-        warn("no seed for plot: " .. plot)
+        warn("no seed for plot: " .. plot.Name)
         return
     end
     -- functionActive so they only trigger it one time when they touch it

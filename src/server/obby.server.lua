@@ -47,7 +47,10 @@ Players.PlayerAdded:Connect(function(player)
 	-- load all stages for now
 	PlotManagementFunctions.loadStage(plotFolder, 1)
 	PlotManagementFunctions.loadStage(plotFolder, 2)
+	PlotManagementFunctions.loadStage(plotFolder, 3)
+	PlotManagementFunctions.loadStage(plotFolder, 4)
 	PlotManagementFunctions.spawnSeed(plotFolder)
+	PlotManagementFunctions.removeAllSeeds(plotFolder)
 	FarmingFunctions.startSeed(plotFolder)
 
 	-- send user to last checkpoint when they join
