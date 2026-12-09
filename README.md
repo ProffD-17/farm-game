@@ -26,6 +26,9 @@ Next, open `farm game.rbxlx` in Roblox Studio and start the Rojo server:
 rojo serve
 ```
 
+## Demo video
+Here is a demo video of me showcasing the main features of the game: https://drive.google.com/file/d/1E-3tdEBb2d3E7xhkNmNQNyTdusdPeWAm/view
+
 ## Features
 - Deadly lasers
 - Moving platforms and lasers
