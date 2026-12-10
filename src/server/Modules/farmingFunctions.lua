@@ -176,6 +176,7 @@ function FarmingFunctions.startHarvestPrompt(plot)
         plantCount.Value += 1
         -- reset the plant
         local plotPlantFolder = plot:FindFirstChild("Plant")
+        print("hopefully this says the plant name: ", plotPlantFolder)
         if not plotPlantFolder then return end
         clearPlant(plotPlantFolder)
         FarmingFunctions.startPlantPrompt(plot)
@@ -209,6 +210,35 @@ function FarmingFunctions.growPlant(plot, plantName)
         task.wait(STAGE_CHANGE_DELAY)
     end
     FarmingFunctions.startHarvestPrompt(plot)
+end
+
+
+
+function FarmingFunctions.startGiveSeedPart(plot)
+    -- let me give myself seeds for testing
+    local giveSeedPart = plot.farm.giveSeedPart
+    giveSeedPart.Touched:Connect(function(hit)
+        local hitParent = hit.Parent
+        local humanoid = hitParent:FindFirstChild("Humanoid")
+        if (not humanoid) or (not (humanoid.Health > 0)) then
+            functionActive = false
+            return
+        end
+        -- get players seed count
+        local Players = game:GetService("Players")
+        local player = Players:GetPlayerFromCharacter(hitParent)
+        local leaderstats = player:FindFirstChild("leaderstats")
+        local playerSeedCount = leaderstats:FindFirstChild("seedCount")
+        if not playerSeedCount then
+            print("no seed count")
+            DatastoreFunctions.giveSeedCount(player)
+            functionActive = false
+            return
+        end
+        -- increment it
+        playerSeedCount.Value += 1
+        DatastoreFunctions.saveSeedCount(player)
+    end)
 end
 
 

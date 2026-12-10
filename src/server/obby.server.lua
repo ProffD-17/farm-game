@@ -58,5 +58,10 @@ Players.PlayerAdded:Connect(function(player)
 
 	-- send user to last checkpoint when they join
 	Functions.teleportToLastCheckpoint(player)
-	
+
+	-- give seed part for testing
+	FarmingFunctions.startGiveSeedPart(plotFolder)
 end)
+
+
+
