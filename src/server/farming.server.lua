@@ -84,9 +84,6 @@ end
 
 -- grow plant when seed is planted if player has a seed
 
-plantPrompt.Triggered:Connect(function(player)
-    
-end)
 
 -- reset plant to plantable and no stage visible
 local function resetPlant()

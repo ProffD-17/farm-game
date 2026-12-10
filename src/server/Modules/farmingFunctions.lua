@@ -11,8 +11,8 @@ local function seedFromPlot(plot)
     return seed
 end
 
--- start touch listener for seed for a plot
 
+-- start touch listener for seed for a plot
 function FarmingFunctions.startSeed(plot)
     -- GETTING SEEDS LOGIC - give player + 1 seed when they touch seed at the end of obby
     -- get seed
@@ -65,6 +65,7 @@ function FarmingFunctions.startSeed(plot)
 end
 
 
+-- get a table of all the plant names in server storage
 local plantNames = {}
 local function populatePlantNames()
     local plants = game.ServerStorage.PlantStorage.Plants:GetChildren()
@@ -75,7 +76,6 @@ end
 populatePlantNames()
 
 
--- TODO
 -- remove all  spawned plant stage models in the plot
 local function clearPlant(plotPlantFolder)
     local plants = plotPlantFolder:GetChildren()
@@ -139,22 +139,43 @@ function FarmingFunctions.growPlant(plot, plantName)
 end
 
 
+-- get a plots plantSeedPrompt
+local function getPlantSeedPrompt(plot)
+    local plantpot = plot.plantpot
+    local plantPrompt = plantpot.plantPotFront.plantSeedPrompt
+    return plantPrompt
+end
+
+
+-- get a plots harvestPrompt
+local function getharvestPrompt(plot)
+    local plantpot = plot.plantpot
+    local harvestPrompt = plantpot.plantPotFront.harvestPrompt
+    return harvestPrompt
+end
+
+
 -- start the harvest prompt listener on a plot
 function FarmingFunctions.startHarvestPrompt(plot)
-    
+    -- get harvest prompt
+    local plantpot = plot.plantpot
+    local harvestPrompt = plantpot.plantPotFront.harvestPrompt
+    -- dissable plant prompt
+    local plantprompt
+    -- connect event listener
 end
 
 
 -- start the plant prompt listener on a plot
 function FarmingFunctions.startPlantPrompt(plot)
     -- get plant prompt
-    local plantpot = plot.plantpot
-    local plantPrompt = plantpot.plantPotFront.plantSeedPrompt
+    local plantPrompt = getPlantSeedPrompt(plot)
     -- disable harvest prompt
     local harvestPrompt = plantpot.plantPotFront.harvestSeedPrompt
     harvestPrompt.Enabled = false
+    -- connnect a listener to the prompt
     plantPrompt.Triggered:Connect(function(player)
-        -- check players seeds
+        -- check players has at least one seed
         local leaderstats = player:FindFirstChild("leaderstats")
         local seedCounter = leaderstats:FindFirstChild("seedCount")
         if not seedCounter then
