@@ -42,6 +42,7 @@ startGame()
 
 
 Players.PlayerAdded:Connect(function(player)
+	-- LOAD PLOT
 	-- give player a plot when they join
 	local plotFolder = PlotManagementFunctions.givePlot(player)
 	-- load all stages for now
@@ -49,15 +50,15 @@ Players.PlayerAdded:Connect(function(player)
 	PlotManagementFunctions.loadStage(plotFolder, 2)
 	PlotManagementFunctions.loadStage(plotFolder, 3)
 	PlotManagementFunctions.loadStage(plotFolder, 4)
+	-- send user to last checkpoint when they join
+	Functions.teleportToLastCheckpoint(player)
+
+	-- START FARMING LOGIC
 	-- spawn seed
 	PlotManagementFunctions.spawnSeed(plotFolder)
 	FarmingFunctions.startSeed(plotFolder)
-	
 	-- start planting/harvesting logic
 	FarmingFunctions.startPlantPrompt(plotFolder)
-
-	-- send user to last checkpoint when they join
-	Functions.teleportToLastCheckpoint(player)
 
 	-- give seed part for testing
 	FarmingFunctions.startGiveSeedPart(plotFolder)

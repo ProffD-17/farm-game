@@ -153,7 +153,7 @@ function FarmingFunctions.startPlantPrompt(plot)
         -- disable plant prompt while growing
         plantPrompt.Enabled = false
         -- grow plant
-        local plant = "Strawberry" -- MAKE THIS CHOOSABLE BY THE PLAYER LATER
+        local plant = "Sunflower" -- MAKE THIS CHOOSABLE BY THE PLAYER LATER
         FarmingFunctions.growPlant(plot, plant)
         -- let player harves once grow has finished
         harvestPrompt.Enabled = true
@@ -176,7 +176,7 @@ function FarmingFunctions.startHarvestPrompt(plot)
         plantCount.Value += 1
         -- reset the plant
         local plotPlantFolder = plot:FindFirstChild("Plant")
-        print("hopefully this says the plant name: ", plotPlantFolder)
+        print("hopefully this says the plant name: ", plotPlantFolder:GetAttribute("plant"))
         if not plotPlantFolder then return end
         clearPlant(plotPlantFolder)
         FarmingFunctions.startPlantPrompt(plot)
@@ -186,6 +186,9 @@ end
 
 -- grow a plant in a plot
 function FarmingFunctions.growPlant(plot, plantName)
+    -- check plant name is a valid plant
+    if not Functions.isInTable(plantNames, plantName) then return end
+
     -- store plant in a folder called Plant in plot
     local plotPlantFolder = plot:FindFirstChild("Plant")
     if not plotPlantFolder then
@@ -193,8 +196,8 @@ function FarmingFunctions.growPlant(plot, plantName)
         plotPlantFolder.Name = "Plant"
         plotPlantFolder.Parent = plot
     end
-    -- check plant name is a valid plant
-    if not Functions.isInTable(plantNames, plantName) then return end
+    -- set plant folder to have an attirube of the planted plant
+    plotPlantFolder:SetAttribute("plant", plantName)
     -- get plant pot
     local plantpot = plot:FindFirstChild("plantpot")
     if not plantpot then return end
@@ -211,7 +214,6 @@ function FarmingFunctions.growPlant(plot, plantName)
     end
     FarmingFunctions.startHarvestPrompt(plot)
 end
-
 
 
 function FarmingFunctions.startGiveSeedPart(plot)
