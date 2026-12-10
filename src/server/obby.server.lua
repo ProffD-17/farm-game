@@ -52,6 +52,9 @@ Players.PlayerAdded:Connect(function(player)
 	-- spawn seed
 	PlotManagementFunctions.spawnSeed(plotFolder)
 	FarmingFunctions.startSeed(plotFolder)
+	
+	-- start planting/harvesting logic
+	FarmingFunctions.startPlantPrompt(plotFolder)
 
 	-- send user to last checkpoint when they join
 	Functions.teleportToLastCheckpoint(player)

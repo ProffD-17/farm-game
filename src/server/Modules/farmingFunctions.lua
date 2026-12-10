@@ -109,36 +109,6 @@ local function setPlantStage(plant, plantpot, stage, plotPlantFolder)
 end
 
 
--- grow a plant in a plot
-function FarmingFunctions.growPlant(plot, plantName)
-    -- store plant in a folder called Plant in plot
-    local plotPlantFolder = plot:FindFirstChild("Plant")
-    if not plotPlantFolder then
-        plotPlantFolder = Instance.new("Folder")
-        plotPlantFolder.Name = "Plant"
-        plotPlantFolder.Parent = plot
-    end
-    print("Growing plant")
-    -- check plant name is a valid plant
-    if not Functions.isInTable(plantNames, plantName) then return end
-    -- get plant pot
-    local plantpot = plot:FindFirstChild("plantpot")
-    if not plantpot then return end
-    -- get plant folder containing the plant stages
-    local plantsFolder = game.ServerStorage.PlantStorage.Plants
-    local plant = plantsFolder:FindFirstChild(plantName)
-    -- change plant stage every second
-    local STAGE_CHANGE_DELAY = 1
-    local plantStages = plant:GetChildren()
-    local plantStagesCount = #plantStages
-    print(plantStagesCount)
-    for i = 1, plantStagesCount do
-        setPlantStage(plant, plantpot, i, plotPlantFolder)
-        task.wait(STAGE_CHANGE_DELAY)
-    end
-end
-
-
 -- get a plots plantSeedPrompt
 local function getPlantSeedPrompt(plot)
     local plantpot = plot.plantpot
@@ -148,21 +118,10 @@ end
 
 
 -- get a plots harvestPrompt
-local function getharvestPrompt(plot)
+local function getHarvestPrompt(plot)
     local plantpot = plot.plantpot
     local harvestPrompt = plantpot.plantPotFront.harvestPrompt
     return harvestPrompt
-end
-
-
--- start the harvest prompt listener on a plot
-function FarmingFunctions.startHarvestPrompt(plot)
-    -- get harvest prompt
-    local plantpot = plot.plantpot
-    local harvestPrompt = plantpot.plantPotFront.harvestPrompt
-    -- dissable plant prompt
-    local plantprompt
-    -- connect event listener
 end
 
 
@@ -170,8 +129,9 @@ end
 function FarmingFunctions.startPlantPrompt(plot)
     -- get plant prompt
     local plantPrompt = getPlantSeedPrompt(plot)
+    plantPrompt.Enabled = true
     -- disable harvest prompt
-    local harvestPrompt = plantpot.plantPotFront.harvestSeedPrompt
+    local harvestPrompt = getHarvestPrompt(plot)
     harvestPrompt.Enabled = false
     -- connnect a listener to the prompt
     plantPrompt.Triggered:Connect(function(player)
@@ -190,10 +150,65 @@ function FarmingFunctions.startPlantPrompt(plot)
         -- take away seed
         seedCounter.Value -= 1
         DatastoreFunctions.saveSeedCount(player)
+        -- disable plant prompt while growing
+        plantPrompt.Enabled = false
         -- grow plant
-        local plant = "Strawberry"
+        local plant = "Strawberry" -- MAKE THIS CHOOSABLE BY THE PLAYER LATER
         FarmingFunctions.growPlant(plot, plant)
+        -- let player harves once grow has finished
+        harvestPrompt.Enabled = true
     end)
+end
+
+
+-- start the harvest prompt listener on a plot
+function FarmingFunctions.startHarvestPrompt(plot)
+    -- get harvest prompt
+    local harvestPrompt = getHarvestPrompt(plot)
+    -- dissable plant prompt
+    local plantPrompt = getPlantSeedPrompt(plot)
+    plantPrompt.Enabled = false
+    -- connect event listener
+    harvestPrompt.Triggered:Connect(function (player)
+        -- give player a plant
+        local leaderstats = player:FindFirstChild("leaderstats")
+        local plantCount = leaderstats:FindFirstChild("plantCount")
+        plantCount.Value += 1
+        -- reset the plant
+        local plotPlantFolder = plot:FindFirstChild("Plant")
+        if not plotPlantFolder then return end
+        clearPlant(plotPlantFolder)
+        FarmingFunctions.startPlantPrompt(plot)
+    end)
+end
+
+
+-- grow a plant in a plot
+function FarmingFunctions.growPlant(plot, plantName)
+    -- store plant in a folder called Plant in plot
+    local plotPlantFolder = plot:FindFirstChild("Plant")
+    if not plotPlantFolder then
+        plotPlantFolder = Instance.new("Folder")
+        plotPlantFolder.Name = "Plant"
+        plotPlantFolder.Parent = plot
+    end
+    -- check plant name is a valid plant
+    if not Functions.isInTable(plantNames, plantName) then return end
+    -- get plant pot
+    local plantpot = plot:FindFirstChild("plantpot")
+    if not plantpot then return end
+    -- get plant folder containing the plant stages
+    local plantsFolder = game.ServerStorage.PlantStorage.Plants
+    local plant = plantsFolder:FindFirstChild(plantName)
+    -- change plant stage every second
+    local STAGE_CHANGE_DELAY = 1
+    local plantStages = plant:GetChildren()
+    local plantStagesCount = #plantStages
+    for i = 1, plantStagesCount do
+        setPlantStage(plant, plantpot, i, plotPlantFolder)
+        task.wait(STAGE_CHANGE_DELAY)
+    end
+    FarmingFunctions.startHarvestPrompt(plot)
 end
 
 
