@@ -77,6 +77,20 @@ function PlotManagementFunctions.newPlot()
         local plantpotPositionOffset = Vector3.new(0, 0.5, 10)
         newPlantpot:PivotTo(newFarmPosition + plantpotPositionOffset)
 
+        -- put juicer in farm
+        -- clone juicer
+        local juicerModel = game.ServerStorage.PlotStorage.juicer
+        local newJuicer = juicerModel:Clone()
+        newJuicer.Name = "juicer"
+        -- position juicer in plot
+        newJuicer.Parent = newPlot
+        local juicerHeight = newJuicer:GetExtentsSize().Y
+        local farmDirt = newFarm.Dirt
+        local farmDirtPosition = farmDirt.CFrame
+        local farmDirtHeight = farmDirt.Size.Y
+        local juicerPositionOffset = Vector3.new(10, (juicerHeight / 2) + (farmDirtHeight / 2), 0)
+        newJuicer:PivotTo(farmDirtPosition + juicerPositionOffset)
+
         return newPlot
     end
 end
