@@ -252,4 +252,36 @@ function FarmingFunctions.startGiveSeedPart(plot)
 end
 
 
+
+function FarmingFunctions.startGivePlantsPart(plot)
+    -- let me give myself 10 plants for testing
+    local givePlantsPart = plot.farm.givePlantsPart
+    local functionActive = false
+    givePlantsPart.Touched:Connect(function(hit)
+        if functionActive then return end
+        functionActive = true
+        local hitParent = hit.Parent
+        local humanoid = hitParent:FindFirstChild("Humanoid")
+        if (not humanoid) or (not (humanoid.Health > 0)) then
+            functionActive = false
+            return
+        end
+        -- get players plant count
+        local Players = game:GetService("Players")
+        local player = Players:GetPlayerFromCharacter(hitParent)
+        local leaderstats = player:FindFirstChild("leaderstats")
+        local playerPlantCount = leaderstats:FindFirstChild("plantCount")
+        if not playerPlantCount then
+            DatastoreFunctions.givePlantCount(player)
+            functionActive = false
+            return
+        end
+        -- increment it
+        playerPlantCount.Value += 10
+        DatastoreFunctions.savePlantCount(player)
+        functionActive = false
+    end)
+end
+
+
 return FarmingFunctions
