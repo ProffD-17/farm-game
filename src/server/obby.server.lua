@@ -5,6 +5,7 @@ local Players = game:GetService("Players")
 local Functions = require(game.ServerScriptService.Server.Modules.Functions)
 local PlotManagementFunctions = require(game.ServerScriptService.Server.Modules.plotManagementFunctions)
 local FarmingFunctions = require(game.ServerScriptService.Server.Modules.farmingFunctions)
+local JuicerFunctions = require(game.ServerScriptService.Server.Modules.JuicerFunctions)
 
 
 -- start the touch listener on the teleport part(part at the bottom that teleports you back to the start when you fall
@@ -56,6 +57,9 @@ Players.PlayerAdded:Connect(function(player)
 	FarmingFunctions.startSeed(plotFolder)
 	-- start planting/harvesting logic
 	FarmingFunctions.startPlantPrompt(plotFolder)
+
+	-- start juicer
+	JuicerFunctions.startPlantInput(plotFolder)
 
 	-- give seed part for testing
 	FarmingFunctions.startGiveSeedPart(plotFolder)

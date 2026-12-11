@@ -1,5 +1,7 @@
 -- functions to make the juicer work
 
+local DatastoreFunctions = require(game.ServerScriptService.Server.Modules.datastoreFunctions)
+
 local JuicerFunctions = {}
 
 local JUICER_FULL_PLANTS = 10
@@ -42,9 +44,47 @@ local function setJuiceLevel(plot)
 end
 
 
--- start the listerner for the juicer plant input
-function JuicerFunctions.startPlantInput()
+-- return the number of plants a player has
+local function getPlayersPlantCounter(player)
+    local leaderstats = player:FindFirstChild("leaderstats")
+    local plantCounter = leaderstats:FindFirstChild("plantCount")
+    return plantCounter
+end
 
+
+-- start the listerner for the juicer plant input
+function JuicerFunctions.startPlantInput(plot)
+    local juicer = juicerFromPlot(plot)
+    local plantHole = juicer.fruitHole
+    local juicePrompt = plantHole.juicePrompt
+    -- to stop function from running more than once at the same time
+    local functionRunning = false
+    juicePrompt.Triggered:Connect(function(player)
+        if functionRunning then return end
+        functionRunning = true
+        print("clicked")
+        -- check player has a plant
+        local playersPlantCounter = getPlayersPlantCounter(player)
+        if playersPlantCounter.Value < 1 then
+            functionRunning = false
+            return
+        end
+        -- take away plant from player
+        playersPlantCounter.Value -= 1
+        DatastoreFunctions.savePlantCount(player)
+        -- update attribute in jucer to keep track of plants entered
+        local juicerPlantCounter = juicer:GetAttribute("plantsInJuicer")
+        if not juicerPlantCounter then
+            -- give juicer attribute to keep count of plants in it
+            juicer:SetAttribute("plantsInJuicer", 1)
+        else
+            -- update attribute
+            local plantsInJuicer = juicer:GetAttribute("plantsInJuicer")
+            local newPlants = plantsInJuicer + 1
+            juicer:SetAttribute("plantsInJuicer", newPlants)
+        end
+        functionRunning = false
+    end)
 end
 
 

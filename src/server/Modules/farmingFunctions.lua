@@ -1,4 +1,3 @@
-local PlotManagementFunctions = require(game.ServerScriptService.Server.Modules.plotManagementFunctions)
 local Functions = require(game.ServerScriptService.Server.Modules.Functions)
 local DatastoreFunctions = require(game.ServerScriptService.Server.Modules.datastoreFunctions)
 
@@ -96,9 +95,9 @@ local function setPlantStage(plant, plantpot, stage, plotPlantFolder)
     local plantStage = plantStageModel:Clone()
     plantStage.Parent = plotPlantFolder
     -- find top of plantpot
-    local plantpotCFrame, plantpotSize = plantpot:GetBoundingBox()
+    local _plantpotCFrame, plantpotSize = plantpot:GetBoundingBox()
     -- find bottom of plant stage model
-    local plantStageCFrame, plantStageSize = plantStage:GetBoundingBox()
+    local _plantStageCFrame, plantStageSize = plantStage:GetBoundingBox()
     -- offset to make plant stage sit flush with plantpot
     local offset = plantpotSize.Y / 2 + plantStageSize.Y / 2
     -- move plant to on top of plantpot
@@ -219,7 +218,10 @@ end
 function FarmingFunctions.startGiveSeedPart(plot)
     -- let me give myself seeds for testing
     local giveSeedPart = plot.farm.giveSeedPart
+    local functionActive = false
     giveSeedPart.Touched:Connect(function(hit)
+        if functionActive then return end
+        functionActive = true
         local hitParent = hit.Parent
         local humanoid = hitParent:FindFirstChild("Humanoid")
         if (not humanoid) or (not (humanoid.Health > 0)) then
@@ -240,6 +242,7 @@ function FarmingFunctions.startGiveSeedPart(plot)
         -- increment it
         playerSeedCount.Value += 1
         DatastoreFunctions.saveSeedCount(player)
+        functionActive = false
     end)
 end
 
