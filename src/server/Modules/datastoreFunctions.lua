@@ -3,12 +3,7 @@ local DatastoreFunctions = {}
 -- services
 local DataStoreService = game:GetService("DataStoreService")
 
--- make/get all datastores
-local playerCheckpointStore = DataStoreService:GetDataStore("PlayerCheckpointStore")
-local seedCountStore = DataStoreService:GetDataStore("SeedCountStore")
-local plantCountStore = DataStoreService:GetDataStore("PlantCountStore")
-
--- new datastore to store all of players info
+-- datastore to store all of players info
 local playerDataStore = DataStoreService:GetDataStore("PlayerDataStore")
 --[[
 structure
@@ -151,22 +146,31 @@ end
 -- PLANTS
 -- give a player a plantCount int value in leaderstats
 function DatastoreFunctions.givePlantCount(player)
+    -- make a value to count plant in leaderstats
     local leaderstats = player:FindFirstChild("leaderstats")
     local plantCount = Instance.new("IntValue")
     plantCount.Name = "plantCount"
     plantCount.Parent = leaderstats
-    local success, plantCountFromDatastore = pcall(function()
-        return plantCountStore:GetAsync(player.UserId)
+    -- put value from datastore in leaderstats or deafault
+    local success, playerInfo = pcall(function()
+        return playerDataStore:GetAsync(player.UserId)
     end)
-    if (not success) or (not plantCountFromDatastore) then
+    if (not success) then
         plantCount.Value = 0
     else
-        plantCount.Value = plantCountFromDatastore
+        local plantCountFromDatastore = playerInfo["plantCount"]
+        if (not playerInfo) or (not plantCountFromDatastore) then
+            plantCount.Value = 0
+        else
+            plantCount.Value = plantCountFromDatastore
+        end
     end
 end
 
+
 -- save players plant count to datastore
 function DatastoreFunctions.savePlantCount(player)
+    -- get players in game plant count
     local leaderstats = player:WaitForChild("leaderstats")
     local plantCount = leaderstats:FindFirstChild("plantCount")
     if not plantCount then
@@ -174,8 +178,14 @@ function DatastoreFunctions.savePlantCount(player)
         plantCount = leaderstats:FindFirstChild("plantCount")
     end
     plantCount = plantCount.Value
+    -- add or update it in datastore
     local success, error = pcall(function()
-        plantCountStore:SetAsync(player.UserId, plantCount)
+        local playerInfo = playerDataStore:GetAsync(player.UserId)
+        if not playerInfo then
+            playerInfo = {}
+        end
+        playerInfo["plantCount"] = plantCount
+        playerDataStore:SetAsync(player.UserId, playerInfo)
     end)
     if not success then
         warn(error)
