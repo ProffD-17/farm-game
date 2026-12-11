@@ -118,4 +118,29 @@ function JuicerFunctions.resetJuicer(plot)
 end
 
 
+-- start listener to give player a juice when they empty the juicer
+local function startCollectJuiceListener(plot)
+    -- get juice collecter prompt
+    local juicer = juicerFromPlot(plot)
+    local tapPart = juicer.juiceTap
+    local collectJuicePrompt = tapPart.collectJuicePrompt
+    local juiceInJuicer = juicer:GetAttribute("juiceInJuicer")
+    if juiceInJuicer ~= JUICER_FULL_PLANTS then
+        collectJuicePrompt.Enabled = false
+    else
+        collectJuicePrompt.Enabled = true
+    end
+    -- start event listener
+    collectJuicePrompt.Triggered:Connect(function(player)
+        print(player .. " clicked me")
+    end)
+end
+
+
+function JuicerFunctions.startJuicer(plot)
+    JuicerFunctions.startPlantInput(plot)
+	JuicerFunctions.resetJuicer(plot)
+end
+
+
 return JuicerFunctions
