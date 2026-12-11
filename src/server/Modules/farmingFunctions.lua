@@ -51,7 +51,6 @@ function FarmingFunctions.startSeed(plot)
         end
         -- increment it
         playerSeedCount.Value += 1
-        DatastoreFunctions.saveSeedCount(player)
 
         Functions.resetProgress(player)
         -- make seed visible again
@@ -148,7 +147,6 @@ function FarmingFunctions.startPlantPrompt(plot)
         end
         -- take away seed
         seedCounter.Value -= 1
-        DatastoreFunctions.saveSeedCount(player)
         -- disable plant prompt while growing
         plantPrompt.Enabled = false
         -- grow plant
@@ -246,7 +244,6 @@ function FarmingFunctions.startGiveSeedPart(plot)
         end
         -- increment it
         playerSeedCount.Value += 1
-        DatastoreFunctions.saveSeedCount(player)
         functionActive = false
     end)
 end
@@ -278,7 +275,6 @@ function FarmingFunctions.startGivePlantsPart(plot)
         end
         -- increment it
         playerPlantCount.Value += 10
-        DatastoreFunctions.savePlantCount(player)
         functionActive = false
     end)
 end

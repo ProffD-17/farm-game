@@ -1,5 +1,4 @@
 -- TODO: this file needs a better name ---------------------------------------------------------
-local Players = game:GetService("Players")
 local Functions = {}
 
 local DatastoreFunctions = require(game.ServerScriptService.Server.Modules.datastoreFunctions)

@@ -1,7 +1,5 @@
 -- functions to make the juicer work
 
-local DatastoreFunctions = require(game.ServerScriptService.Server.Modules.datastoreFunctions)
-
 local JuicerFunctions = {}
 
 local JUICER_FULL_PLANTS = 10
@@ -37,7 +35,7 @@ local function setJuiceLevel(plot, juiceLevel)
     -- all of the glass panes height is the max juice height
     local backGlassPane = juicer:FindFirstChild("backGlassPane")
     local juiceMaxHeight = backGlassPane.Size.Y
-    local juiceHeightMultiplier = juiceLevel["juiceLevel"] or calculateJuiceHeightMultiplier(plot)
+    local juiceHeightMultiplier = (juiceLevel and juiceLevel.juiceLevel) or calculateJuiceHeightMultiplier(plot)
     local juiceHeight
     if juiceHeightMultiplier == 0 then
         -- make juice part disappear if juice height is 0
@@ -68,6 +66,18 @@ local function getPlayersPlantCounter(player)
 end
 
 
+-- switch between available actions
+local function juicerFull(plot)
+    local juicer = juicerFromPlot(plot)
+    -- enable collect prompt
+    local collectJuicePart = juicer.juiceTap.collectJuicePrompt
+    collectJuicePart.Enabled = true
+    -- disable juice prompt
+    local juicePrompt = juicer.fruitHole.juicePrompt
+    juicePrompt.Enabled = false
+end
+
+
 -- start the listerner for the juicer plant input
 function JuicerFunctions.startPlantInput(plot)
     local juicer = juicerFromPlot(plot)
@@ -94,12 +104,14 @@ function JuicerFunctions.startPlantInput(plot)
             -- update attribute
             local plantsInJuicer = juicer:GetAttribute("plantsInJuicer")
             local newPlants = plantsInJuicer + 1
-            if newPlants > JUICER_FULL_PLANTS then return end -- maybe make this make a get juice prompt appear
+            if newPlants > JUICER_FULL_PLANTS then
+                juicerFull(plot)
+                return
+            end
             juicer:SetAttribute("plantsInJuicer", newPlants)
         end
         -- take away plant from player
         playersPlantCounter.Value -= 1
-        DatastoreFunctions.savePlantCount(player)
         
         -- update juicers juice level
         setJuiceLevel(plot)
@@ -140,6 +152,7 @@ end
 function JuicerFunctions.startJuicer(plot)
     JuicerFunctions.startPlantInput(plot)
 	JuicerFunctions.resetJuicer(plot)
+    startCollectJuiceListener(plot)
 end
 
 

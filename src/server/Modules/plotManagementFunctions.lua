@@ -34,7 +34,7 @@ function PlotManagementFunctions.newPlot()
     if availablePlotsLength > 0 then
         -- create new plot instance
         -- get first available plot
-        local plotName, plotInfo = next(availablePlots)
+        local _plotName, plotInfo = next(availablePlots)
         local plotID = plotInfo["plotID"]
         local plotsFolder = game.Workspace:WaitForChild("Plots")
         local newPlot = Instance.new("Folder")
@@ -93,6 +93,7 @@ function PlotManagementFunctions.newPlot()
 
         return newPlot
     end
+    return
 end
 
 

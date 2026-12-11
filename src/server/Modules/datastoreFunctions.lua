@@ -45,7 +45,7 @@ end
 
 
 -- save players seed count to datastore
-function DatastoreFunctions.saveSeedCount(player)
+function DatastoreFunctions.saveSeedCountToDataStore(player)
     -- get player in game seed count from leaderstats
     local leaderstats = player:WaitForChild("leaderstats")
     local seedCount = leaderstats:FindFirstChild("seedCount")
@@ -101,7 +101,7 @@ end
 
 
 -- a fuction to save the players checkpoint to the data store
-function DatastoreFunctions.saveCheckpoint(player, checkpointNumber)
+function DatastoreFunctions.saveCheckpointToDataStore(player, checkpointNumber)
     local checkpoint
     -- if checkpoint number is given then use that
     if checkpointNumber then
@@ -169,7 +169,7 @@ end
 
 
 -- save players plant count to datastore
-function DatastoreFunctions.savePlantCount(player)
+function DatastoreFunctions.savePlantCountToDataStore(player)
     -- get players in game plant count
     local leaderstats = player:WaitForChild("leaderstats")
     local plantCount = leaderstats:FindFirstChild("plantCount")
