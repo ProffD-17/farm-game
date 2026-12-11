@@ -40,7 +40,15 @@ local function setJuiceLevel(plot)
     local juiceHeightMultiplier = calculateJuiceHeightMultiplier(plot)
     local juiceHeight = juiceMaxHeight * juiceHeightMultiplier
     -- set hieght
-    juicePart.Size.Y = juiceHeight
+    juicePart.Size = Vector3.new(juicePart.Size.X, juiceHeight, juicePart.Size.Z)
+    -- set position
+    -- get top of juice plate(what the juice sits on)
+    local juicePlate = juicer.juicePlate
+    local juicePlatePosition = juicePlate.CFrame
+    local juicePlateSizeY = juicePlate.Size.Y
+    -- calculate how much juice has to be offset upwards to sit flush with juice plate
+    local juiceOffsetY = (juiceHeight / 2) + (juicePlateSizeY / 2)
+    juicePart:PivotTo(juicePlatePosition + Vector3.new(0, juiceOffsetY, 0))
 end
 
 
@@ -69,9 +77,6 @@ function JuicerFunctions.startPlantInput(plot)
             functionRunning = false
             return
         end
-        -- take away plant from player
-        playersPlantCounter.Value -= 1
-        DatastoreFunctions.savePlantCount(player)
         -- update attribute in jucer to keep track of plants entered
         local juicerPlantCounter = juicer:GetAttribute("plantsInJuicer")
         if not juicerPlantCounter then
@@ -81,8 +86,15 @@ function JuicerFunctions.startPlantInput(plot)
             -- update attribute
             local plantsInJuicer = juicer:GetAttribute("plantsInJuicer")
             local newPlants = plantsInJuicer + 1
+            if newPlants > JUICER_FULL_PLANTS then return end -- maybe make this make a get juice prompt appear
             juicer:SetAttribute("plantsInJuicer", newPlants)
         end
+        -- take away plant from player
+        playersPlantCounter.Value -= 1
+        DatastoreFunctions.savePlantCount(player)
+        
+        -- update juicers juice level
+        setJuiceLevel(plot)
         functionRunning = false
     end)
 end
