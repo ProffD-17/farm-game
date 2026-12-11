@@ -47,9 +47,6 @@ Players.PlayerAdded:Connect(function(player)
 	local plotFolder = PlotManagementFunctions.givePlot(player)
 	-- load all stages for now
 	PlotManagementFunctions.loadStage(plotFolder, 1)
-	PlotManagementFunctions.loadStage(plotFolder, 2)
-	PlotManagementFunctions.loadStage(plotFolder, 3)
-	PlotManagementFunctions.loadStage(plotFolder, 4)
 	-- send user to last checkpoint when they join
 	Functions.teleportToLastCheckpoint(player)
 
@@ -63,6 +60,3 @@ Players.PlayerAdded:Connect(function(player)
 	-- give seed part for testing
 	FarmingFunctions.startGiveSeedPart(plotFolder)
 end)
-
-
-

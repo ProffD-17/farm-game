@@ -8,20 +8,41 @@ local playerCheckpointStore = DataStoreService:GetDataStore("PlayerCheckpointSto
 local seedCountStore = DataStoreService:GetDataStore("SeedCountStore")
 local plantCountStore = DataStoreService:GetDataStore("PlantCountStore")
 
+-- new datastore to store all of players info
+local playerDataStore = DataStoreService:GetDataStore("PlayerDataStore")
+--[[
+structure
+Datastore {
+    playerID: {
+        plantCount: 0,
+        seedCount: 0,
+        checkpoint: 0,
+        juiceCount: 0
+    }
+}
+]]
+
 
 -- SEEDS
 -- give a player a seedCount int value in leaderstats
 function DatastoreFunctions.giveSeedCount(player)
+    -- make seed count value in leaderstats
     local leaderstats = player:FindFirstChild("leaderstats")
     local seedCount = Instance.new("IntValue")
     seedCount.Name = "seedCount"
     seedCount.Parent = leaderstats
-    local success, seedCountFromDatastore = pcall(function()
-        return seedCountStore:GetAsync(player.UserId)
+    -- check if player has a saved seed count
+    local success, playerInfo = pcall(function()
+        return playerDataStore:GetAsync(player.UserId)
     end)
-    if (not success) or (not seedCountFromDatastore) then
+    -- default is 0
+    if (not success) or (not playerInfo) then
         seedCount.Value = 0
+        print(playerInfo)
+        print("Default seed given. Success: ", success)
     else
+        -- give player thier saved seed count
+        local seedCountFromDatastore = playerInfo.seedCount
         seedCount.Value = seedCountFromDatastore
     end
 end
@@ -29,15 +50,25 @@ end
 
 -- save players seed count to datastore
 function DatastoreFunctions.saveSeedCount(player)
+    print("Saving seeds")
+    -- get player in game seed count from leaderstats
     local leaderstats = player:WaitForChild("leaderstats")
     local seedCount = leaderstats:FindFirstChild("seedCount")
+    -- give seed count if they dont have one
     if not seedCount then
         DatastoreFunctions.giveSeedCount(player)
         seedCount = leaderstats:FindFirstChild("seedCount")
     end
     seedCount = seedCount.Value
+    print(seedCount)
     local success, error = pcall(function()
-        seedCountStore:SetAsync(player.UserId, seedCount)
+        local playerInfo = playerDataStore:GetAsync(player.UserId)
+        if not playerInfo then
+            playerInfo = {}
+        end
+        playerInfo["seedCount"] = seedCount
+        print(playerInfo)
+        playerDataStore:SetAsync(player.UserId, playerInfo)
     end)
     if not success then
         warn(error)
