@@ -28,8 +28,8 @@ local function calculateJuiceHeightMultiplier(plot)
 end
 
 
--- set the juice level of a juicer depending on plants in juicer
-local function setJuiceLevel(plot)
+-- set the juice level of a juicer depending on plants in juicer or an optional juice level perameter
+local function setJuiceLevel(plot, juiceLevel)
     -- get juice part
     local juicer = juicerFromPlot(plot)
     local juicePart = juicer:FindFirstChild("juice")
@@ -37,8 +37,16 @@ local function setJuiceLevel(plot)
     -- all of the glass panes height is the max juice height
     local backGlassPane = juicer:FindFirstChild("backGlassPane")
     local juiceMaxHeight = backGlassPane.Size.Y
-    local juiceHeightMultiplier = calculateJuiceHeightMultiplier(plot)
-    local juiceHeight = juiceMaxHeight * juiceHeightMultiplier
+    local juiceHeightMultiplier = juiceLevel["juiceLevel"] or calculateJuiceHeightMultiplier(plot)
+    local juiceHeight
+    if juiceHeightMultiplier == 0 then
+        -- make juice part disappear if juice height is 0
+        juiceHeight = 0
+        juicePart.Transparency = 1
+    else
+        juiceHeight = juiceMaxHeight * juiceHeightMultiplier
+        juicePart.Transparency = 0
+    end
     -- set hieght
     juicePart.Size = Vector3.new(juicePart.Size.X, juiceHeight, juicePart.Size.Z)
     -- set position
@@ -97,6 +105,16 @@ function JuicerFunctions.startPlantInput(plot)
         setJuiceLevel(plot)
         functionRunning = false
     end)
+end
+
+
+-- reset the juicer to no juice
+function JuicerFunctions.resetJuicer(plot)
+    -- reset to no juice in tank
+    setJuiceLevel(plot, {juiceLevel = 0})
+    -- reset plant counter attribute
+    local juicer = juicerFromPlot(plot)
+    juicer:SetAttribute("plantsInJuicer", nil)
 end
 
 

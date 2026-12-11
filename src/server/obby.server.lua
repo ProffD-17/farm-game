@@ -60,6 +60,7 @@ Players.PlayerAdded:Connect(function(player)
 
 	-- start juicer
 	JuicerFunctions.startPlantInput(plotFolder)
+	JuicerFunctions.resetJuicer(plotFolder)
 
 	-- give seed part for testing
 	FarmingFunctions.startGiveSeedPart(plotFolder)

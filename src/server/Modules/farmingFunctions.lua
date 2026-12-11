@@ -172,6 +172,11 @@ function FarmingFunctions.startHarvestPrompt(plot)
         -- give player a plant
         local leaderstats = player:FindFirstChild("leaderstats")
         local plantCount = leaderstats:FindFirstChild("plantCount")
+        if not plantCount then
+            -- give plant counter
+            DatastoreFunctions.givePlantCount(player)
+            plantCount = leaderstats:FindFirstChild("plantCount")
+        end
         plantCount.Value += 1
         -- reset the plant
         local plotPlantFolder = plot:FindFirstChild("Plant")
