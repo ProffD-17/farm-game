@@ -288,14 +288,14 @@ end
 
 
 -- give player stages unlocked counter in stats
-local function GiveStagesUnlockedCounter(Player, PlayerInfo)
+function DatastoreFunctions.GiveStagesUnlockedCounter(Player, PlayerInfo)
     -- make counter in stats
     local UnlockedStageCounter = Instance.new("IntValue", Player)
-    UnlockedStageCounter.Name = "UnlockedCheckpoint"
+    UnlockedStageCounter.Name = "UnlockedStage"
     -- fill it with saved value or default of 1
-    local SavedPlayerUnlockedCheckpoint = PlayerInfo["UnlockedCheckpoint"]
-    if SavedPlayerUnlockedCheckpoint then
-        UnlockedStageCounter.Value = SavedPlayerUnlockedCheckpoint
+    local SavedPlayerUnlockedStage = PlayerInfo["UnlockedStage"]
+    if SavedPlayerUnlockedStage then
+        UnlockedStageCounter.Value = SavedPlayerUnlockedStage
         return
     end
     -- give default of first stage ulocked
@@ -372,12 +372,22 @@ function DatastoreFunctions.savePlayerDataToDataStore(player)
         juice = leaderstats:FindFirstChild("Juice")
     end
     juice = juice.Value
+    -- get players most recent unlocked stage
+    local Stats = player:FindFirstChild("Stats")
+    local UnlockedStage = Stats:FindFirstChild("UnlockedStage")
+    -- give unlocked stage counter if player doesnt already have one
+    if not UnlockedStage then
+        DatastoreFunctions.GiveStagesUnlockedCounter(player)
+        UnlockedStage = Stats.UnlockedStage
+    end
+    UnlockedStage = UnlockedStage.Value
     -- make info into player info so it can be sent in one request
     local playerInfo = {
         checkpoint = checkpoint,
         seedCount = seedCount,
         plantCount = plantCount,
-        Juice = juice
+        Juice = juice,
+        UnlockedStage = UnlockedStage
     }
     -- update datastore
     local success, error = pcall(function()
