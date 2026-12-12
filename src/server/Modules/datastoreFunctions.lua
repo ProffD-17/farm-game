@@ -228,7 +228,7 @@ end
 function DatastoreFunctions.giveJuiceCounter(player, playerInfo)
     print("giving juice counter")
     local leaderstats = player:FindFirstChild("leaderstats")
-    local juiceCounter = leaderstats("Juice")
+    local juiceCounter = leaderstats:FindFirstChild("Juice")
     if juiceCounter then return end
     -- make juice counter
     juiceCounter = Instance.new("IntValue")
@@ -287,6 +287,7 @@ function DatastoreFunctions.giveLeaderstats(player)
     DatastoreFunctions.giveSeedCount(player, playerInfo)
     DatastoreFunctions.givePlayerCheckpoint(player, playerInfo)
     DatastoreFunctions.givePlantCount(player, playerInfo)
+    DatastoreFunctions.giveJuiceCounter(player, playerInfo)
 end
 
 return DatastoreFunctions
