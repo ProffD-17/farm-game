@@ -13,23 +13,18 @@ end)
 
 
 
--- save all of a players data to the datastore
-local function savePlayerDataToDataStore(player)
-    DatastoreFunctions.saveCheckpointToDataStore(player)
-    DatastoreFunctions.savePlantCountToDataStore(player)
-    DatastoreFunctions.saveSeedCountToDataStore(player)
-end
+
 
 
 -- save the players progress when they leave the game
 Players.PlayerRemoving:Connect(function(player)
-    savePlayerDataToDataStore(player)
+    DatastoreFunctions.savePlayerDataToDataStore(player)
 end)
 
 
 -- save all players progress when the game is closed
 game:BindToClose(function()
     for _, player in Players:GetPlayers() do
-        savePlayerDataToDataStore(player)
+        DatastoreFunctions.savePlayerDataToDataStore(player)
     end
 end)

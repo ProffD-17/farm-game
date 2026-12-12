@@ -226,7 +226,6 @@ end
 -- JUICE
 -- give player a counter to store their juice
 function DatastoreFunctions.giveJuiceCounter(player, playerInfo)
-    print("giving juice counter")
     local leaderstats = player:FindFirstChild("leaderstats")
     local juiceCounter = leaderstats:FindFirstChild("Juice")
     if juiceCounter then return end
@@ -265,6 +264,22 @@ function DatastoreFunctions.giveJuiceCounter(player, playerInfo)
     juiceCounter.Value = juiceAmount
 end
 
+-- TODO: add save juice function ----------------------------------------------------------------------------------------
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -288,6 +303,54 @@ function DatastoreFunctions.giveLeaderstats(player)
     DatastoreFunctions.givePlayerCheckpoint(player, playerInfo)
     DatastoreFunctions.givePlantCount(player, playerInfo)
     DatastoreFunctions.giveJuiceCounter(player, playerInfo)
+end
+
+
+-- save all of a players data to the datastore with one request
+function DatastoreFunctions.savePlayerDataToDataStore(player)
+    -- get players in game plant count
+    local leaderstats = player:WaitForChild("leaderstats")
+    local plantCount = leaderstats:FindFirstChild("plantCount")
+    -- give plant count if they dont have one
+    if not plantCount then
+        DatastoreFunctions.givePlantCount(player)
+        plantCount = leaderstats:FindFirstChild("plantCount")
+    end
+    plantCount = plantCount.Value
+    -- get players in game seed count
+    local seedCount = leaderstats:FindFirstChild("seedCount")
+    -- give seed count if they dont have one
+    if not seedCount then
+        DatastoreFunctions.giveSeedCount(player)
+        seedCount = leaderstats:FindFirstChild("seedCount")
+    end
+    seedCount = seedCount.Value
+    -- get players in game checkpoint
+    local checkpoint = leaderstats:FindFirstChild("checkpoint")
+    -- give checkpoint if they dont have one
+    if not checkpoint then
+        DatastoreFunctions.givePlayerCheckpoint(player)
+        checkpoint = leaderstats:FindFirstChild("checkpoint")
+    end
+    checkpoint = checkpoint.Value
+
+    -- IGNORE JUICE COUNT FOR NOW
+
+    -- make info into player info so it can be sent in one request
+    local playerInfo = {
+        checkpoint = checkpoint,
+        seedCount = seedCount,
+        plantCount = plantCount
+    }
+    print(playerInfo)
+    -- update datastore
+    local success, error = pcall(function()
+        playerDataStore:SetAsync(player.UserId, playerInfo)
+    end)
+    -- warn if not successful
+    if not success then
+        warn(error)
+    end
 end
 
 return DatastoreFunctions
