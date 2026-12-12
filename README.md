@@ -1,9 +1,9 @@
 # farm game
 ## Description
-A classic obby mixed with a simulator. Complete the obby to collect the seed at the end and get teleported back to the start. Then plant your seed in the plant pot to grow it into a sunflower. After the sunflower has grown you can harvest it to get a plant.
+A classic obby mixed with a simulator. Complete the obby to collect the seeds and grow them into plants. Juice your plants in the juicer for some delicious juice that tastes of victory.
 
 ## How to play
-Make your way to the end of the obby and run into the "seed" to collect it. You will then be teleported back to the start and your progress on the obby will reset but you have a seed to plant. Walk over to the plant pot and hold E or click on mobile to plant the seed. The seed will then grow into a sunflower which you can harvest to get a plant.
+Make your way to the end of the obby and run into the "seed" to collect it. You will then be teleported back to the start and your progress on the obby will reset but you have a seed to plant. Walk over to the plant pot and hold E or click on mobile to plant the seed. The seed will then grow into a plant which you can harvest. Collect 10 plants to fill up the juicer and collect your sweet juice.
 
 ### Play on roblox
 
@@ -27,7 +27,10 @@ rojo serve
 ```
 
 ## Demo video
-Here is a demo video of me showcasing the main features of the game: https://drive.google.com/file/d/1E-3tdEBb2d3E7xhkNmNQNyTdusdPeWAm/view
+Here is a demo video of me showcasing the main features of the game:
+
+Week 7: https://drive.google.com/file/d/1E-3tdEBb2d3E7xhkNmNQNyTdusdPeWAm/view
+Week 8: ADD DEMO VIDEO
 
 If the link says you are unable to view the video you will either need to install google drive or download the video to watch it.
 
@@ -38,24 +41,31 @@ If the link says you are unable to view the video you will either need to instal
 - Seed collection
 - Plantable seeds
 - Sunflower growing animation
+- Strawberry growing animation
 - Harvestable plants
+- Plot allocation for each player
+- Juice your plants for juice
+- Unlockable stages
 
 ## What I learned
 Building a roblox game was a new experience for me so here are all the things I learned:
 - How to navigate roblox studio
 - How to connect VSCode, github and roblox studio with rojo and roblox LSP
-- How to use event handlers for parts like touched or activated
+- How to use event handlers for parts like touched, player joined or activated
 - How to use the leaderboard using leaderstats
 - How to permenantly store data using data stores
+- How to make your datastore so you send as little requests as possible
 - The different types of script(server, client and module) and how to use them together
 - How to change the properties of a part in a script
+- How to make things look like they are animated
+- How to manage multiplayer through a plot system
+- How to make functions work for all plots
 
 ## Next steps
 If I continue this project on next week I will:
-- Make plants be used for something(probably sellable)
-- Fix plant growth so it only grows for the person that planted it
 - Add more stages to the obby
-- Add upgrades to let players spend plants/coins to get more seeds when they finish the obby
+- Let players sell juice
+- Let players unlock stages
 
 ## Screenshots
 ![The start of the obby](readme_images/obby_start.png)
@@ -65,11 +75,3 @@ If I continue this project on next week I will:
 
 
 
-# The Week 2(of this project) plan
-- different seeds 
-- different plants
-- different juces
-- sell juces
-
-- obby stages unlocked
-- full multiplayer, seperate plots?
