@@ -310,7 +310,7 @@ local function GiveHiddenStats(Player, PlayerInfo)
     StatsFolder.Parent = Player
     StatsFolder.Name = "Stats"
     -- give stats
-    GiveStagesUnlockedCounter(Player, PlayerInfo)
+    DatastoreFunctions.GiveStagesUnlockedCounter(Player, PlayerInfo)
 end
 
 
