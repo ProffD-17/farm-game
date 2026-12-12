@@ -105,12 +105,14 @@ function JuicerFunctions.startPlantInput(plot)
             -- update attribute
             local plantsInJuicer = juicer:GetAttribute("plantsInJuicer")
             local newPlants = plantsInJuicer + 1
-            if newPlants > JUICER_FULL_PLANTS then
+            juicer:SetAttribute("plantsInJuicer", newPlants)
+            -- detect when juicer is full
+            if newPlants >= JUICER_FULL_PLANTS then
+                setJuiceLevel(plot)
                 juicerFull(plot)
                 functionRunning = false
                 return
             end
-            juicer:SetAttribute("plantsInJuicer", newPlants)
         end
         -- take away plant from player
         playersPlantCounter.Value -= 1

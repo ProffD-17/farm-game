@@ -12,7 +12,7 @@ Datastore {
         plantCount: 0,
         seedCount: 0,
         checkpoint: 0,
-        juiceCount: 0,
+        Juice: 0,
         anythingElseIAdd: ...
     }
 }
@@ -99,8 +99,6 @@ function DatastoreFunctions.givePlayerCheckpoint(player, playerInfo)
     success, playerInfo = pcall(function()
         return playerDataStore:GetAsync(player.UserId)
     end)
-
-    
     -- give checkpoint saved value or default of 0
     if success then
         local checkpointNumberFromDS = playerInfo["checkpoint"]
@@ -264,6 +262,7 @@ function DatastoreFunctions.giveJuiceCounter(player, playerInfo)
     juiceCounter.Value = juiceAmount
 end
 
+
 -- save players juice to datastore
 function DatastoreFunctions.saveJuiceToDataStore(player)
     local leaderstats = player:FindFirstChild("leaderstats")
@@ -286,23 +285,6 @@ function DatastoreFunctions.saveJuiceToDataStore(player)
         warn(error)
     end
 end
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 -- give a player leaderstats with all thier saved data
