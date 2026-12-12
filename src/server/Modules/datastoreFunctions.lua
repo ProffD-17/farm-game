@@ -20,27 +20,34 @@ Datastore {
 
 
 -- SEEDS
--- give a player a seedCount int value in leaderstats
-function DatastoreFunctions.giveSeedCount(player)
+-- give a player a seedCount int value in leaderstats with an optional table perameter with the players info
+function DatastoreFunctions.giveSeedCount(player, playerInfo)
     -- make seed count value in leaderstats
     local leaderstats = player:FindFirstChild("leaderstats")
     local seedCount = Instance.new("IntValue")
     seedCount.Name = "seedCount"
     seedCount.Parent = leaderstats
-    -- check if player has a saved seed count
-    local success, playerInfo = pcall(function()
-        return playerDataStore:GetAsync(player.UserId)
-    end)
-    -- default is 0
-    if (not success) or (not playerInfo) then
-        seedCount.Value = 0
-        print(playerInfo)
-        print("Default seed given. Success: ", success)
-    else
-        -- give player thier saved seed count
-        local seedCountFromDatastore = playerInfo.seedCount
-        seedCount.Value = seedCountFromDatastore
+    if not playerInfo then
+        -- check if player has a saved seed count
+        local success
+        success, playerInfo = pcall(function()
+            return playerDataStore:GetAsync(player.UserId)
+        end)
+        -- default is 0
+        if (not success) or (not playerInfo) then
+            seedCount.Value = 0
+            print(playerInfo)
+            print("Default seed given. Success: ", success)
+            return
+        end
     end
+    -- give player thier saved seed count
+    local seedCountFromDatastore = playerInfo["seedCount"]
+    if not seedCountFromDatastore then
+        seedCount.Value = 0
+        return
+    end
+    seedCount.Value = seedCountFromDatastore
 end
 
 
@@ -71,17 +78,29 @@ end
 
 -- CHECKPOINTS
 -- give a new player thier saved checkpoint or a new one with a default of 0
-function DatastoreFunctions.givePlayerCheckpoint(player)
-    -- get the players last checkpoint from the data store
-    local success, playerInfo = pcall(function()
-        return playerDataStore:GetAsync(player.UserId)
-    end)
-
+function DatastoreFunctions.givePlayerCheckpoint(player, playerInfo)
     -- give player checkpoint value in leaderstats
     local leaderstats = player["leaderstats"]
     local checkpoint = Instance.new("IntValue")
     checkpoint.Name = "checkpoint"
     checkpoint.Parent = leaderstats
+    -- check if player info has been given
+    if playerInfo then
+        local checkpointValue = playerInfo["checkpoint"]
+        if checkpointValue then
+            checkpoint.Value = checkpointValue
+        else
+            checkpoint.Value = 0
+        end
+        return
+    end
+    -- get the players last checkpoint from the data store
+    local success
+    success, playerInfo = pcall(function()
+        return playerDataStore:GetAsync(player.UserId)
+    end)
+
+    
     -- give checkpoint saved value or default of 0
     if success then
         local checkpointNumberFromDS = playerInfo["checkpoint"]
@@ -145,14 +164,25 @@ end
 
 -- PLANTS
 -- give a player a plantCount int value in leaderstats
-function DatastoreFunctions.givePlantCount(player)
+function DatastoreFunctions.givePlantCount(player, playerInfo)
     -- make a value to count plant in leaderstats
     local leaderstats = player:FindFirstChild("leaderstats")
     local plantCount = Instance.new("IntValue")
     plantCount.Name = "plantCount"
     plantCount.Parent = leaderstats
+    -- use player info if it has been given
+    if playerInfo then
+        local plantCountValue = playerInfo["plantCount"]
+        if plantCountValue then
+            plantCount.Value = plantCountValue
+        else
+            plantCount.Value = 0
+        end
+        return
+    end
     -- put value from datastore in leaderstats or deafault
-    local success, playerInfo = pcall(function()
+    local success
+    success, playerInfo = pcall(function()
         return playerDataStore:GetAsync(player.UserId)
     end)
     if (not success) then
@@ -195,7 +225,7 @@ end
 
 -- JUICE
 -- give player a counter to store their juice
-function DatastoreFunctions.giveJuiceCounter(player)
+function DatastoreFunctions.giveJuiceCounter(player, playerInfo)
     print("giving juice counter")
     local leaderstats = player:FindFirstChild("leaderstats")
     local juiceCounter = leaderstats("Juice")
@@ -204,7 +234,17 @@ function DatastoreFunctions.giveJuiceCounter(player)
     juiceCounter = Instance.new("IntValue")
     juiceCounter.Name = "Juice"
     juiceCounter.Parent = leaderstats
-    local success, playerInfo = pcall(function()
+    if playerInfo then
+        local juiceCounterValue = playerInfo["Juice"]
+        if juiceCounterValue then
+            juiceCounter.Value = juiceCounterValue
+        else
+            juiceCounter.Value = 0
+        end
+        return
+    end
+    local success
+    success, playerInfo = pcall(function()
         return playerDataStore:GetAsync(player.UserId)
     end)
     if not success then
@@ -223,6 +263,30 @@ function DatastoreFunctions.giveJuiceCounter(player)
         return
     end
     juiceCounter.Value = juiceAmount
+end
+
+
+
+
+
+-- give a player leaderstats with all thier saved data
+function DatastoreFunctions.giveLeaderstats(player)
+    -- make leaderstats
+    local leaderstats = Instance.new("Folder")
+    leaderstats.Name = "leaderstats"
+    leaderstats.Parent = player
+    -- get players data
+    local success, playerInfo = pcall(function()
+        return playerDataStore:GetAsync(player.UserId)
+    end)
+    if not success then
+        warn("Failed to give " .. player.Name .. " leaderstats.")
+        return
+    end
+    -- give player leaderstats
+    DatastoreFunctions.giveSeedCount(player, playerInfo)
+    DatastoreFunctions.givePlayerCheckpoint(player, playerInfo)
+    DatastoreFunctions.givePlantCount(player, playerInfo)
 end
 
 return DatastoreFunctions

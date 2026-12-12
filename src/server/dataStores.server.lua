@@ -5,19 +5,11 @@ local Players = game:GetService("Players")
 local DatastoreFunctions = require(game.ServerScriptService.Server.Modules.datastoreFunctions)
 
 
--- give a player leaderstats with all thier saved data
-local function giveLeaderstats(player)
-    -- make leaderstats
-    local leaderstats = Instance.new("Folder")
-    leaderstats.Name = "leaderstats"
-    -- give player leaderstats
-    leaderstats.Parent = player
-    DatastoreFunctions.giveSeedCount(player)
-    DatastoreFunctions.givePlayerCheckpoint(player)
-    DatastoreFunctions.givePlantCount(player)
-end
 
-Players.PlayerAdded:Connect(giveLeaderstats)
+
+Players.PlayerAdded:Connect(function(player)
+    DatastoreFunctions.giveLeaderstats(player)
+end)
 
 
 
