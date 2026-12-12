@@ -5,15 +5,10 @@ local Players = game:GetService("Players")
 local DatastoreFunctions = require(game.ServerScriptService.Server.Modules.datastoreFunctions)
 
 
-
-
+-- give players leaderstats on join
 Players.PlayerAdded:Connect(function(player)
     DatastoreFunctions.giveLeaderstats(player)
 end)
-
-
-
-
 
 
 -- save the players progress when they leave the game

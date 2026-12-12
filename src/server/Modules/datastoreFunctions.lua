@@ -25,7 +25,7 @@ function DatastoreFunctions.giveSeedCount(player, playerInfo)
     -- make seed count value in leaderstats
     local leaderstats = player:FindFirstChild("leaderstats")
     local seedCount = Instance.new("IntValue")
-    seedCount.Name = "seedCount"
+    seedCount.Name = "Seeds"
     seedCount.Parent = leaderstats
     if not playerInfo then
         -- check if player has a saved seed count
@@ -42,7 +42,7 @@ function DatastoreFunctions.giveSeedCount(player, playerInfo)
         end
     end
     -- give player thier saved seed count
-    local seedCountFromDatastore = playerInfo["seedCount"]
+    local seedCountFromDatastore = playerInfo["Seeds"]
     if not seedCountFromDatastore then
         seedCount.Value = 0
         return
@@ -55,11 +55,11 @@ end
 function DatastoreFunctions.saveSeedCountToDataStore(player)
     -- get player in game seed count from leaderstats
     local leaderstats = player:WaitForChild("leaderstats")
-    local seedCount = leaderstats:FindFirstChild("seedCount")
+    local seedCount = leaderstats:FindFirstChild("Seeds")
     -- give seed count if they dont have one
     if not seedCount then
         DatastoreFunctions.giveSeedCount(player)
-        seedCount = leaderstats:FindFirstChild("seedCount")
+        seedCount = leaderstats:FindFirstChild("Seeds")
     end
     seedCount = seedCount.Value
     local success, error = pcall(function()
@@ -67,7 +67,7 @@ function DatastoreFunctions.saveSeedCountToDataStore(player)
         if not playerInfo then
             playerInfo = {}
         end
-        playerInfo["seedCount"] = seedCount
+        playerInfo["Seeds"] = seedCount
         playerDataStore:SetAsync(player.UserId, playerInfo)
     end)
     if not success then
@@ -82,11 +82,11 @@ function DatastoreFunctions.givePlayerCheckpoint(player, playerInfo)
     -- give player checkpoint value in leaderstats
     local leaderstats = player["leaderstats"]
     local checkpoint = Instance.new("IntValue")
-    checkpoint.Name = "checkpoint"
+    checkpoint.Name = "Checkpoint"
     checkpoint.Parent = leaderstats
     -- check if player info has been given
     if playerInfo then
-        local checkpointValue = playerInfo["checkpoint"]
+        local checkpointValue = playerInfo["Checkpoint"]
         if checkpointValue then
             checkpoint.Value = checkpointValue
         else
@@ -101,7 +101,7 @@ function DatastoreFunctions.givePlayerCheckpoint(player, playerInfo)
     end)
     -- give checkpoint saved value or default of 0
     if success then
-        local checkpointNumberFromDS = playerInfo["checkpoint"]
+        local checkpointNumberFromDS = playerInfo["Checkpoint"]
         if checkpointNumberFromDS then
             -- value from datastore
             checkpoint.Value = checkpointNumberFromDS
@@ -125,7 +125,7 @@ function DatastoreFunctions.saveCheckpointToDataStore(player, checkpointNumber)
         checkpoint = checkpointNumber.checkpointNumber
     else
         -- check the players checkpoint value
-        checkpoint = player.leaderstats["checkpoint"]
+        checkpoint = player.leaderstats["Checkpoint"]
         if not checkpoint then
             -- give checkpoint if player doesnt have one
             DatastoreFunctions.givePlayerCheckpoint(player)
@@ -140,7 +140,7 @@ function DatastoreFunctions.saveCheckpointToDataStore(player, checkpointNumber)
             playerInfo = {}
         end
         -- update it and sync to datastore
-        playerInfo["checkpoint"] = checkpoint
+        playerInfo["Checkpoint"] = checkpoint
         playerDataStore:SetAsync(player.UserId, playerInfo)
     end)
     -- warn if not successful
@@ -153,7 +153,7 @@ end
 -- update player checkpoint in leaderstas and datastore
 function DatastoreFunctions.updateCheckpoint(player, newCheckpointNumber)
     local leaderstats = player:FindFirstChild("leaderstats")
-    local checkpointCounter = leaderstats:FindFirstChild("checkpoint")
+    local checkpointCounter = leaderstats:FindFirstChild("Checkpoint")
     checkpointCounter.Value = newCheckpointNumber
     DatastoreFunctions.saveCheckpoint(player, {checkpointNumber = newCheckpointNumber})
 end
@@ -166,11 +166,11 @@ function DatastoreFunctions.givePlantCount(player, playerInfo)
     -- make a value to count plant in leaderstats
     local leaderstats = player:FindFirstChild("leaderstats")
     local plantCount = Instance.new("IntValue")
-    plantCount.Name = "plantCount"
+    plantCount.Name = "Plants"
     plantCount.Parent = leaderstats
     -- use player info if it has been given
     if playerInfo then
-        local plantCountValue = playerInfo["plantCount"]
+        local plantCountValue = playerInfo["Plants"]
         if plantCountValue then
             plantCount.Value = plantCountValue
         else
@@ -186,7 +186,7 @@ function DatastoreFunctions.givePlantCount(player, playerInfo)
     if (not success) then
         plantCount.Value = 0
     else
-        local plantCountFromDatastore = playerInfo["plantCount"]
+        local plantCountFromDatastore = playerInfo["Plants"]
         if (not playerInfo) or (not plantCountFromDatastore) then
             plantCount.Value = 0
         else
@@ -200,10 +200,10 @@ end
 function DatastoreFunctions.savePlantCountToDataStore(player)
     -- get players in game plant count
     local leaderstats = player:WaitForChild("leaderstats")
-    local plantCount = leaderstats:FindFirstChild("plantCount")
+    local plantCount = leaderstats:FindFirstChild("Plants")
     if not plantCount then
         DatastoreFunctions.givePlantCount(player)
-        plantCount = leaderstats:FindFirstChild("plantCount")
+        plantCount = leaderstats:FindFirstChild("Plants")
     end
     plantCount = plantCount.Value
     -- add or update it in datastore
@@ -212,7 +212,7 @@ function DatastoreFunctions.savePlantCountToDataStore(player)
         if not playerInfo then
             playerInfo = {}
         end
-        playerInfo["plantCount"] = plantCount
+        playerInfo["Plants"] = plantCount
         playerDataStore:SetAsync(player.UserId, playerInfo)
     end)
     if not success then
@@ -287,6 +287,33 @@ function DatastoreFunctions.saveJuiceToDataStore(player)
 end
 
 
+-- give player stages unlocked counter in stats
+local function GiveStagesUnlockedCounter(Player, PlayerInfo)
+    -- make counter in stats
+    local UnlockedStageCounter = Instance.new("IntValue", Player)
+    UnlockedStageCounter.Name = "UnlockedCheckpoint"
+    -- fill it with saved value or default of 1
+    local SavedPlayerUnlockedCheckpoint = PlayerInfo["UnlockedCheckpoint"]
+    if SavedPlayerUnlockedCheckpoint then
+        UnlockedStageCounter.Value = SavedPlayerUnlockedCheckpoint
+        return
+    end
+    -- give default of first stage ulocked
+    UnlockedStageCounter.Value = 1
+end
+
+
+-- give player stats that are not shown in the leaderboard
+local function GiveHiddenStats(Player, PlayerInfo)
+    -- make stats folder
+    local StatsFolder = Instance.new("Folder")
+    StatsFolder.Parent = Player
+    StatsFolder.Name = "Stats"
+    -- give stats
+    GiveStagesUnlockedCounter(Player, PlayerInfo)
+end
+
+
 -- give a player leaderstats with all thier saved data
 function DatastoreFunctions.giveLeaderstats(player)
     -- make leaderstats
@@ -306,6 +333,7 @@ function DatastoreFunctions.giveLeaderstats(player)
     DatastoreFunctions.givePlayerCheckpoint(player, playerInfo)
     DatastoreFunctions.givePlantCount(player, playerInfo)
     DatastoreFunctions.giveJuiceCounter(player, playerInfo)
+    GiveHiddenStats(player, playerInfo)
 end
 
 
@@ -313,27 +341,27 @@ end
 function DatastoreFunctions.savePlayerDataToDataStore(player)
     -- get players in game plant count
     local leaderstats = player:WaitForChild("leaderstats")
-    local plantCount = leaderstats:FindFirstChild("plantCount")
+    local plantCount = leaderstats:FindFirstChild("Plants")
     -- give plant count if they dont have one
     if not plantCount then
         DatastoreFunctions.givePlantCount(player)
-        plantCount = leaderstats:FindFirstChild("plantCount")
+        plantCount = leaderstats:FindFirstChild("Plants")
     end
     plantCount = plantCount.Value
     -- get players in game seed count
-    local seedCount = leaderstats:FindFirstChild("seedCount")
+    local seedCount = leaderstats:FindFirstChild("Seeds")
     -- give seed count if they dont have one
     if not seedCount then
         DatastoreFunctions.giveSeedCount(player)
-        seedCount = leaderstats:FindFirstChild("seedCount")
+        seedCount = leaderstats:FindFirstChild("Seeds")
     end
     seedCount = seedCount.Value
     -- get players in game checkpoint
-    local checkpoint = leaderstats:FindFirstChild("checkpoint")
+    local checkpoint = leaderstats:FindFirstChild("Checkpoint")
     -- give checkpoint if they dont have one
     if not checkpoint then
         DatastoreFunctions.givePlayerCheckpoint(player)
-        checkpoint = leaderstats:FindFirstChild("checkpoint")
+        checkpoint = leaderstats:FindFirstChild("Checkpoint")
     end
     checkpoint = checkpoint.Value
     --get players in game juice count

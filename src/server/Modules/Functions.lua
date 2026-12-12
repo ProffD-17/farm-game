@@ -36,7 +36,7 @@ function Functions.teleportToLastCheckpoint(player)
 	local humanoidRootPart = character:WaitForChild("HumanoidRootPart")
 	-- get players checkpoint number
 	local leaderstats = player:WaitForChild("leaderstats")
-	local checkpointNumberCounter = leaderstats:WaitForChild("checkpoint")
+	local checkpointNumberCounter = leaderstats:WaitForChild("Checkpoint")
 	local checkpointNumber = checkpointNumberCounter and checkpointNumberCounter.Value or 0
 	-- teleport to start if player has no checkpoint
 	if checkpointNumber == 0 then

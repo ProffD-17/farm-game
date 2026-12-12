@@ -42,7 +42,7 @@ function FarmingFunctions.startSeed(plot)
         -- get players seed count
         local player = game.Players:GetPlayerFromCharacter(hitParent)
         local leaderstats = player:FindFirstChild("leaderstats")
-        local playerSeedCount = leaderstats:FindFirstChild("seedCount")
+        local playerSeedCount = leaderstats:FindFirstChild("Seeds")
         if not playerSeedCount then
             print("no seed count")
             DatastoreFunctions.giveSeedCount(player)
@@ -135,7 +135,7 @@ function FarmingFunctions.startPlantPrompt(plot)
     plantPrompt.Triggered:Connect(function(player)
         -- check players has at least one seed
         local leaderstats = player:FindFirstChild("leaderstats")
-        local seedCounter = leaderstats:FindFirstChild("seedCount")
+        local seedCounter = leaderstats:FindFirstChild("Seeds")
         if not seedCounter then
             print("you need a seed to plant a seed")
             return
@@ -235,7 +235,7 @@ function FarmingFunctions.startGiveSeedPart(plot)
         local Players = game:GetService("Players")
         local player = Players:GetPlayerFromCharacter(hitParent)
         local leaderstats = player:FindFirstChild("leaderstats")
-        local playerSeedCount = leaderstats:FindFirstChild("seedCount")
+        local playerSeedCount = leaderstats:FindFirstChild("Seeds")
         if not playerSeedCount then
             print("no seed count")
             DatastoreFunctions.giveSeedCount(player)
@@ -267,7 +267,7 @@ function FarmingFunctions.startGivePlantsPart(plot)
         local Players = game:GetService("Players")
         local player = Players:GetPlayerFromCharacter(hitParent)
         local leaderstats = player:FindFirstChild("leaderstats")
-        local playerPlantCount = leaderstats:FindFirstChild("plantCount")
+        local playerPlantCount = leaderstats:FindFirstChild("Plants")
         if not playerPlantCount then
             DatastoreFunctions.givePlantCount(player)
             functionActive = false
