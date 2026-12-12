@@ -107,6 +107,7 @@ function JuicerFunctions.startPlantInput(plot)
             local newPlants = plantsInJuicer + 1
             if newPlants > JUICER_FULL_PLANTS then
                 juicerFull(plot)
+                functionRunning = false
                 return
             end
             juicer:SetAttribute("plantsInJuicer", newPlants)
@@ -128,6 +129,13 @@ function JuicerFunctions.resetJuicer(plot)
     -- reset plant counter attribute
     local juicer = juicerFromPlot(plot)
     juicer:SetAttribute("plantsInJuicer", nil)
+    -- enable juice prompt and dissable collect prompt
+    local plantHole = juicer.fruitHole
+    local juicePrompt = plantHole.juicePrompt
+    juicePrompt.Enabled = true
+    local juiceTap = juicer.juiceTap
+    local collectJuicePrompt = juiceTap.collectJuicePrompt
+    collectJuicePrompt.Enabled = false
 end
 
 
@@ -148,11 +156,12 @@ local function startCollectJuiceListener(plot)
         -- give the player a juice and reset the juice tank
         JuicerFunctions.resetJuicer(plot)
         -- give player a juice
-        local leaderstats = player.leadersats
+        local leaderstats = player:FindFirstChild("leaderstats")
         local juiceCounter = leaderstats:FindFirstChild("Juice")
         if not juiceCounter then
             DataStoreFunctions.giveJuiceCounter(player)
         end
+        juiceCounter.Value += 1
     end)
 end
 

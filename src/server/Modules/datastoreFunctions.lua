@@ -264,7 +264,28 @@ function DatastoreFunctions.giveJuiceCounter(player, playerInfo)
     juiceCounter.Value = juiceAmount
 end
 
--- TODO: add save juice function ----------------------------------------------------------------------------------------
+-- save players juice to datastore
+function DatastoreFunctions.saveJuiceToDataStore(player)
+    local leaderstats = player:FindFirstChild("leaderstats")
+    local juiceCount = leaderstats:FindFirstChild("Juice")
+    if not juiceCount then
+        DatastoreFunctions.givejuiceCount(player)
+        juiceCount = leaderstats:FindFirstChild("Juice")
+    end
+    juiceCount = juiceCount.Value
+    -- add or update it in datastore
+    local success, error = pcall(function()
+        local playerInfo = playerDataStore:GetAsync(player.UserId)
+        if not playerInfo then
+            playerInfo = {}
+        end
+        playerInfo["Juice"] = juiceCount
+        playerDataStore:SetAsync(player.UserId, playerInfo)
+    end)
+    if not success then
+        warn(error)
+    end
+end
 
 
 
@@ -333,16 +354,21 @@ function DatastoreFunctions.savePlayerDataToDataStore(player)
         checkpoint = leaderstats:FindFirstChild("checkpoint")
     end
     checkpoint = checkpoint.Value
-
-    -- IGNORE JUICE COUNT FOR NOW
-
+    --get players in game juice count
+    local juice = leaderstats:FindFirstChild("Juice")
+    -- give juice if they dont have one
+    if not juice then
+        DatastoreFunctions.givePlayerjuice(player)
+        juice = leaderstats:FindFirstChild("Juice")
+    end
+    juice = juice.Value
     -- make info into player info so it can be sent in one request
     local playerInfo = {
         checkpoint = checkpoint,
         seedCount = seedCount,
-        plantCount = plantCount
+        plantCount = plantCount,
+        Juice = juice
     }
-    print(playerInfo)
     -- update datastore
     local success, error = pcall(function()
         playerDataStore:SetAsync(player.UserId, playerInfo)
