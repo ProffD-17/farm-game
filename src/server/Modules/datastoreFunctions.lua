@@ -192,4 +192,37 @@ function DatastoreFunctions.savePlantCountToDataStore(player)
     end
 end
 
+
+-- JUICE
+-- give player a counter to store their juice
+function DatastoreFunctions.giveJuiceCounter(player)
+    print("giving juice counter")
+    local leaderstats = player:FindFirstChild("leaderstats")
+    local juiceCounter = leaderstats("Juice")
+    if juiceCounter then return end
+    -- make juice counter
+    juiceCounter = Instance.new("IntValue")
+    juiceCounter.Name = "Juice"
+    juiceCounter.Parent = leaderstats
+    local success, playerInfo = pcall(function()
+        return playerDataStore:GetAsync(player.UserId)
+    end)
+    if not success then
+        warn("Player " .. player.Name .. "'s data could not be loaded")
+        juiceCounter.Value = 0
+        return
+    end
+    if not playerInfo then
+        -- give default juice count
+        juiceCounter.Value = 0
+        return
+    end
+    local juiceAmount = playerInfo["juice"]
+    if not juiceAmount then
+        juiceCounter.Value = 0
+        return
+    end
+    juiceCounter.Value = juiceAmount
+end
+
 return DatastoreFunctions

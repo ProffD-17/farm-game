@@ -1,3 +1,4 @@
+local DataStoreFunctions = require(script.Parent.datastoreFunctions)
 -- functions to make the juicer work
 
 local JuicerFunctions = {}
@@ -144,7 +145,14 @@ local function startCollectJuiceListener(plot)
     end
     -- start event listener
     collectJuicePrompt.Triggered:Connect(function(player)
-        print(player .. " clicked me")
+        -- give the player a juice and reset the juice tank
+        JuicerFunctions.resetJuicer(plot)
+        -- give player a juice
+        local leaderstats = player.leadersats
+        local juiceCounter = leaderstats:FindFirstChild("Juice")
+        if not juiceCounter then
+            DataStoreFunctions.giveJuiceCounter(player)
+        end
     end)
 end
 
