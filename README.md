@@ -60,12 +60,29 @@ Building a roblox game was a new experience for me so here are all the things I 
 - How to make things look like they are animated
 - How to manage multiplayer through a plot system
 - How to make functions work for all plots
+### Datastores
+I accidentally learned a bunch about datastores and how to structure them to make as little requests with the same key as possible.
+To start I was using a datastore for each value I wanted to store which made things hard to organise and not very scalable, as well as sending alot of requests. The requests werent a problem yet because they were to different datastores though. Then I changed to store all the info in a table in one datastore like: 
+`Datastore {
+    Player1Id: {
+        Plants: 0,
+        Seeds: 0,
+        Checkpoint: 0,
+        Juice: 0,
+        AnythingElseIAdd: ...
+    },
+    Player2Id: {
+        ...
+    }
+}`
+This made things more scalable but introduced the problem of sending alot of requests with the same key to the datastore which meant some requests were dropped. This was because I was sending a request to the datastore to load in and save each value. I fixed this by getting all the info in one request to load into the game and bundling all the info into one request to save.
 
 ## Next steps
 If I continue this project on next week I will:
 - Add more stages to the obby
 - Let players sell juice
 - Let players unlock stages
+- Make more plants unlocked as stage is upgraded
 
 ## Screenshots
 The start of the obby
