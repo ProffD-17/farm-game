@@ -63,7 +63,8 @@ Building a roblox game was a new experience for me so here are all the things I 
 ### Datastores
 I accidentally learned a bunch about datastores and how to structure them to make as little requests with the same key as possible.
 To start I was using a datastore for each value I wanted to store which made things hard to organise and not very scalable, as well as sending alot of requests. The requests werent a problem yet because they were to different datastores though. Then I changed to store all the info in a table in one datastore like: 
-`Datastore {
+```
+Datastore {
     Player1Id: {
         Plants: 0,
         Seeds: 0,
@@ -74,7 +75,8 @@ To start I was using a datastore for each value I wanted to store which made thi
     Player2Id: {
         ...
     }
-}`
+}
+```
 This made things more scalable but introduced the problem of sending alot of requests with the same key to the datastore which meant some requests were dropped. This was because I was sending a request to the datastore to load in and save each value. I fixed this by getting all the info in one request to load into the game and bundling all the info into one request to save.
 
 ## Next steps
