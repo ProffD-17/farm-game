@@ -271,9 +271,9 @@ local function startCheckpointListener(plotFolder, stageNumber)
 				local humanoid = partParent:FindFirstChild("Humanoid")
 				local humanoidRootPart = partParent:FindFirstChild("HumanoidRootPart")
 				local player = Players:GetPlayerFromCharacter(partParent)
-				if player and humanoidRootPart and humanoid and humanoid.Health > 0 and stageNumber > player.leaderstats.checkpoint.Value then
+				if player and humanoidRootPart and humanoid and humanoid.Health > 0 and stageNumber > player.leaderstats.Checkpoint.Value then
 					-- update players checkpoint counter
-					player.leaderstats.checkpoint.Value = stageNumber
+					player.leaderstats.Checkpoint.Value = stageNumber
 				end
 			end)
             break

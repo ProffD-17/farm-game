@@ -343,53 +343,60 @@ end
 
 -- save all of a players data to the datastore with one request
 function DatastoreFunctions.savePlayerDataToDataStore(player)
-    -- get players in game plant count
     local leaderstats = player:WaitForChild("leaderstats")
-    local plantCount = leaderstats:FindFirstChild("Plants")
+
+    -- get players in game plant count
+    local plantCounter = leaderstats:FindFirstChild("Plants")
     -- give plant count if they dont have one
-    if not plantCount then
+    if not plantCounter then
         DatastoreFunctions.givePlantCount(player)
-        plantCount = leaderstats:FindFirstChild("Plants")
+        plantCounter = leaderstats:FindFirstChild("Plants")
     end
-    plantCount = plantCount.Value
+    local plants = plantCounter.Value
+
     -- get players in game seed count
-    local seedCount = leaderstats:FindFirstChild("Seeds")
+    local seedCounter = leaderstats:FindFirstChild("Seeds")
     -- give seed count if they dont have one
-    if not seedCount then
+    if not seedCounter then
+        print("no seed count")
         DatastoreFunctions.giveSeedCount(player)
-        seedCount = leaderstats:FindFirstChild("Seeds")
+        seedCounter = leaderstats:FindFirstChild("Seeds")
     end
-    seedCount = seedCount.Value
+    local seedCount = seedCounter.Value
+
     -- get players in game checkpoint
-    local checkpoint = leaderstats:FindFirstChild("Checkpoint")
+    local checkpointCounter = leaderstats:FindFirstChild("Checkpoint")
     -- give checkpoint if they dont have one
-    if not checkpoint then
+    if not checkpointCounter then
         DatastoreFunctions.givePlayerCheckpoint(player)
-        checkpoint = leaderstats:FindFirstChild("Checkpoint")
+        checkpointCounter = leaderstats:FindFirstChild("Checkpoint")
     end
-    checkpoint = checkpoint.Value
+    local checkpoint = checkpointCounter.Value
+
     --get players in game juice count
-    local juice = leaderstats:FindFirstChild("Juice")
+    local juiceCounter = leaderstats:FindFirstChild("Juice")
     -- give juice if they dont have one
-    if not juice then
+    if not juiceCounter then
         DatastoreFunctions.givePlayerjuice(player)
-        juice = leaderstats:FindFirstChild("Juice")
+        juiceCounter = leaderstats:FindFirstChild("Juice")
     end
-    juice = juice.Value
+    local juice = juiceCounter.Value
+
     -- get players most recent unlocked stage
     local Stats = player:FindFirstChild("Stats")
-    local UnlockedStage = Stats:FindFirstChild("UnlockedStage")
+    local UnlockedStageCounter = Stats:FindFirstChild("UnlockedStage")
     -- give unlocked stage counter if player doesnt already have one
-    if not UnlockedStage then
+    if not UnlockedStageCounter then
         DatastoreFunctions.GiveStagesUnlockedCounter(player)
-        UnlockedStage = Stats.UnlockedStage
+        UnlockedStageCounter = Stats.UnlockedStage
     end
-    UnlockedStage = UnlockedStage.Value
+    local UnlockedStage = UnlockedStageCounter.Value
+
     -- make info into player info so it can be sent in one request
     local playerInfo = {
-        checkpoint = checkpoint,
-        seedCount = seedCount,
-        plantCount = plantCount,
+        Checkpoint = checkpoint,
+        Seeds = seedCount,
+        Plants = plants,
         Juice = juice,
         UnlockedStage = UnlockedStage
     }
