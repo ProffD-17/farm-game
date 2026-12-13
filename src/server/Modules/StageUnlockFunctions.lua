@@ -1,3 +1,5 @@
+local Players = game:GetService("Players")
+
 local PlotManagementFunctions = require(script.Parent.plotManagementFunctions)
 -- THIS FEATURE IS IN PROGRESS AND WILL BE ADDED IF I CONTINUE TO WORK ON THIS PROJECT NEXT WEEK
 
@@ -5,8 +7,15 @@ local PlotManagementFunctions = require(script.Parent.plotManagementFunctions)
 local StageUnlockFunctions = {}
 
 
--- update this to be stored in datastore later
-local PlayersStageUnlocked = 3
+-- get players most recent unlocked stage from stats or default of 1
+local function GetPlayersUnlockedStage(Plot)
+    -- get player
+    local UserId = Plot:GetAttribute("PlayerId")
+    local Player = Players:GetPlayerByUserId(UserId)
+    local Stats = Player.Stats
+    local UnlockedStageCounter = Stats:FindFirstChild("UnlockedStage")
+    return UnlockedStageCounter and UnlockedStageCounter.Value or 1
+end
 
 
 -- dict of the price to unlock each stage
@@ -18,7 +27,9 @@ local StagePrices = {
 }
 
 
-function StageUnlockFunctions.StartStageUnlockListener(Plot)
+local function SetStageUnlockPrice(Plot)
+    -- get players last unlocked stage
+    local PlayersStageUnlocked = GetPlayersUnlockedStage(Plot)
     -- get prompt
     local UpgradeBoard = Plot.farm.UpgradeBoard
     local UnlockStagePrompt = UpgradeBoard.UnlockStagePart.UnlockStagePrompt
@@ -39,6 +50,14 @@ function StageUnlockFunctions.StartStageUnlockListener(Plot)
         end
     end
     UnlockStagePrompt.ObjectText = UnlockPriceString
+    return UnlockPrice
+end
+
+function StageUnlockFunctions.StartStageUnlockListener(Plot)
+    local PlayersStageUnlocked = GetPlayersUnlockedStage(Plot)
+    local UnlockPrice = SetStageUnlockPrice(Plot)
+    local UpgradeBoard = Plot.farm.UpgradeBoard
+    local UnlockStagePrompt = UpgradeBoard.UnlockStagePart.UnlockStagePrompt
     UnlockStagePrompt.Triggered:Connect(function(player)
         -- get players leaderstats
         local leaderstats = player.leaderstats
@@ -54,6 +73,8 @@ function StageUnlockFunctions.StartStageUnlockListener(Plot)
         -- unlock stage
         local Stage = PlayersStageUnlocked + 1
         PlotManagementFunctions.loadStage(Plot, Stage)
+        PlotManagementFunctions.removeAllSeeds(Plot)
+        PlotManagementFunctions.spawnSeed(Plot)
         -- take stuff from player
         for Item, Amount in UnlockPrice do
             local PlayersAmount = leaderstats:FindFirstChild(Item)
@@ -61,7 +82,8 @@ function StageUnlockFunctions.StartStageUnlockListener(Plot)
             PlayersAmount.Value -= Amount
         end
         -- update players unlocked stage tracker
-
+        PlayersStageUnlocked += 1
+        -- update price
     end)
 end
 

@@ -117,6 +117,7 @@ function PlotManagementFunctions.givePlot(player)
     local plotFolder = PlotManagementFunctions.newPlot()
     -- give the plot folder the attribute of the player
     plotFolder:SetAttribute("player", player)
+    plotFolder:SetAttribute("PlayerId", player.UserId)
     local plotID = plotFolder:GetAttribute("plotID")
     local plotInfo = PlotManagementFunctions.activePlots[plotID]
     plotInfo["player"] = player
