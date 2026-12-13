@@ -30,7 +30,7 @@ rojo serve
 Here is a demo video of me showcasing the main features of the game:
 
 Week 7: https://drive.google.com/file/d/1E-3tdEBb2d3E7xhkNmNQNyTdusdPeWAm/view
-Week 8: ADD DEMO VIDEO
+Week 8: https://drive.google.com/file/d/1hudF8YzLvffYKO1wYGLarh2hC8przDoS/view?usp=sharing
 
 If the link says you are unable to view the video you will either need to install google drive or download the video to watch it.
 
@@ -45,7 +45,7 @@ If the link says you are unable to view the video you will either need to instal
 - Harvestable plants
 - Plot allocation for each player
 - Juice your plants for juice
-- Unlockable stages
+
 
 ## What I learned
 Building a roblox game was a new experience for me so here are all the things I learned:
@@ -68,10 +68,17 @@ If I continue this project on next week I will:
 - Let players unlock stages
 
 ## Screenshots
+The start of the obby
 ![The start of the obby](readme_images/obby_start.png)
+Me doing the obby
 ![Me doing the obby](readme_images/obby_middle.png)
+A grown sunflower ready to be harvested
 ![A grown sunflower ready to be harvested](readme_images/sunflower.png)
+The servers view of 2 players joined
+![The servers view of 2 players joined](readme_images/Server2Players.png)
 
 
 
+## For reviewers
+I put in some features for testing and decided to keep them in to make it easier to review. The yellow part gives +10 plants when touched which will let you make a juice. The blue part gives +1 seed when touched. Both parts give at fast speeds though so you will probably end up with alot of both but that doesnt matter.
 

@@ -1,7 +1,9 @@
+--[[ THIS FEATURE IS IN PROGRESS AND WILL BE ADDED IF I CONTINUE TO WORK ON THIS PROJECT NEXT WEEK
+
 local Players = game:GetService("Players")
 
 local PlotManagementFunctions = require(script.Parent.plotManagementFunctions)
--- THIS FEATURE IS IN PROGRESS AND WILL BE ADDED IF I CONTINUE TO WORK ON THIS PROJECT NEXT WEEK
+
 
 -- some functions to detect when a player tries to unlock a stage, check if they can and do it if they can
 local StageUnlockFunctions = {}
@@ -14,7 +16,18 @@ local function GetPlayersUnlockedStage(Plot)
     local Player = Players:GetPlayerByUserId(UserId)
     local Stats = Player.Stats
     local UnlockedStageCounter = Stats:FindFirstChild("UnlockedStage")
+    print("Players unlocked stage: " .. UnlockedStageCounter.Value)
     return UnlockedStageCounter and UnlockedStageCounter.Value or 1
+end
+
+-- get the counter value that keeps track of the players unlocked stage
+local function GetPlayersUnlockedStageCounter(Plot)
+    -- get player
+    local UserId = Plot:GetAttribute("PlayerId")
+    local Player = Players:GetPlayerByUserId(UserId)
+    local Stats = Player.Stats
+    local UnlockedStageCounter = Stats:FindFirstChild("UnlockedStage")
+    return UnlockedStageCounter
 end
 
 
@@ -27,6 +40,19 @@ local StagePrices = {
 }
 
 
+-- check if the plots got all the stages unlocked
+local function StageUnlockMaxed(Plot)
+    local StagesFolder = game.ServerStorage.PlotStorage.Stages
+    local Stages = StagesFolder:GetChildren()
+    local StageCount = #Stages
+    local PlayersUnlockedStage = GetPlayersUnlockedStage(Plot)
+    if PlayersUnlockedStage >= StageCount then
+        return true
+    end
+    return false
+end
+
+
 local function SetStageUnlockPrice(Plot)
     -- get players last unlocked stage
     local PlayersStageUnlocked = GetPlayersUnlockedStage(Plot)
@@ -35,25 +61,23 @@ local function SetStageUnlockPrice(Plot)
     local UnlockStagePrompt = UpgradeBoard.UnlockStagePart.UnlockStagePrompt
     -- set price of unlock
     local UnlockPrice = StagePrices["Stage" .. (PlayersStageUnlocked + 1)]
-    if not UnlockPrice then
-        -- maxed out stages
-        -- add logic to disable upgrade button
-        return
-    end
+    if not UnlockPrice then return end
     local UnlockPriceString = ""
     for Item, Amount in pairs(UnlockPrice) do
         if Amount > 0 then
             UnlockPriceString ..= Amount .. " " .. Item
-            if Amount > 1 then
-                UnlockPriceString ..= "s"
-            end
         end
     end
+    print("Next stage unlock cost: " .. UnlockPriceString)
     UnlockStagePrompt.ObjectText = UnlockPriceString
     return UnlockPrice
 end
 
+
 function StageUnlockFunctions.StartStageUnlockListener(Plot)
+    if StageUnlockMaxed(Plot) then
+        -- disable prompt
+    end
     local PlayersStageUnlocked = GetPlayersUnlockedStage(Plot)
     local UnlockPrice = SetStageUnlockPrice(Plot)
     local UpgradeBoard = Plot.farm.UpgradeBoard
@@ -72,6 +96,7 @@ function StageUnlockFunctions.StartStageUnlockListener(Plot)
         end
         -- unlock stage
         local Stage = PlayersStageUnlocked + 1
+        print("Unlocking stage " .. Stage)
         PlotManagementFunctions.loadStage(Plot, Stage)
         PlotManagementFunctions.removeAllSeeds(Plot)
         PlotManagementFunctions.spawnSeed(Plot)
@@ -82,10 +107,16 @@ function StageUnlockFunctions.StartStageUnlockListener(Plot)
             PlayersAmount.Value -= Amount
         end
         -- update players unlocked stage tracker
-        PlayersStageUnlocked += 1
+        local PlayersStageUnlockedCounter = GetPlayersUnlockedStageCounter(Plot)
+        PlayersStageUnlockedCounter.Value += 1
+        print("New unlocked stage is " .. GetPlayersUnlockedStage(Plot))
         -- update price
+        SetStageUnlockPrice(Plot)
     end)
 end
 
 
 return StageUnlockFunctions
+
+
+]]

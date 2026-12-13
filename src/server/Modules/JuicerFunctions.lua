@@ -62,7 +62,7 @@ end
 -- return the number of plants a player has
 local function getPlayersPlantCounter(player)
     local leaderstats = player:FindFirstChild("leaderstats")
-    local plantCounter = leaderstats:FindFirstChild("plantCount")
+    local plantCounter = leaderstats:FindFirstChild("Plants")
     return plantCounter
 end
 
