@@ -6,7 +6,7 @@ local StageUnlockFunctions = {}
 
 
 -- update this to be stored in datastore later
-local PlayersStageUnlocked = 2
+local PlayersStageUnlocked = 3
 
 
 -- dict of the price to unlock each stage

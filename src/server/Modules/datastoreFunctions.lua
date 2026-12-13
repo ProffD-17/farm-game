@@ -287,16 +287,20 @@ function DatastoreFunctions.saveJuiceToDataStore(player)
 end
 
 
+-- UNLOCKED STAGES
 -- give player stages unlocked counter in stats
 function DatastoreFunctions.GiveStagesUnlockedCounter(Player, PlayerInfo)
     -- make counter in stats
-    local UnlockedStageCounter = Instance.new("IntValue", Player)
+    local Stats = Player.Stats
+    local UnlockedStageCounter = Instance.new("IntValue", Stats)
     UnlockedStageCounter.Name = "UnlockedStage"
     -- fill it with saved value or default of 1
-    local SavedPlayerUnlockedStage = PlayerInfo["UnlockedStage"]
-    if SavedPlayerUnlockedStage then
-        UnlockedStageCounter.Value = SavedPlayerUnlockedStage
-        return
+    if PlayerInfo then
+        local SavedPlayerUnlockedStage = PlayerInfo["UnlockedStage"]
+        if SavedPlayerUnlockedStage then
+            UnlockedStageCounter.Value = SavedPlayerUnlockedStage
+            return
+        end
     end
     -- give default of first stage ulocked
     UnlockedStageCounter.Value = 1
