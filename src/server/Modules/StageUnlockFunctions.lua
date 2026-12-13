@@ -62,6 +62,11 @@ local function SetStageUnlockPrice(Plot)
     -- set price of unlock
     local UnlockPrice = StagePrices["Stage" .. (PlayersStageUnlocked + 1)]
     if not UnlockPrice then return end
+    -- set to maxed if no more stages
+    if StageUnlockMaxed(Plot) then
+        UnlockStagePrompt.ObjectText = "Maxed"
+        return
+    end
     local UnlockPriceString = ""
     for Item, Amount in pairs(UnlockPrice) do
         if Amount > 0 then
@@ -77,6 +82,8 @@ end
 function StageUnlockFunctions.StartStageUnlockListener(Plot)
     if StageUnlockMaxed(Plot) then
         -- disable prompt
+        SetStageUnlockPrice(Plot)
+        return
     end
     local PlayersStageUnlocked = GetPlayersUnlockedStage(Plot)
     local UnlockPrice = SetStageUnlockPrice(Plot)
