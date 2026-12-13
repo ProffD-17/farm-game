@@ -155,7 +155,7 @@ function DatastoreFunctions.updateCheckpoint(player, newCheckpointNumber)
     local leaderstats = player:FindFirstChild("leaderstats")
     local checkpointCounter = leaderstats:FindFirstChild("Checkpoint")
     checkpointCounter.Value = newCheckpointNumber
-    DatastoreFunctions.saveCheckpoint(player, {checkpointNumber = newCheckpointNumber})
+    DatastoreFunctions.saveCheckpointToDataStore(player, {checkpointNumber = newCheckpointNumber})
 end
 
 

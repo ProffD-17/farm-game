@@ -76,7 +76,7 @@ function Functions.resetProgress(player)
 	task.wait(1)
 	-- reset checkpoint to start
 	DatastoreFunctions.updateCheckpoint(player, 0)
-	print("players checkpoint: ", player.leaderstats.checkpoint.Value)
+	print("players checkpoint: ", player.leaderstats.Checkpoint.Value)
 end
 
 return Functions
