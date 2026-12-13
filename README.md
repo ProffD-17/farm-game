@@ -31,6 +31,7 @@ Here is a demo video of me showcasing the main features of the game:
 
 Week 7: https://drive.google.com/file/d/1E-3tdEBb2d3E7xhkNmNQNyTdusdPeWAm/view
 Week 8: https://drive.google.com/file/d/1hudF8YzLvffYKO1wYGLarh2hC8przDoS/view?usp=sharing
+Me running a 2 player demo in roblox studio: https://drive.google.com/file/d/1CYxRy53XeZvDKozvKqj1708uSlhe03Zi/view?usp=sharing
 
 If the link says you are unable to view the video you will either need to install google drive or download the video to watch it.
 
