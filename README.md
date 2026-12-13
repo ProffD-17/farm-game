@@ -93,8 +93,8 @@ A grown sunflower ready to be harvested
 ![A grown sunflower ready to be harvested](readme_images/sunflower.png)
 The servers view of 2 players joined
 ![The servers view of 2 players joined](readme_images/Server2Players.png)
-
-
+Player filling up juicer
+![Player filling up juicer](readme_images/PlayerFillingJuicer.png)
 
 ## For reviewers
 I put in some features for testing and decided to keep them in to make it easier to review. The yellow part gives +10 plants when touched which will let you make a juice. The blue part gives +1 seed when touched. Both parts give at fast speeds though so you will probably end up with alot of both but that doesnt matter.
