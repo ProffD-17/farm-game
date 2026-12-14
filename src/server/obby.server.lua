@@ -10,6 +10,7 @@ local FarmingFunctions = require(Modules.farmingFunctions)
 local JuicerFunctions = require(Modules.JuicerFunctions)
 local StageUnlockFunctions = require(Modules.StageUnlockFunctions)
 local SeedFunctions = require(Modules.SeedFunctions)
+local DatastoreFunctions = require(Modules.datastoreFunctions)
 
 
 -- start the touch listener on the teleport part(part at the bottom that teleports you back to the start when you fall
@@ -76,5 +77,8 @@ end
 
 
 Players.PlayerAdded:Connect(function(Player)
+	-- give players leaderstats on join
+	DatastoreFunctions.giveLeaderstats(Player)
+	-- give player a plot
 	StartPlot(Player)
 end)

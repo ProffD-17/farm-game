@@ -3,7 +3,6 @@ local Players = game:GetService("Players")
 local ServerScriptService = game:GetService("ServerScriptService")
 local SeedFunctions = require(script.Parent.SeedFunctions)
 local Modules = ServerScriptService.Server.Modules
-local PlotManagementFunctions = require(Modules.plotManagementFunctions)
 local Functions = require(Modules.Functions)
 local DatastoreFunctions = require(Modules.datastoreFunctions)
 local StageFunctions = require(Modules.StageFunctions)
@@ -98,11 +97,12 @@ function StageUnlockFunctions.StartStageUnlockListener(Plot)
         SetStageUnlockPrice(Plot)
         return
     end
-    local PlayersStageUnlocked = StageUnlockFunctions.GetPlayersUnlockedStage(Plot)
     local UnlockPrice = SetStageUnlockPrice(Plot)
     local UpgradeBoard = Plot.farm.UpgradeBoard
     local UnlockStagePrompt = UpgradeBoard.UnlockStagePart.UnlockStagePrompt
     UnlockStagePrompt.Triggered:Connect(function(player)
+        -- make sure player isnt upgrading past the max
+        if StageUnlockFunctions.StageUnlockMaxed(Plot) then return end
         -- get players leaderstats
         local leaderstats = player.leaderstats
         -- check if player has stuff to buy upgrade
@@ -115,11 +115,12 @@ function StageUnlockFunctions.StartStageUnlockListener(Plot)
             end
         end
         -- unlock stage
+        local PlayersStageUnlocked = StageUnlockFunctions.GetPlayersUnlockedStage(Plot)
         local Stage = PlayersStageUnlocked + 1
         print("Unlocking stage " .. Stage)
-        PlotManagementFunctions.loadStage(Plot, Stage)
-        PlotManagementFunctions.removeAllSeeds(Plot)
-        PlotManagementFunctions.spawnSeed(Plot)
+        StageFunctions.loadStage(Plot, Stage)
+        SeedFunctions.removeAllSeeds(Plot)
+        SeedFunctions.spawnSeed(Plot)
         -- take stuff from player
         for Item, Amount in UnlockPrice do
             local PlayersAmount = leaderstats:FindFirstChild(Item)
