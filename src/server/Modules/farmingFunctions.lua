@@ -1,5 +1,8 @@
-local Functions = require(game.ServerScriptService.Server.Modules.Functions)
-local DatastoreFunctions = require(game.ServerScriptService.Server.Modules.datastoreFunctions)
+local ServerScriptService = game:GetService("ServerScriptService")
+local Modules = ServerScriptService.Server.Modules
+local Functions = require(Modules.Functions)
+local DatastoreFunctions = require(Modules.datastoreFunctions)
+local Info = require(Modules.Info)
 
 
 local FarmingFunctions = {}
@@ -51,29 +54,18 @@ local function setPlantStage(plant, plantpot, stage, plotPlantFolder)
 end
 
 
--- get a plots plantSeedPrompt
-local function getPlantSeedPrompt(plot)
-    local plantpot = plot.plantpot
-    local plantPrompt = plantpot.plantPotFront.plantSeedPrompt
-    return plantPrompt
-end
 
 
--- get a plots harvestPrompt
-local function getHarvestPrompt(plot)
-    local plantpot = plot.plantpot
-    local harvestPrompt = plantpot.plantPotFront.harvestPrompt
-    return harvestPrompt
-end
+
 
 
 -- start the plant prompt listener on a plot
 function FarmingFunctions.startPlantPrompt(plot)
     -- get plant prompt
-    local plantPrompt = getPlantSeedPrompt(plot)
+    local plantPrompt = Info.getPlantSeedPrompt(plot)
     plantPrompt.Enabled = true
     -- disable harvest prompt
-    local harvestPrompt = getHarvestPrompt(plot)
+    local harvestPrompt = Info.getHarvestPrompt(plot)
     harvestPrompt.Enabled = false
     -- connnect a listener to the prompt
     plantPrompt.Triggered:Connect(function(player)
@@ -105,9 +97,9 @@ end
 -- start the harvest prompt listener on a plot
 function FarmingFunctions.startHarvestPrompt(plot)
     -- get harvest prompt
-    local harvestPrompt = getHarvestPrompt(plot)
+    local harvestPrompt = Info.getHarvestPrompt(plot)
     -- dissable plant prompt
-    local plantPrompt = getPlantSeedPrompt(plot)
+    local plantPrompt = Info.getPlantSeedPrompt(plot)
     plantPrompt.Enabled = false
     -- connect event listener
     harvestPrompt.Triggered:Connect(function (player)

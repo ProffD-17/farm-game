@@ -4,7 +4,7 @@
 Theme: Far away
 Idea: use juice to power spaceship
 Stepps:
-- make stage unlock work
+- make seeds worth more for each stage
 - make rocket model
 - make rocket take juice
 - let user activate rocket

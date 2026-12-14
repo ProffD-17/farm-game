@@ -5,8 +5,10 @@ local Players = game:GetService("Players")
 local ServerStorage = game:GetService("ServerStorage")
 
 local ServerScriptService = game:GetService("ServerScriptService")
+local SeedFunctions = require(script.Parent.SeedFunctions)
 local Modules = ServerScriptService.Server.Modules
 local PlotManagementFunctions = require(Modules.plotManagementFunctions)
+local Info = require(Modules.Info)
 
 local StageFunctions = {}
 
@@ -166,13 +168,6 @@ function StageFunctions.startCheckpointListener(plotFolder, stageNumber)
 	end
 end
 
--- return how many stages there are in server storage
-function StageFunctions.StagesAvailable()
-    local StageFolder = ServerStorage.PlotStorage.Stages
-    local Stages = StageFolder:GetChildren()
-    local StageCount = #Stages
-    return StageCount
-end
 
 
 -- store position of last spawned stage
@@ -180,21 +175,26 @@ local lastStagePosition
 
 function StageFunctions.loadStage(plot, stageNumber)
     print("You just asked to load stage number " .. stageNumber)
+
     -- check stage is valid
-    if stageNumber > StageFunctions.StagesAvailable() then return end
-    local stageFolderName = "Stage" .. stageNumber
+    if stageNumber > Info.StagesAvailable() then return end
+
     -- find stage in server storage
+    local stageFolderName = "Stage" .. stageNumber
     local stage = ServerStorage.PlotStorage.Stages:FindFirstChild(stageFolderName)
+
     -- clone folder into plot in workspace
     local cloneStage = stage:Clone()
     cloneStage.Parent = plot:FindFirstChild("Stages")
     local cloneStageModel = cloneStage.StageModel
+
+    -- move stage to after last one or after farm if it is the first one
     local stagePostion
     -- technically pivot should be changed if the stage contains a laser or anything else that adds height but since it is only 0.5 studs for lasers it is not important right now
     if stageNumber == 1 then
         -- get position of stages farm
         local plotID = plot:GetAttribute("plotID")
-        local plotInfo = PlotManagementFunctions.activePlots[plotID]
+        local plotInfo = Info.activePlots[plotID]
         local plotFarmPosition = plotInfo.farmPosition
         -- offset is different for first stage
         local stageOffset = Vector3.new(-70, 0, 0)
@@ -207,23 +207,22 @@ function StageFunctions.loadStage(plot, stageNumber)
     end
     -- store last stage position so next stage knows where to offset from
     lastStagePosition = stagePostion
-    -- start stage things
+
+    -- start stage parts
     StageFunctions.startLasers(plot, stageNumber)
     StageFunctions.startPlatforms(plot, stageNumber)
     StageFunctions.startCheckpointListener(plot, stageNumber)
+
+    -- start seed
+    SeedFunctions.removeAllSeeds(plot)
+    SeedFunctions.spawnSeed(plot)
+    SeedFunctions.startSeed(plot)
 end
 
 
 
 
 
--- get the amount of stages in a plot that are spawned in
-function StageFunctions.activeStageCount(plot)
-    local stagesFolder = plot:FindFirstChild("Stages")
-    if not stagesFolder then return end
-    local stages = stagesFolder:GetChildren()
-    if not stages then return end
-    return #stages
-end
+
 
 return StageFunctions

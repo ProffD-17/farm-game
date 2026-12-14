@@ -6,24 +6,23 @@ local ServerScriptService = game:GetService("ServerScriptService")
 local Modules = ServerScriptService.Server.Modules
 local Functions = require(Modules.Functions)
 local DatastoreFunctions = require(Modules.datastoreFunctions)
+local Info = require(Modules.Info)
 
 
 local SeedFunctions = {}
 
+-- as players progress through the game they should get more seeds for completing the obby. The more stages in the obby, the more seeds they get
+local StageSeedRewards = {1, 3, 5, 10} -- UPDATE IF MORE STAGES ARE ADDED, CURRENT LIMIT 4
 
 
--- find the seed in a plot
-function SeedFunctions.SeedFromPlot(Plot)
-    local Seed = Plot:FindFirstChild("plusSeed")
-    return Seed
-end
+
 
 
 -- start touch listener for seed for a plot
 function SeedFunctions.startSeed(Plot)
     -- GETTING SEEDS LOGIC - give Player + 1 seed when they touch seed at the end of obby
     -- get seed
-    local Seed = SeedFunctions.SeedFromPlot(Plot)
+    local Seed = Info.SeedFromPlot(Plot)
     if not Seed then
         warn("no Seed for plot: " .. Plot.Name)
         return
@@ -57,8 +56,11 @@ function SeedFunctions.startSeed(Plot)
             FunctionActive = false
             return
         end
+        -- check what stage this seed is from
+        local Stats = Player:FindFirstChild("Stats")
+        local SeedStage = Stats.UnlockedStage.Value
         -- increment it
-        PlayerSeedCount.Value += 1
+        PlayerSeedCount.Value += StageSeedRewards[SeedStage]
 
         Functions.resetProgress(Player)
         -- make Seed visible again
@@ -82,7 +84,7 @@ end
 -- place a seed on the last checkpoint of the stage
 function SeedFunctions.spawnSeed(plot)
     -- calculate position of seed
-    local lastCheckpoint = Functions.findLastCheckpoint(plot)
+    local lastCheckpoint = Info.findLastCheckpoint(plot)
     if not lastCheckpoint then
         warn("No checkpoints")
         return

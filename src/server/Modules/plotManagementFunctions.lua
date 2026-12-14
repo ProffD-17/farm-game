@@ -1,11 +1,12 @@
+local ServerScriptService = game:GetService("ServerScriptService")
+local Modules = ServerScriptService.Server.Modules
+local Info = require(Modules.Info)
+
 local Players = game:GetService("Players")
 local ServerStorage = game:GetService("ServerStorage")
 -- functions for managing plots
 
 local PlotManagementFunctions = {}
-
--- store plot info
-PlotManagementFunctions.activePlots = {}
 
 -- keep track of where last farm was spawned
 local lastFarmPosition
@@ -19,7 +20,7 @@ function PlotManagementFunctions.newPlot()
         -- make new plot
         availablePlots["plot" .. i] = {plotID = i}
     end
-    for _, plot in PlotManagementFunctions.activePlots do
+    for _, plot in Info.activePlots do
         if availablePlots["plot" .. plot.plotID] ~= nil then
             local notAvailablePlotID = plot.plotID
             availablePlots["plot" .. notAvailablePlotID] = nil
@@ -41,7 +42,7 @@ function PlotManagementFunctions.newPlot()
         newPlot:SetAttribute("plotID", plotID)
         newPlot.Parent = plotsFolder
         -- add the plot to active plots
-        PlotManagementFunctions.activePlots[plotID] = {plotID = plotID, plotFolder = newPlot}
+        Info.activePlots[plotID] = {plotID = plotID, plotFolder = newPlot}
         -- add farm model
         local farmModel = ServerStorage.PlotStorage.farm
         local newFarm = farmModel:Clone()
@@ -60,7 +61,7 @@ function PlotManagementFunctions.newPlot()
         newFarm:PivotTo(newFarmPosition)
 
         -- add the farm position to the plot info
-        plotInfo = PlotManagementFunctions.activePlots[plotID]
+        plotInfo = Info.activePlots[plotID]
         plotInfo["farmPosition"] = newFarmPosition
 
         -- make stages folder
@@ -103,7 +104,7 @@ function PlotManagementFunctions.givePlot(player)
     plotFolder:SetAttribute("player", player)
     plotFolder:SetAttribute("PlayerId", player.UserId)
     local plotID = plotFolder:GetAttribute("plotID")
-    local plotInfo = PlotManagementFunctions.activePlots[plotID]
+    local plotInfo = Info.activePlots[plotID]
     plotInfo["player"] = player
     return plotFolder
 end

@@ -1,0 +1,190 @@
+local Players = game:GetService("Players")
+local ServerStorage = game:GetService("ServerStorage")
+
+local DatastoreFunctions = require(game.ServerScriptService.Server.Modules.datastoreFunctions)
+
+-- functions that return info instead of doing something
+local Info = {}
+
+-- FARMING
+-- get a plots plantSeedPrompt
+function Info.getPlantSeedPrompt(plot)
+    local plantpot = plot.plantpot
+    local plantPrompt = plantpot.plantPotFront.plantSeedPrompt
+    return plantPrompt
+end
+
+
+-- get a plots harvestPrompt
+function Info.getHarvestPrompt(plot)
+    local plantpot = plot.plantpot
+    local harvestPrompt = plantpot.plantPotFront.harvestPrompt
+    return harvestPrompt
+end
+
+
+-- PLOT MANAGEMENT
+
+-- store plot info
+Info.activePlots = {}
+
+
+-- get the amount of stages in a plot that are spawned in
+function Info.activeStageCount(plot)
+    local stagesFolder = plot:FindFirstChild("Stages")
+    if not stagesFolder then return end
+    local stages = stagesFolder:GetChildren()
+    if not stages then return end
+    return #stages
+end
+
+
+-- get plot folder from player
+function Info.plotFolderFromPlayer(player)
+    local activePlots = Info.activePlots
+	local plotFolder
+	for plotID, plotInfo in activePlots do
+		local plotOwner = plotInfo.player
+		if plotOwner == player then
+			plotFolder = plotInfo.plotFolder
+			break
+		end
+	end
+    return plotFolder
+end
+
+
+-- get player from plot folder
+function  Info.PlayerFromPlot(Plot)
+    local PlayerId = Plot:GetAttribute("PlayerId")
+    if not PlayerId then
+        warn("This plot: " .. Plot.Name .. " has no 'PlayerId' attribute")
+        return
+    end
+    local Player = Players:GetPlayerByUserId(PlayerId)
+    if not Player then
+        warn("This plot: " .. Plot.Name " has a 'PlayerId' attribute that isnt linked to a player")
+        return
+    end
+    return Player
+end
+
+
+
+
+
+-- VALUE TRACKERS
+-- return the counter that keeps track of players plants
+function Info.getPlayersPlantCounter(player)
+    local leaderstats = player:FindFirstChild("leaderstats")
+    local plantCounter = leaderstats:FindFirstChild("Plants")
+    return plantCounter
+end
+
+
+-- get players most recent unlocked stage from stats or default of 1
+function Info.GetPlayersUnlockedStage(Plot)
+    -- TODO change this to use new function
+    -- get player
+    local UserId = Plot:GetAttribute("PlayerId")
+    local Player = Players:GetPlayerByUserId(UserId)
+    local Stats = Player:FindFirstChild("Stats")
+    if not Stats then
+        DatastoreFunctions.GiveStagesUnlockedCounter(Player)
+        Stats = Player:FindFirstChild("Stats")
+    end
+    local UnlockedStageCounter = Stats:FindFirstChild("UnlockedStage")
+    return UnlockedStageCounter and UnlockedStageCounter.Value or 1
+end
+
+
+-- get the counter value that keeps track of the players unlocked stage
+function Info.GetPlayersUnlockedStageCounter(Plot)
+    -- TODO change this to use new function
+    -- get player
+    local UserId = Plot:GetAttribute("PlayerId")
+    local Player = Players:GetPlayerByUserId(UserId)
+    local Stats = Player:FindFirstChild("Stats")
+    if not Stats then
+        DatastoreFunctions.GiveStagesUnlockedCounter(Player)
+        Stats = Player:FindFirstChild("Stats")
+    end
+    local UnlockedStageCounter = Stats:FindFirstChild("UnlockedStage")
+    return UnlockedStageCounter
+end
+
+
+-- SERVER STORAGE
+-- return how many stages there are in server storage
+function Info.StagesAvailable()
+    local StageFolder = ServerStorage.PlotStorage.Stages
+    local Stages = StageFolder:GetChildren()
+    local StageCount = #Stages
+    return StageCount
+end
+
+
+-- GETING PARTS OF PLOT
+-- get the last checkpoint in the plot
+function Info.findLastCheckpoint(plot)
+    local lastStageNumber = Info.activeStageCount(plot)
+    if not lastStageNumber then return 0 end
+    local lastStageName = "Stage" .. lastStageNumber
+    local stageFolder = plot:FindFirstChild("Stages")
+    if not stageFolder then return end
+    local lastStage = stageFolder:FindFirstChild(lastStageName)
+    if not lastStage then return end
+    local stageModel = lastStage:FindFirstChild("StageModel")
+    if not stageModel then return end
+    local checkpoint = stageModel:FindFirstChild("checkpoint")
+    return checkpoint
+end
+
+
+-- get juicer from a plot
+function Info.juicerFromPlot(plot)
+    return plot:FindFirstChild("juicer")
+end
+
+
+-- find the seed in a plot
+function Info.SeedFromPlot(Plot)
+    local Seed = Plot:FindFirstChild("plusSeed")
+    return Seed
+end
+
+
+-- check if the plots got all the stages unlocked
+function Info.StageUnlockMaxed(Plot)
+    local StagesFolder = game.ServerStorage.PlotStorage.Stages
+    local Stages = StagesFolder:GetChildren()
+    local StageCount = #Stages
+    local PlayersUnlockedStage = Info.GetPlayersUnlockedStage(Plot)
+    if PlayersUnlockedStage >= StageCount then
+        return true
+    end
+    return false
+end
+
+
+-- JUICE INFO
+
+Info.JUICER_FULL_PLANTS = 10
+
+
+-- calculate how full the juicer is and return a float of how full (0.5 would be half full)
+function Info.calculateJuiceHeightMultiplier(plot)
+    local juicer = Info.juicerFromPlot(plot)
+    local plantsInJuicer = juicer:GetAttribute("plantsInJuicer")
+    if not plantsInJuicer then return 0 end
+    local juicerHeightMultiplier = plantsInJuicer / Info.JUICER_FULL_PLANTS
+    if juicerHeightMultiplier > 1 then
+        juicerHeightMultiplier = 1
+    elseif juicerHeightMultiplier < 0 then
+        juicerHeightMultiplier = 0
+    end
+    return juicerHeightMultiplier
+end
+
+
+return Info
