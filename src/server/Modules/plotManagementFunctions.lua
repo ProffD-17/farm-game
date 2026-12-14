@@ -112,6 +112,21 @@ function PlotManagementFunctions.plotFolderFromPlayer(player): nil
 end
 
 
+-- get player from plot folder
+function  PlotManagementFunctions.PlayerFromPlot(Plot)
+    local PlayerId = Plot:GetAttribute("PlayerId")
+    if not PlayerId then
+        warn("This plot: " .. Plot.Name .. " has no 'PlayerId' attribute")
+        return
+    end
+    local Player = Players:GetPlayerByUserId(PlayerId)
+    if not Player then
+        warn("This plot: " .. Plot.Name " has a 'PlayerId' attribute that isnt linked to a player")
+        return
+    end
+end
+
+
 -- make a new plot and give it to the player
 function PlotManagementFunctions.givePlot(player)
     local plotFolder = PlotManagementFunctions.newPlot()

@@ -6,7 +6,6 @@ local Functions = require(game.ServerScriptService.Server.Modules.Functions)
 local PlotManagementFunctions = require(game.ServerScriptService.Server.Modules.plotManagementFunctions)
 local FarmingFunctions = require(game.ServerScriptService.Server.Modules.farmingFunctions)
 local JuicerFunctions = require(game.ServerScriptService.Server.Modules.JuicerFunctions)
-local StageUnlockFunctions = require(game:GetService("ServerScriptService").Server.Modules.StageUnlockFunctions)
 local StageUnlockFunctions = require(game.ServerScriptService.Server.Modules.StageUnlockFunctions)
 
 
@@ -72,4 +71,6 @@ Players.PlayerAdded:Connect(function(player)
 
 	-- stage unlock
 	StageUnlockFunctions.StartStageUnlockListener(plotFolder)
+
+	StageUnlockFunctions.ResetStageProgress(plotFolder)
 end)

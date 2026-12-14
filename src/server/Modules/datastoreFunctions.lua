@@ -323,7 +323,7 @@ function DatastoreFunctions.GiveStagesUnlockedCounter(Player, PlayerInfo)
         UnlockedStageCounter.Value = 1
         return
     end
-    juiceCounter.Value = UnlockedStage
+    UnlockedStageCounter.Value = UnlockedStage
 end
 
 

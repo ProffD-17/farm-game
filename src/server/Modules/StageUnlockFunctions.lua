@@ -132,5 +132,32 @@ function StageUnlockFunctions.StartStageUnlockListener(Plot)
 end
 
 
+local function RemoveAllStages(Plot)
+    local StagesFolder = Plot:FindFirstChild("Stages")
+    local Stages = StagesFolder:GetChildren()
+    for _, Stage in ipairs(Stages) do
+        Stage:Destroy()
+    end
+end
+
+
+-- reset a players stages to just the first one
+function StageUnlockFunctions.ResetStageProgress(Plot)
+    -- reset stage counter
+    local UnlockedStageCounter = GetPlayersUnlockedStageCounter(Plot)
+    UnlockedStageCounter.Value = 1
+    -- delet all stages
+    RemoveAllStages(Plot)
+    -- load in all of the players stages
+    for StageNumber = 1, UnlockedStageCounter.Value do
+        PlotManagementFunctions.loadStage(Plot, StageNumber)
+    end
+    -- reset checkpoint
+    local Player = PlotManagementFunctions.
+    -- respawn the seed
+    PlotManagementFunctions.removeAllSeeds(Plot)
+    PlotManagementFunctions.spawnSeed(Plot)
+end
+
 
 return StageUnlockFunctions
