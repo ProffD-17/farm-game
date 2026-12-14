@@ -95,6 +95,7 @@ function StageUnlockFunctions.StartStageUnlockListener(Plot)
         SetStageUnlockPrice(Plot)
         return
     end
+    SetStageUnlockPrice(Plot)
     local UpgradeBoard = Plot.farm.UpgradeBoard
     local UnlockStagePrompt = UpgradeBoard.UnlockStagePart.UnlockStagePrompt
     UnlockStagePrompt.Triggered:Connect(function(Player)
