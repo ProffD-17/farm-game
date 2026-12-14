@@ -1,4 +1,22 @@
 # farm game
+
+## Week 9 plan
+Theme: Far away
+Idea: use juice to power spaceship
+Stepps:
+- make stage unlock work
+- make rocket model
+- make rocket take juice
+- let user activate rocket
+- rocket take off animation
+- rocket used is like a rebirth and gives 2x seeds or something
+
+In the unlikly event that I finish all that in under 19 hrs:
+- let user choose their upgrade by adding rebirth point
+- let the player drive the spaceship
+
+
+
 ## Description
 A classic obby mixed with a simulator. Complete the obby to collect the seeds and grow them into plants. Juice your plants in the juicer for some delicious juice that tastes of victory.
 
