@@ -1,3 +1,4 @@
+local StageFunctions = require(script.Parent.StageFunctions)
 -- TODO: this file needs a better name ---------------------------------------------------------
 local Functions = {}
 
@@ -51,8 +52,8 @@ end
 
 
 -- get the last checkpoint in the plot
-function PlotManagementFunctions.findLastCheckpoint(plot)
-    local lastStageNumber = PlotManagementFunctions.activeStageCount(plot)
+function Functions.findLastCheckpoint(plot)
+    local lastStageNumber = StageFunctions.activeStageCount(plot)
     if not lastStageNumber then return 0 end
     local lastStageName = "Stage" .. lastStageNumber
     local stageFolder = plot:FindFirstChild("Stages")

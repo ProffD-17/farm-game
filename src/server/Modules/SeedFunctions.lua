@@ -21,7 +21,7 @@ end
 
 
 -- start touch listener for seed for a plot
-function SeedFunctions.StartSeed(Plot)
+function SeedFunctions.startSeed(Plot)
     -- GETTING SEEDS LOGIC - give Player + 1 seed when they touch seed at the end of obby
     -- get seed
     local Seed = SeedFunctions.SeedFromPlot(Plot)
@@ -83,7 +83,7 @@ end
 -- place a seed on the last checkpoint of the stage
 function SeedFunctions.spawnSeed(plot)
     -- calculate position of seed
-    local lastCheckpoint = PlotManagementFunctions.findLastCheckpoint(plot)
+    local lastCheckpoint = Functions.findLastCheckpoint(plot)
     if not lastCheckpoint then
         warn("No checkpoints")
         return
