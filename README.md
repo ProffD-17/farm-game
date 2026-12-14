@@ -12,6 +12,7 @@ Stepps:
 - rocket used is like a rebirth and gives 2x seeds or something
 
 In the unlikly event that I finish all that in under 19 hrs:
+- make upgrade board look farm themed
 - let user choose their upgrade by adding rebirth point
 - let the player drive the spaceship
 

@@ -1,8 +1,7 @@
---[[ THIS FEATURE IS IN PROGRESS AND WILL BE ADDED IF I CONTINUE TO WORK ON THIS PROJECT NEXT WEEK
-
 local Players = game:GetService("Players")
 
-local PlotManagementFunctions = require(script.Parent.plotManagementFunctions)
+local PlotManagementFunctions = require(game.ServerScriptService.Server.Modules.plotManagementFunctions)
+local DatastoreFunctions = require(game.ServerScriptService.Server.Modules.datastoreFunctions)
 
 
 -- some functions to detect when a player tries to unlock a stage, check if they can and do it if they can
@@ -14,7 +13,11 @@ local function GetPlayersUnlockedStage(Plot)
     -- get player
     local UserId = Plot:GetAttribute("PlayerId")
     local Player = Players:GetPlayerByUserId(UserId)
-    local Stats = Player.Stats
+    local Stats = Player:FindFirstChild("Stats")
+    if not Stats then
+        DatastoreFunctions.GiveStagesUnlockedCounter(Player)
+        Stats = Player:FindFirstChild("Stats")
+    end
     local UnlockedStageCounter = Stats:FindFirstChild("UnlockedStage")
     print("Players unlocked stage: " .. UnlockedStageCounter.Value)
     return UnlockedStageCounter and UnlockedStageCounter.Value or 1
@@ -25,7 +28,7 @@ local function GetPlayersUnlockedStageCounter(Plot)
     -- get player
     local UserId = Plot:GetAttribute("PlayerId")
     local Player = Players:GetPlayerByUserId(UserId)
-    local Stats = Player.Stats
+    local Stats = Player:FindFirstChild("Stats")
     local UnlockedStageCounter = Stats:FindFirstChild("UnlockedStage")
     return UnlockedStageCounter
 end
@@ -124,6 +127,3 @@ end
 
 
 return StageUnlockFunctions
-
-
-]]
