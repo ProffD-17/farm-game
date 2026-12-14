@@ -124,6 +124,7 @@ function  PlotManagementFunctions.PlayerFromPlot(Plot)
         warn("This plot: " .. Plot.Name " has a 'PlayerId' attribute that isnt linked to a player")
         return
     end
+    return Player
 end
 
 

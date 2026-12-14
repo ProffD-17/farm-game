@@ -153,7 +153,8 @@ function StageUnlockFunctions.ResetStageProgress(Plot)
         PlotManagementFunctions.loadStage(Plot, StageNumber)
     end
     -- reset checkpoint
-    local Player = PlotManagementFunctions.
+    local Player = PlotManagementFunctions.PlayerFromPlot(Plot)
+    Player.leaderstats.Checkpoint.Value = 0
     -- respawn the seed
     PlotManagementFunctions.removeAllSeeds(Plot)
     PlotManagementFunctions.spawnSeed(Plot)
