@@ -302,8 +302,28 @@ function DatastoreFunctions.GiveStagesUnlockedCounter(Player, PlayerInfo)
             return
         end
     end
-    -- give default of first stage ulocked
-    UnlockedStageCounter.Value = 1
+    local success
+    success, PlayerInfo = pcall(function()
+        return playerDataStore:GetAsync(Player.UserId)
+    end)
+    if not success then
+        warn("Player " .. Player.Name .. "'s data could not be loaded")
+        -- give default of first stage ulocked
+        UnlockedStageCounter.Value = 1
+        return
+    end
+    if not PlayerInfo then
+        -- give default of first stage ulocked
+        UnlockedStageCounter.Value = 1
+        return
+    end
+    local UnlockedStage = PlayerInfo["UnlockedStage"]
+    if not UnlockedStage then
+        -- give default of first stage ulocked
+        UnlockedStageCounter.Value = 1
+        return
+    end
+    juiceCounter.Value = UnlockedStage
 end
 
 
