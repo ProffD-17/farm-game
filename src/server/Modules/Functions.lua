@@ -1,9 +1,12 @@
 -- TODO: this file needs a better name ---------------------------------------------------------
 local Functions = {}
 
-local DatastoreFunctions = require(game.ServerScriptService.Server.Modules.datastoreFunctions)
-local PlotManagementFunctions = require(game.ServerScriptService.Server.Modules.plotManagementFunctions)
+local ServerScriptService = game:GetService("ServerScriptService")
+local Modules = ServerScriptService.Server.Modules
+local PlotManagementFunctions = require(Modules.plotManagementFunctions)
+local DatastoreFunctions = require(Modules.datastoreFunctions)
 
+local Players = game:GetService("Players")
 
 -- check if a value is in a table
 function Functions.isInTable(table, value)
@@ -16,9 +19,56 @@ function Functions.isInTable(table, value)
 end
 
 
+-- get plot folder from player
+function Functions.plotFolderFromPlayer(player)
+    local activePlots = PlotManagementFunctions.activePlots
+	local plotFolder
+	for plotID, plotInfo in activePlots do
+		local plotOwner = plotInfo.player
+		if plotOwner == player then
+			plotFolder = plotInfo.plotFolder
+			break
+		end
+	end
+    return plotFolder
+end
+
+
+-- get player from plot folder
+function  Functions.PlayerFromPlot(Plot)
+    local PlayerId = Plot:GetAttribute("PlayerId")
+    if not PlayerId then
+        warn("This plot: " .. Plot.Name .. " has no 'PlayerId' attribute")
+        return
+    end
+    local Player = Players:GetPlayerByUserId(PlayerId)
+    if not Player then
+        warn("This plot: " .. Plot.Name " has a 'PlayerId' attribute that isnt linked to a player")
+        return
+    end
+    return Player
+end
+
+
+-- get the last checkpoint in the plot
+function PlotManagementFunctions.findLastCheckpoint(plot)
+    local lastStageNumber = PlotManagementFunctions.activeStageCount(plot)
+    if not lastStageNumber then return 0 end
+    local lastStageName = "Stage" .. lastStageNumber
+    local stageFolder = plot:FindFirstChild("Stages")
+    if not stageFolder then return end
+    local lastStage = stageFolder:FindFirstChild(lastStageName)
+    if not lastStage then return end
+    local stageModel = lastStage:FindFirstChild("StageModel")
+    if not stageModel then return end
+    local checkpoint = stageModel:FindFirstChild("checkpoint")
+    return checkpoint
+end
+
+
 -- teleport player to the start of their plot(middle of farm)
 function Functions.teleportToStart(player)
-    local plotFolder = PlotManagementFunctions.plotFolderFromPlayer(player)
+    local plotFolder = Functions.plotFolderFromPlayer(player)
     -- put player on plots start
     local plotFarm = plotFolder:FindFirstChild("farm")
     local farmDirt = plotFarm:FindFirstChild("Dirt")
@@ -46,7 +96,7 @@ function Functions.teleportToLastCheckpoint(player)
 	-- find checkpoint in stage with matching checkpoint number and teleport player to it
 	local stageName = "Stage" .. checkpointNumber
 	-- get plot folder
-	local plotFolder = PlotManagementFunctions.plotFolderFromPlayer(player)
+	local plotFolder = Functions.plotFolderFromPlayer(player)
 	-- find stage
 	local stageFolder = plotFolder:FindFirstChild("Stages")
 	local stage = stageFolder:FindFirstChild(stageName)
@@ -78,5 +128,6 @@ function Functions.resetProgress(player)
 	DatastoreFunctions.updateCheckpoint(player, 0)
 	print("players checkpoint: ", player.leaderstats.Checkpoint.Value)
 end
+
 
 return Functions

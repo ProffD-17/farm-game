@@ -2,11 +2,14 @@
 local Players = game:GetService("Players")
 
 -- get external functions from a module script
-local Functions = require(game.ServerScriptService.Server.Modules.Functions)
-local PlotManagementFunctions = require(game.ServerScriptService.Server.Modules.plotManagementFunctions)
-local FarmingFunctions = require(game.ServerScriptService.Server.Modules.farmingFunctions)
-local JuicerFunctions = require(game.ServerScriptService.Server.Modules.JuicerFunctions)
-local StageUnlockFunctions = require(game.ServerScriptService.Server.Modules.StageUnlockFunctions)
+local ServerScriptService = game:GetService("ServerScriptService")
+local Modules = ServerScriptService.Server.Modules
+local PlotManagementFunctions = require(Modules.plotManagementFunctions)
+local Functions = require(Modules.Functions)
+local FarmingFunctions = require(Modules.farmingFunctions)
+local JuicerFunctions = require(Modules.JuicerFunctions)
+local StageUnlockFunctions = require(Modules.StageUnlockFunctions)
+local SeedFunctions = require(Modules.SeedFunctions)
 
 
 -- start the touch listener on the teleport part(part at the bottom that teleports you back to the start when you fall
@@ -42,35 +45,36 @@ end
 startGame()
 
 
-
-Players.PlayerAdded:Connect(function(player)
+local function StartPlot(Player)
 	-- LOAD PLOT
 	-- give player a plot when they join
-	local plotFolder = PlotManagementFunctions.givePlot(player)
-	-- load all stages for now
-	PlotManagementFunctions.loadStage(plotFolder, 1)
-	PlotManagementFunctions.loadStage(plotFolder, 2)
-	PlotManagementFunctions.loadStage(plotFolder, 3)
-	PlotManagementFunctions.loadStage(plotFolder, 4)
+	local Plot = PlotManagementFunctions.givePlot(Player)
+	-- load all the stages the player has unlocked
+	StageUnlockFunctions.LoadUnlockedStages(Plot)
 	-- send user to last checkpoint when they join
-	Functions.teleportToLastCheckpoint(player)
+	Functions.teleportToLastCheckpoint(Player)
 
 	-- START FARMING LOGIC
 	-- spawn seed
-	PlotManagementFunctions.spawnSeed(plotFolder)
-	FarmingFunctions.startSeed(plotFolder)
+	SeedFunctions.spawnSeed(Plot)
+	SeedFunctions.startSeed(Plot)
 	-- start planting/harvesting logic
-	FarmingFunctions.startPlantPrompt(plotFolder)
+	FarmingFunctions.startPlantPrompt(Plot)
 
 	-- start juicer
-	JuicerFunctions.startJuicer(plotFolder)
+	JuicerFunctions.startJuicer(Plot)
 
 	-- testing parts
-	FarmingFunctions.startGiveSeedPart(plotFolder)
-	FarmingFunctions.startGivePlantsPart(plotFolder)
+	FarmingFunctions.startGiveSeedPart(Plot)
+	FarmingFunctions.startGivePlantsPart(Plot)
 
 	-- stage unlock
-	StageUnlockFunctions.StartStageUnlockListener(plotFolder)
+	StageUnlockFunctions.StartStageUnlockListener(Plot)
 
-	StageUnlockFunctions.ResetStageProgress(plotFolder)
+	StageUnlockFunctions.ResetStageProgress(Plot)
+end
+
+
+Players.PlayerAdded:Connect(function(Player)
+	StartPlot(Player)
 end)

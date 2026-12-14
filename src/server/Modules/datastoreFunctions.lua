@@ -287,11 +287,25 @@ function DatastoreFunctions.saveJuiceToDataStore(player)
 end
 
 
+-- give player stats that are not shown in the leaderboard
+local function GiveHiddenStats(Player, PlayerInfo)
+    -- make stats folder
+    local StatsFolder = Instance.new("Folder")
+    StatsFolder.Parent = Player
+    StatsFolder.Name = "Stats"
+    -- give stats
+    DatastoreFunctions.GiveStagesUnlockedCounter(Player, PlayerInfo)
+end
+
+
 -- UNLOCKED STAGES
 -- give player stages unlocked counter in stats
 function DatastoreFunctions.GiveStagesUnlockedCounter(Player, PlayerInfo)
     -- make counter in stats
-    local Stats = Player.Stats
+    local Stats = Player:FindFirstChild("Stats")
+    if not Stats then
+        GiveHiddenStats(Player, PlayerInfo)
+    end
     local UnlockedStageCounter = Instance.new("IntValue", Stats)
     UnlockedStageCounter.Name = "UnlockedStage"
     -- fill it with saved value or default of 1
@@ -324,17 +338,6 @@ function DatastoreFunctions.GiveStagesUnlockedCounter(Player, PlayerInfo)
         return
     end
     UnlockedStageCounter.Value = UnlockedStage
-end
-
-
--- give player stats that are not shown in the leaderboard
-local function GiveHiddenStats(Player, PlayerInfo)
-    -- make stats folder
-    local StatsFolder = Instance.new("Folder")
-    StatsFolder.Parent = Player
-    StatsFolder.Name = "Stats"
-    -- give stats
-    DatastoreFunctions.GiveStagesUnlockedCounter(Player, PlayerInfo)
 end
 
 

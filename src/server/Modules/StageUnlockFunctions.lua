@@ -1,9 +1,12 @@
 local Players = game:GetService("Players")
 
-local PlotManagementFunctions = require(game.ServerScriptService.Server.Modules.plotManagementFunctions)
-local DatastoreFunctions = require(game.ServerScriptService.Server.Modules.datastoreFunctions)
-local Functions = require(script.Parent.Functions)
-local FarmingFunctions = require(script.Parent.farmingFunctions)
+local ServerScriptService = game:GetService("ServerScriptService")
+local SeedFunctions = require(script.Parent.SeedFunctions)
+local Modules = ServerScriptService.Server.Modules
+local PlotManagementFunctions = require(Modules.plotManagementFunctions)
+local Functions = require(Modules.Functions)
+local DatastoreFunctions = require(Modules.datastoreFunctions)
+local StageFunctions = require(Modules.StageFunctions)
 
 
 -- some functions to detect when a player tries to unlock a stage, check if they can and do it if they can
@@ -11,7 +14,8 @@ local StageUnlockFunctions = {}
 
 
 -- get players most recent unlocked stage from stats or default of 1
-local function GetPlayersUnlockedStage(Plot)
+function StageUnlockFunctions.GetPlayersUnlockedStage(Plot)
+    -- TODO change this to use new function
     -- get player
     local UserId = Plot:GetAttribute("PlayerId")
     local Player = Players:GetPlayerByUserId(UserId)
@@ -26,6 +30,7 @@ end
 
 -- get the counter value that keeps track of the players unlocked stage
 local function GetPlayersUnlockedStageCounter(Plot)
+    -- TODO change this to use new function
     -- get player
     local UserId = Plot:GetAttribute("PlayerId")
     local Player = Players:GetPlayerByUserId(UserId)
@@ -49,11 +54,11 @@ local StagePrices = {
 
 
 -- check if the plots got all the stages unlocked
-local function StageUnlockMaxed(Plot)
+function StageUnlockFunctions.StageUnlockMaxed(Plot)
     local StagesFolder = game.ServerStorage.PlotStorage.Stages
     local Stages = StagesFolder:GetChildren()
     local StageCount = #Stages
-    local PlayersUnlockedStage = GetPlayersUnlockedStage(Plot)
+    local PlayersUnlockedStage = StageUnlockFunctions.GetPlayersUnlockedStage(Plot)
     if PlayersUnlockedStage >= StageCount then
         return true
     end
@@ -64,12 +69,12 @@ end
 -- set the object text of the upgrade stage prompt to the price of the next stage unlock
 local function SetStageUnlockPrice(Plot)
     -- get players last unlocked stage
-    local PlayersStageUnlocked = GetPlayersUnlockedStage(Plot)
+    local PlayersStageUnlocked = StageUnlockFunctions.GetPlayersUnlockedStage(Plot)
     -- get prompt
     local UpgradeBoard = Plot.farm.UpgradeBoard
     local UnlockStagePrompt = UpgradeBoard.UnlockStagePart.UnlockStagePrompt
     -- set to maxed if no more stages
-    if StageUnlockMaxed(Plot) then
+    if StageUnlockFunctions.StageUnlockMaxed(Plot) then
         UnlockStagePrompt.ObjectText = "Maxed"
         return
     end
@@ -88,12 +93,12 @@ end
 
 
 function StageUnlockFunctions.StartStageUnlockListener(Plot)
-    if StageUnlockMaxed(Plot) then
+    if StageUnlockFunctions.StageUnlockMaxed(Plot) then
         -- disable prompt
         SetStageUnlockPrice(Plot)
         return
     end
-    local PlayersStageUnlocked = GetPlayersUnlockedStage(Plot)
+    local PlayersStageUnlocked = StageUnlockFunctions.GetPlayersUnlockedStage(Plot)
     local UnlockPrice = SetStageUnlockPrice(Plot)
     local UpgradeBoard = Plot.farm.UpgradeBoard
     local UnlockStagePrompt = UpgradeBoard.UnlockStagePart.UnlockStagePrompt
@@ -157,8 +162,16 @@ function StageUnlockFunctions.ResetStageProgress(Plot)
     -- respawn the seed
     PlotManagementFunctions.removeAllSeeds(Plot)
     PlotManagementFunctions.spawnSeed(Plot)
-    FarmingFunctions.startSeed(Plot)
+    SeedFunctions.startSeed(Plot)
 end
 
+
+-- load all the stages the owner of the plot has unlocked
+function StageUnlockFunctions.LoadUnlockedStages(Plot)
+    local LastUnlockedStage = StageUnlockFunctions.GetPlayersUnlockedStage(Plot)
+    for StageNumber = 1, LastUnlockedStage do
+        StageFunctions.loadStage(Plot, StageNumber)
+    end
+end
 
 return StageUnlockFunctions
