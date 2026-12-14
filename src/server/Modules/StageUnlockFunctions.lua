@@ -53,47 +53,52 @@ local function SetStageUnlockPrice(Plot)
 end
 
 
+local function UnlockStage(Player, Plot)
+    -- make sure player isnt upgrading past the max
+    if Info.StageUnlockMaxed(Plot) then return end
+    local UnlockPrice = SetStageUnlockPrice(Plot)
+    -- get players leaderstats
+    local leaderstats = Player.leaderstats
+    -- check if player has stuff to buy upgrade
+    for Item, Amount in UnlockPrice do
+        local PlayersAmount = leaderstats:FindFirstChild(Item)
+        if not PlayersAmount then return end
+        if PlayersAmount.Value < Amount then
+            print("You need " .. Amount .. " more " .. Item .. " s to buy this upgrade")
+            return
+        end
+    end
+    -- unlock stage
+    local PlayersStageUnlocked = Info.GetPlayersUnlockedStage(Plot)
+    local Stage = PlayersStageUnlocked + 1
+    print("Unlocking stage " .. Stage)
+    StageFunctions.loadStage(Plot, Stage)
+    SeedFunctions.removeAllSeeds(Plot)
+    SeedFunctions.spawnSeed(Plot)
+    SeedFunctions.startSeed(Plot)
+    -- take stuff from player
+    for Item, Amount in UnlockPrice do
+        local PlayersAmount = leaderstats:FindFirstChild(Item)
+        if not PlayersAmount then return end
+        PlayersAmount.Value -= Amount
+    end
+    -- update players unlocked stage tracker
+    local PlayersStageUnlockedCounter = Info.GetPlayersUnlockedStageCounter(Plot)
+    PlayersStageUnlockedCounter.Value += 1
+    -- update price
+    SetStageUnlockPrice(Plot)
+end
+
 function StageUnlockFunctions.StartStageUnlockListener(Plot)
     if Info.StageUnlockMaxed(Plot) then
         -- disable prompt
         SetStageUnlockPrice(Plot)
         return
     end
-    local UnlockPrice = SetStageUnlockPrice(Plot)
     local UpgradeBoard = Plot.farm.UpgradeBoard
     local UnlockStagePrompt = UpgradeBoard.UnlockStagePart.UnlockStagePrompt
-    UnlockStagePrompt.Triggered:Connect(function(player)
-        -- make sure player isnt upgrading past the max
-        if Info.StageUnlockMaxed(Plot) then return end
-        -- get players leaderstats
-        local leaderstats = player.leaderstats
-        -- check if player has stuff to buy upgrade
-        for Item, Amount in UnlockPrice do
-            local PlayersAmount = leaderstats:FindFirstChild(Item)
-            if not PlayersAmount then return end
-            if PlayersAmount.Value < Amount then
-                print("You need " .. Amount .. " more " .. Item .. " s to buy this upgrade")
-                return
-            end
-        end
-        -- unlock stage
-        local PlayersStageUnlocked = Info.GetPlayersUnlockedStage(Plot)
-        local Stage = PlayersStageUnlocked + 1
-        print("Unlocking stage " .. Stage)
-        StageFunctions.loadStage(Plot, Stage)
-        SeedFunctions.removeAllSeeds(Plot)
-        SeedFunctions.spawnSeed(Plot)
-        -- take stuff from player
-        for Item, Amount in UnlockPrice do
-            local PlayersAmount = leaderstats:FindFirstChild(Item)
-            if not PlayersAmount then return end
-            PlayersAmount.Value -= Amount
-        end
-        -- update players unlocked stage tracker
-        local PlayersStageUnlockedCounter = Info.GetPlayersUnlockedStageCounter(Plot)
-        PlayersStageUnlockedCounter.Value += 1
-        -- update price
-        SetStageUnlockPrice(Plot)
+    UnlockStagePrompt.Triggered:Connect(function(Player)
+        UnlockStage(Player, Plot)
     end)
 end
 
