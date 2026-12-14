@@ -6,7 +6,8 @@ local Functions = require(game.ServerScriptService.Server.Modules.Functions)
 local PlotManagementFunctions = require(game.ServerScriptService.Server.Modules.plotManagementFunctions)
 local FarmingFunctions = require(game.ServerScriptService.Server.Modules.farmingFunctions)
 local JuicerFunctions = require(game.ServerScriptService.Server.Modules.JuicerFunctions)
--- local StageUnlockFunctions = require(game.ServerScriptService.Server.Modules.StageUnlockFunctions)
+local StageUnlockFunctions = require(game:GetService("ServerScriptService").Server.Modules.StageUnlockFunctions)
+local StageUnlockFunctions = require(game.ServerScriptService.Server.Modules.StageUnlockFunctions)
 
 
 -- start the touch listener on the teleport part(part at the bottom that teleports you back to the start when you fall
@@ -68,4 +69,7 @@ Players.PlayerAdded:Connect(function(player)
 	-- testing parts
 	FarmingFunctions.startGiveSeedPart(plotFolder)
 	FarmingFunctions.startGivePlantsPart(plotFolder)
+
+	-- stage unlock
+	StageUnlockFunctions.StartStageUnlockListener(plotFolder)
 end)

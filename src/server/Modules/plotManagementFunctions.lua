@@ -98,7 +98,7 @@ end
 
 
 -- get plot folder from player
-function PlotManagementFunctions.plotFolderFromPlayer(player)
+function PlotManagementFunctions.plotFolderFromPlayer(player): nil
     local activePlots = PlotManagementFunctions.activePlots
 	local plotFolder
 	for plotID, plotInfo in activePlots do
