@@ -2,6 +2,8 @@ local Players = game:GetService("Players")
 
 local PlotManagementFunctions = require(game.ServerScriptService.Server.Modules.plotManagementFunctions)
 local DatastoreFunctions = require(game.ServerScriptService.Server.Modules.datastoreFunctions)
+local Functions = require(script.Parent.Functions)
+local FarmingFunctions = require(script.Parent.farmingFunctions)
 
 
 -- some functions to detect when a player tries to unlock a stage, check if they can and do it if they can
@@ -19,7 +21,6 @@ local function GetPlayersUnlockedStage(Plot)
         Stats = Player:FindFirstChild("Stats")
     end
     local UnlockedStageCounter = Stats:FindFirstChild("UnlockedStage")
-    print("Players unlocked stage: " .. UnlockedStageCounter.Value)
     return UnlockedStageCounter and UnlockedStageCounter.Value or 1
 end
 
@@ -52,7 +53,6 @@ local function StageUnlockMaxed(Plot)
     local StagesFolder = game.ServerStorage.PlotStorage.Stages
     local Stages = StagesFolder:GetChildren()
     local StageCount = #Stages
-    print("Amount of available stages: " .. StageCount)
     local PlayersUnlockedStage = GetPlayersUnlockedStage(Plot)
     if PlayersUnlockedStage >= StageCount then
         return true
@@ -82,7 +82,6 @@ local function SetStageUnlockPrice(Plot)
             UnlockPriceString ..= Amount .. " " .. Item
         end
     end
-    print("Next stage unlock cost: " .. UnlockPriceString)
     UnlockStagePrompt.ObjectText = UnlockPriceString
     return UnlockPrice
 end
@@ -125,7 +124,6 @@ function StageUnlockFunctions.StartStageUnlockListener(Plot)
         -- update players unlocked stage tracker
         local PlayersStageUnlockedCounter = GetPlayersUnlockedStageCounter(Plot)
         PlayersStageUnlockedCounter.Value += 1
-        print("New unlocked stage is " .. GetPlayersUnlockedStage(Plot))
         -- update price
         SetStageUnlockPrice(Plot)
     end)
@@ -155,9 +153,11 @@ function StageUnlockFunctions.ResetStageProgress(Plot)
     -- reset checkpoint
     local Player = PlotManagementFunctions.PlayerFromPlot(Plot)
     Player.leaderstats.Checkpoint.Value = 0
+    Functions.teleportToLastCheckpoint(Player)
     -- respawn the seed
     PlotManagementFunctions.removeAllSeeds(Plot)
     PlotManagementFunctions.spawnSeed(Plot)
+    FarmingFunctions.startSeed(Plot)
 end
 
 
