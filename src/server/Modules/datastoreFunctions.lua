@@ -295,6 +295,7 @@ local function GiveHiddenStats(Player, PlayerInfo)
     StatsFolder.Name = "Stats"
     -- give stats
     DatastoreFunctions.GiveStagesUnlockedCounter(Player, PlayerInfo)
+    DatastoreFunctions.GiveJuiceInRocketCounter(Player, PlayerInfo)
 end
 
 
@@ -338,6 +339,48 @@ function DatastoreFunctions.GiveStagesUnlockedCounter(Player, PlayerInfo)
         return
     end
     UnlockedStageCounter.Value = UnlockedStage
+end
+
+
+-- get player stats folder
+function DatastoreFunctions.GetStatsFolder(Player)
+    local StatsFolder = Player.Stats
+    return StatsFolder
+end
+
+
+-- give a player a counter with how much fuel they last had in the rocket in the stats folder
+function DatastoreFunctions.GiveJuiceInRocketCounter(Player, PlayerInfo)
+    local Stats = DatastoreFunctions.GetStatsFolder(Player)
+    local JuiceInRocketCounter = Instance.new("IntValue")
+    JuiceInRocketCounter.Parent = Stats
+    JuiceInRocketCounter.Name = "JuiceInRocketCounter"
+    if PlayerInfo then
+        JuiceInRocketCounter = PlayerInfo.JuiceInRocket
+        return
+    end
+    local success
+    success, PlayerInfo = pcall(function()
+        return playerDataStore:GetAsync(Player.UserId)
+    end)
+    if not success then
+        warn("Player " .. Player.Name .. "'s data could not be loaded")
+        -- give default of no fuel
+        JuiceInRocketCounter.Value = 0
+        return
+    end
+    if not PlayerInfo then
+        -- give default of no fuel
+        JuiceInRocketCounter.Value = 0
+        return
+    end
+    local JuiceInRocket = PlayerInfo["JuiceInRocket"]
+    if not JuiceInRocket then
+        -- give default of no fuel
+        JuiceInRocketCounter.Value = 0
+        return
+    end
+    JuiceInRocketCounter.Value = JuiceInRocket
 end
 
 

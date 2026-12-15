@@ -55,6 +55,8 @@ function  Info.PlayerFromPlot(Plot)
 end
 
 
+-- PLAYER INFO
+
 -- VALUE TRACKERS
 -- return the counter that keeps track of players plants
 function Info.getPlayersPlantCounter(player)
