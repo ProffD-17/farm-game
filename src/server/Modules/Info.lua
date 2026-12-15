@@ -190,6 +190,15 @@ function Info.GetFuelRocketPrompt(Plot)
 end
 
 
+-- rocket fuel screen
+function Info.GetRocketFuelScreen(Plot)
+    local farm = Plot.farm
+    local RocketFuelScreen = farm.FuelScreenModel
+    -- return the fuel screen not the model
+    return RocketFuelScreen.FuelScreen
+end
+
+
 -- JUICE INFO
 
 Info.JUICER_FULL_PLANTS = 10
