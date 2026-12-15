@@ -98,6 +98,14 @@ function Info.GetPlayersUnlockedStageCounter(Plot)
 end
 
 
+-- get the counter that keeps track of juice in the rocket
+function Info.GetJuiceInRocketCounter(Player)
+    local Stats = Player.Stats
+    local JuiceInRocketCounter = Stats.JuiceInRocket
+    return JuiceInRocketCounter
+end
+
+
 -- SERVER STORAGE
 -- return how many stages there are in server storage
 function Info.StagesAvailable()
@@ -176,7 +184,8 @@ end
 -- fuel rocket prompt
 function Info.GetFuelRocketPrompt(Plot)
     local Rocket = Info.GetRocket(Plot)
-    local FuelRocketPrompt = Rocket.FuelRocketPrompt
+    local RocketBody = Rocket.RocketBody
+    local FuelRocketPrompt = RocketBody.FuelRocketPrompt
     return FuelRocketPrompt
 end
 

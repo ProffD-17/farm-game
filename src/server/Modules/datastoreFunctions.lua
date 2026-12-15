@@ -349,14 +349,15 @@ function DatastoreFunctions.GetStatsFolder(Player)
 end
 
 
+-- ROCKET JUICE COUNTER
 -- give a player a counter with how much fuel they last had in the rocket in the stats folder
 function DatastoreFunctions.GiveJuiceInRocketCounter(Player, PlayerInfo)
     local Stats = DatastoreFunctions.GetStatsFolder(Player)
     local JuiceInRocketCounter = Instance.new("IntValue")
     JuiceInRocketCounter.Parent = Stats
-    JuiceInRocketCounter.Name = "JuiceInRocketCounter"
+    JuiceInRocketCounter.Name = "JuiceInRocket"
     if PlayerInfo then
-        JuiceInRocketCounter = PlayerInfo.JuiceInRocket
+        JuiceInRocketCounter.Value = PlayerInfo.JuiceInRocket
         return
     end
     local success
@@ -458,13 +459,25 @@ function DatastoreFunctions.savePlayerDataToDataStore(player)
     end
     local UnlockedStage = UnlockedStageCounter.Value
 
+    -- get how much juice player has in rocket
+    local JuiceInRocketCounter = Stats:FindFirstChild("JuiceInRocket")
+    -- give counter if player doesnt have one
+    if not JuiceInRocketCounter then
+        DatastoreFunctions.GiveJuiceInRocketCounter(player)
+        JuiceInRocketCounter = Stats.JuiceInRocket
+    end
+    local JuiceInRocket = JuiceInRocketCounter.Value
+
     -- make info into player info so it can be sent in one request
     local playerInfo = {
+        -- leaderstats
         Checkpoint = checkpoint,
         Seeds = seedCount,
         Plants = plants,
         Juice = juice,
-        UnlockedStage = UnlockedStage
+        -- hidden stats
+        UnlockedStage = UnlockedStage,
+        JuiceInRocket = JuiceInRocket
     }
     -- update datastore
     local success, error = pcall(function()
