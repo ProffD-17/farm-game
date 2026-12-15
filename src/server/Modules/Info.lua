@@ -198,6 +198,21 @@ function Info.GetRocketFuelScreen(Plot)
     return RocketFuelScreen.FuelScreen
 end
 
+-- ROCKET JUICE 
+
+Info.ROCKET_FULL_JUICE = 5
+
+-- return the percentage full that a players rocket is
+function Info.CalculateRocketJuiceFullPercentage(Plot)
+    -- get juice in rocket
+    local Player = Info.PlayerFromPlot(Plot)
+    local JuiceInRocket = Info.GetJuiceInRocketCounter(Player)
+    JuiceInRocket = JuiceInRocket.Value
+    -- calculate percentage
+    local FullPercentage = JuiceInRocket / Info.ROCKET_FULL_JUICE * 100
+    return FullPercentage
+end
+
 
 -- JUICE INFO
 
