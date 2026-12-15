@@ -6,21 +6,6 @@ local DatastoreFunctions = require(game.ServerScriptService.Server.Modules.datas
 -- functions that return info instead of doing something
 local Info = {}
 
--- FARMING
--- get a plots plantSeedPrompt
-function Info.getPlantSeedPrompt(plot)
-    local plantpot = plot.plantpot
-    local plantPrompt = plantpot.plantPotFront.plantSeedPrompt
-    return plantPrompt
-end
-
-
--- get a plots harvestPrompt
-function Info.getHarvestPrompt(plot)
-    local plantpot = plot.plantpot
-    local harvestPrompt = plantpot.plantPotFront.harvestPrompt
-    return harvestPrompt
-end
 
 
 -- PLOT MANAGEMENT
@@ -68,9 +53,6 @@ function  Info.PlayerFromPlot(Plot)
     end
     return Player
 end
-
-
-
 
 
 -- VALUE TRACKERS
@@ -164,6 +146,36 @@ function Info.StageUnlockMaxed(Plot)
         return true
     end
     return false
+end
+
+
+-- get a plots plantSeedPrompt
+function Info.getPlantSeedPrompt(plot)
+    local plantpot = plot.plantpot
+    local plantPrompt = plantpot.plantPotFront.plantSeedPrompt
+    return plantPrompt
+end
+
+
+-- get a plots harvestPrompt
+function Info.getHarvestPrompt(plot)
+    local plantpot = plot.plantpot
+    local harvestPrompt = plantpot.plantPotFront.harvestPrompt
+    return harvestPrompt
+end
+
+-- rocket model
+function Info.GetRocket(Plot)
+    local RocketModel = Plot.farm.RocketModel
+    return RocketModel
+end
+
+
+-- fuel rocket prompt
+function Info.GetFuelRocketPrompt(Plot)
+    local Rocket = Info.GetRocket(Plot)
+    local FuelRocketPrompt = Rocket.FuelRocketPrompt
+    return FuelRocketPrompt
 end
 
 

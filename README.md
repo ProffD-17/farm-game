@@ -4,8 +4,11 @@
 Theme: Far away
 Idea: use juice to power spaceship
 Stepps:
-- make rocket model
 - make rocket take juice
+    - add proximity prompt
+    - add rocket fuel tracker to stats
+    - make that sync to datastore
+    - some way to show rocket is filling
 - let user activate rocket
 - rocket take off animation
 - rocket used is like a rebirth and gives 2x seeds or something
