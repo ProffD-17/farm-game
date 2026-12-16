@@ -110,6 +110,7 @@ function FuelRocketFunctions.RocketLaunchAnimation(Plot)
     local RocketPosition = Rocket:GetPivot()
     local HeightOffset = Vector3.new(0, ROCKET_LAUNCH_HEIGHT, 0)
     local EndPosition = RocketPosition + HeightOffset
+    FuelRocketFunctions.SpawnSmoke(Plot)
     while Rocket:GetPivot().Position.Y < EndPosition.Position.Y do
         local Position = Rocket:GetPivot() + Vector3.new(0, 1, 0)
         Rocket:PivotTo(Position)
@@ -117,6 +118,28 @@ function FuelRocketFunctions.RocketLaunchAnimation(Plot)
         task.wait(0.1)
     end
 end
+
+
+-- make smoke appear when the rocket takes off
+function FuelRocketFunctions.SpawnSmoke(Plot)
+    local Rocket = Info.GetRocket(Plot)
+    -- make smoke part
+    local SmokePart = Instance.new("Part")
+    SmokePart.BrickColor = BrickColor.new("Cloudy grey")
+    SmokePart.CastShadow = false
+    SmokePart.Transparency = 0.5
+    SmokePart.Parent = Plot
+    local SmokeSize = 20
+    SmokePart.Size = Vector3.new(SmokeSize, SmokeSize, SmokeSize)
+    SmokePart.CanCollide = false
+    SmokePart.Anchored = true
+    SmokePart.Shape = "Ball"
+    SmokePart.Material = "SmoothPlastic"
+    -- calculate position
+    local RocketCFrame = Rocket:GetPivot()
+    SmokePart:PivotTo(RocketCFrame - Vector3.new(0, RocketCFrame.Position.Y / 2, 0))
+end
+
 
 -- start all the logic and setup for the rocket
 function FuelRocketFunctions.StartRocketLogic(Plot)

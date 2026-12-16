@@ -4,13 +4,8 @@
 Theme: Far away
 Idea: use juice to power spaceship
 Stepps:
-- make rocket take juice
-    - add proximity prompt
-    - add rocket fuel tracker to stats
-    - make that sync to datastore
-    - some way to show rocket is filling
-- let user activate rocket
-- rocket take off animation
+- make give juice part for testing
+- make smoke dissapear
 - rocket used is like a rebirth and gives 2x seeds or something
 
 In the unlikly event that I finish all that in under 19 hrs:
