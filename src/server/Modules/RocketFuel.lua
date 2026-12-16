@@ -20,6 +20,13 @@ end
 
 -- give player a juice in their rocket
 function FuelRocketFunctions.GiveRocketJuice(Plot, Player)
+    -- check player has a juice
+    local JuiceCounter = Info.GetJuiceCounter(Player)
+    if not JuiceCounter then return end
+    local Juice = JuiceCounter.Value
+    if not (Juice > 0) then return end
+    -- take juice from player
+    JuiceCounter.Value -= 1
     -- update players counter
     local JuiceInRocketCounter = Info.GetJuiceInRocketCounter(Player)
     JuiceInRocketCounter.Value += 1
@@ -43,7 +50,6 @@ function FuelRocketFunctions.StartRocketLogic(Plot)
     FuelRocketFunctions.UpdateFuelScreen(Plot)
     -- start the prompt for players filling thier rocket
     FuelRocketFunctions.StartFuelRocketListener(Plot)
-	
 end
 
     

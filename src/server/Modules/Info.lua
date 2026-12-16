@@ -40,7 +40,7 @@ end
 
 
 -- get player from plot folder
-function  Info.PlayerFromPlot(Plot)
+function Info.PlayerFromPlot(Plot)
     local PlayerId = Plot:GetAttribute("PlayerId")
     if not PlayerId then
         warn("This plot: " .. Plot.Name .. " has no 'PlayerId' attribute")
@@ -103,6 +103,14 @@ function Info.GetJuiceInRocketCounter(Player)
     local Stats = Player.Stats
     local JuiceInRocketCounter = Stats.JuiceInRocket
     return JuiceInRocketCounter
+end
+
+
+-- get the counter that keeps track of a players juice
+function Info.GetJuiceCounter(Player)
+    local leaderstats = Player.leaderstats
+    local JuiceCounter = leaderstats.Juice
+    return JuiceCounter
 end
 
 
