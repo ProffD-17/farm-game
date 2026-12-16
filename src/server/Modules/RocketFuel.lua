@@ -30,7 +30,20 @@ function FuelRocketFunctions.GiveRocketJuice(Plot, Player)
     -- update players counter
     local JuiceInRocketCounter = Info.GetJuiceInRocketCounter(Player)
     JuiceInRocketCounter.Value += 1
+    -- THIS IS JUST FOR TESTING THE RESET FUNCTION
+    if JuiceInRocketCounter.Value > Info.ROCKET_FULL_JUICE then
+        FuelRocketFunctions.ResetJuiceInRocket(Plot)
+    end
     -- update fuel screen
+    FuelRocketFunctions.UpdateFuelScreen(Plot)
+end
+
+
+-- reset the juice in the rocket
+function FuelRocketFunctions.ResetJuiceInRocket(Plot)
+    local Player = Info.PlayerFromPlot(Plot)
+    local JuiceInRocketFunction = Info.GetJuiceInRocketCounter(Player)
+    JuiceInRocketFunction.Value = 0
     FuelRocketFunctions.UpdateFuelScreen(Plot)
 end
 
