@@ -139,10 +139,13 @@ function FuelRocketFunctions.SpawnSmoke(Plot)
     SmokePart:PivotTo(RocketCFrame - Vector3.new(0, RocketCFrame.Position.Y / 2, 0))
     -- make smoke fade away after 2 seconds
     task.delay(2, function()
-        while SmokePart.Transparency < 1 do
-            SmokePart.Transparency += 0.1
-            task.wait(1)
-        end
+        -- use tween service to make smoke fade
+        local TweenService = game:GetService("TweenService")
+        local FadeSmoke = TweenService:Create(SmokePart, TweenInfo.new(2), {Transparency = 1})
+        FadeSmoke:Play()
+        FadeSmoke.Completed:Wait()
+        -- delete smoke part
+        SmokePart:Destroy()
     end)
 end
 
