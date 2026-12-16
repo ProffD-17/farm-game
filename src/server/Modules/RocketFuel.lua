@@ -1,6 +1,5 @@
 
 local ServerScriptService = game:GetService("ServerScriptService")
-local ToastNotificationService = game:GetService("ToastNotificationService")
 local Modules = ServerScriptService.Server.Modules
 local Info = require(Modules.Info)
 
@@ -138,6 +137,13 @@ function FuelRocketFunctions.SpawnSmoke(Plot)
     -- calculate position
     local RocketCFrame = Rocket:GetPivot()
     SmokePart:PivotTo(RocketCFrame - Vector3.new(0, RocketCFrame.Position.Y / 2, 0))
+    -- make smoke fade away after 2 seconds
+    task.delay(2, function()
+        while SmokePart.Transparency < 1 do
+            SmokePart.Transparency += 0.1
+            task.wait(1)
+        end
+    end)
 end
 
 
