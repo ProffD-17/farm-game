@@ -181,7 +181,9 @@ function Info.getHarvestPrompt(plot)
     local harvestPrompt = plantpot.plantPotFront.harvestPrompt
     return harvestPrompt
 end
+ 
 
+-- ROCKET PARTS
 -- rocket model
 function Info.GetRocket(Plot)
     local RocketModel = Plot.farm.RocketModel
@@ -205,6 +207,16 @@ function Info.GetRocketFuelScreen(Plot)
     -- return the fuel screen not the model
     return RocketFuelScreen.FuelScreen
 end
+
+
+-- launch rocket prompt
+function Info.GetLaunchRocketPrompt(Plot)
+    local Rocket = Info.GetRocket(Plot)
+    local RocketBody = Rocket.RocketBody
+    local LaunchRocketPrompt = RocketBody.LaunchRocketPrompt
+    return LaunchRocketPrompt
+end
+
 
 -- ROCKET JUICE 
 

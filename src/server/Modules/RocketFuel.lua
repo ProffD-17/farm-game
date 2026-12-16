@@ -30,12 +30,26 @@ function FuelRocketFunctions.GiveRocketJuice(Plot, Player)
     -- update players counter
     local JuiceInRocketCounter = Info.GetJuiceInRocketCounter(Player)
     JuiceInRocketCounter.Value += 1
-    -- THIS IS JUST FOR TESTING THE RESET FUNCTION
-    if JuiceInRocketCounter.Value > Info.ROCKET_FULL_JUICE then
-        FuelRocketFunctions.ResetJuiceInRocket(Plot)
+    -- activate rocket rocket launch listener when full
+    if JuiceInRocketCounter.Value >= Info.ROCKET_FULL_JUICE then
+        FuelRocketFunctions.StartLaunchRocketListener(Plot)
     end
     -- update fuel screen
     FuelRocketFunctions.UpdateFuelScreen(Plot)
+end
+
+
+-- activate the rocket launch listener
+function FuelRocketFunctions.StartLaunchRocketListener(Plot)
+    -- dissable fuel prompt
+    local FuelRocketPrompt = Info.GetFuelRocketPrompt(Plot)
+    FuelRocketPrompt.Enabled = false
+    -- enable launch prompt
+    local LaunchRocketPrompt = Info.GetLaunchRocketPrompt(Plot)
+    LaunchRocketPrompt.Enabled = true
+    LaunchRocketPrompt.Triggered:Connect(function(Player)
+        print("rocket launched")
+    end)
 end
 
 
@@ -50,7 +64,12 @@ end
 
 -- start prompt listener
 function FuelRocketFunctions.StartFuelRocketListener(Plot)
+    -- enable fuel prompt
     local FuelRocketPrompt = Info.GetFuelRocketPrompt(Plot)
+    FuelRocketPrompt.Enabled = true
+    -- dissable launch prompt
+    local LaunchRocketPrompt = Info.GetLaunchRocketPrompt(Plot)
+    LaunchRocketPrompt.Enabled = false
     FuelRocketPrompt.Triggered:Connect(function(Player)
         FuelRocketFunctions.GiveRocketJuice(Plot, Player)
     end)
