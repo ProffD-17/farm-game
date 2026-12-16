@@ -36,9 +36,6 @@ function FuelRocketFunctions.GiveRocketJuice(Plot, Player)
     end
     -- update fuel screen
     FuelRocketFunctions.UpdateFuelScreen(Plot)
-
-    -- JUST HERE SO TESTING IS QUICKER
-    FuelRocketFunctions.RocketLaunchAnimation(Plot)
 end
 
 
@@ -95,6 +92,7 @@ function FuelRocketFunctions.StartLaunchRocketListener(Plot)
     local LaunchRocketPrompt = Info.GetLaunchRocketPrompt(Plot)
     LaunchRocketPrompt.Triggered:Connect(function(Player)
         print("rocket launched")
+        FuelRocketFunctions.RocketLaunchAnimation(Plot)
         FuelRocketFunctions.ResetJuiceInRocket(Plot)
     end)
 end
