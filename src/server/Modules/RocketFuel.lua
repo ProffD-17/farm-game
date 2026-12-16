@@ -1,5 +1,6 @@
 
 local ServerScriptService = game:GetService("ServerScriptService")
+local ToastNotificationService = game:GetService("ToastNotificationService")
 local Modules = ServerScriptService.Server.Modules
 local Info = require(Modules.Info)
 
@@ -8,7 +9,7 @@ local FuelRocketFunctions = {}
 
 
 
-
+-- FUELING ROCKET
 
 function FuelRocketFunctions.UpdateFuelScreen(Plot)
     local FuelScreen = Info.GetRocketFuelScreen(Plot)
@@ -36,19 +37,9 @@ function FuelRocketFunctions.GiveRocketJuice(Plot, Player)
     end
     -- update fuel screen
     FuelRocketFunctions.UpdateFuelScreen(Plot)
-end
 
-
--- activate the rocket launch listener
-function FuelRocketFunctions.StartLaunchRocketListener(Plot)
-    -- activate the prompt
-    FuelRocketFunctions.ActivateLaunchPrompt(Plot)
-    -- start the event listener
-    local LaunchRocketPrompt = Info.GetLaunchRocketPrompt(Plot)
-    LaunchRocketPrompt.Triggered:Connect(function(Player)
-        print("rocket launched")
-        FuelRocketFunctions.ResetJuiceInRocket(Plot)
-    end)
+    -- JUST HERE SO TESTING IS QUICKER
+    FuelRocketFunctions.RocketLaunchAnimation(Plot)
 end
 
 
@@ -85,6 +76,7 @@ function FuelRocketFunctions.ActivateFuelPrompt(Plot)
 end
 
 
+-- LAUNCH ROCKET 
 -- activate the launch prompt and dissable others
 function FuelRocketFunctions.ActivateLaunchPrompt(Plot)
     -- enable launch prompt
@@ -95,6 +87,36 @@ function FuelRocketFunctions.ActivateLaunchPrompt(Plot)
     FuelRocketPrompt.Enabled = false
 end
 
+
+-- activate the rocket launch listener
+function FuelRocketFunctions.StartLaunchRocketListener(Plot)
+    -- activate the prompt
+    FuelRocketFunctions.ActivateLaunchPrompt(Plot)
+    -- start the event listener
+    local LaunchRocketPrompt = Info.GetLaunchRocketPrompt(Plot)
+    LaunchRocketPrompt.Triggered:Connect(function(Player)
+        print("rocket launched")
+        FuelRocketFunctions.ResetJuiceInRocket(Plot)
+    end)
+end
+
+
+-- how high the rocket goes
+local ROCKET_LAUNCH_HEIGHT = 100
+
+-- execute the launch rocket animation
+function FuelRocketFunctions.RocketLaunchAnimation(Plot)
+    local Rocket = Info.GetRocket(Plot)
+    local RocketPosition = Rocket:GetPivot()
+    local HeightOffset = Vector3.new(0, ROCKET_LAUNCH_HEIGHT, 0)
+    local EndPosition = RocketPosition + HeightOffset
+    while Rocket:GetPivot().Position.Y < EndPosition.Position.Y do
+        local Position = Rocket:GetPivot() + Vector3.new(0, 1, 0)
+        Rocket:PivotTo(Position)
+        print("moved rocket")
+        task.wait(0.1)
+    end
+end
 
 -- start all the logic and setup for the rocket
 function FuelRocketFunctions.StartRocketLogic(Plot)
