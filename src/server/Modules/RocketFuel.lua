@@ -41,14 +41,13 @@ end
 
 -- activate the rocket launch listener
 function FuelRocketFunctions.StartLaunchRocketListener(Plot)
-    -- dissable fuel prompt
-    local FuelRocketPrompt = Info.GetFuelRocketPrompt(Plot)
-    FuelRocketPrompt.Enabled = false
-    -- enable launch prompt
+    -- activate the prompt
+    FuelRocketFunctions.ActivateLaunchPrompt(Plot)
+    -- start the event listener
     local LaunchRocketPrompt = Info.GetLaunchRocketPrompt(Plot)
-    LaunchRocketPrompt.Enabled = true
     LaunchRocketPrompt.Triggered:Connect(function(Player)
         print("rocket launched")
+        FuelRocketFunctions.ResetJuiceInRocket(Plot)
     end)
 end
 
@@ -59,20 +58,41 @@ function FuelRocketFunctions.ResetJuiceInRocket(Plot)
     local JuiceInRocketFunction = Info.GetJuiceInRocketCounter(Player)
     JuiceInRocketFunction.Value = 0
     FuelRocketFunctions.UpdateFuelScreen(Plot)
+    FuelRocketFunctions.ActivateFuelPrompt(Plot)
 end
 
 
 -- start prompt listener
 function FuelRocketFunctions.StartFuelRocketListener(Plot)
+    -- activate prompt
+    FuelRocketFunctions.ActivateFuelPrompt(Plot)
+    -- add event listener
+    local FuelRocketPrompt = Info.GetFuelRocketPrompt(Plot)
+    FuelRocketPrompt.Triggered:Connect(function(Player)
+        FuelRocketFunctions.GiveRocketJuice(Plot, Player)
+    end)
+end
+
+
+-- activate the fuel prompt and dissable others
+function FuelRocketFunctions.ActivateFuelPrompt(Plot)
     -- enable fuel prompt
     local FuelRocketPrompt = Info.GetFuelRocketPrompt(Plot)
     FuelRocketPrompt.Enabled = true
     -- dissable launch prompt
     local LaunchRocketPrompt = Info.GetLaunchRocketPrompt(Plot)
     LaunchRocketPrompt.Enabled = false
-    FuelRocketPrompt.Triggered:Connect(function(Player)
-        FuelRocketFunctions.GiveRocketJuice(Plot, Player)
-    end)
+end
+
+
+-- activate the launch prompt and dissable others
+function FuelRocketFunctions.ActivateLaunchPrompt(Plot)
+    -- enable launch prompt
+    local LaunchRocketPrompt = Info.GetLaunchRocketPrompt(Plot)
+    LaunchRocketPrompt.Enabled = true
+    -- dissable launch prompt
+    local FuelRocketPrompt = Info.GetFuelRocketPrompt(Plot)
+    FuelRocketPrompt.Enabled = false
 end
 
 
