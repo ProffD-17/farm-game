@@ -13,7 +13,8 @@ local FuelRocketFunctions = {}
 function FuelRocketFunctions.UpdateFuelScreen(Plot)
     local FuelScreen = Info.GetRocketFuelScreen(Plot)
     local FuelScreenTextLable = FuelScreen.SurfaceGui.TextLabel
-    FuelScreenTextLable.Text = "Test"
+    local FullPercentage = Info.CalculateRocketJuiceFullPercentage(Plot)
+    FuelScreenTextLable.Text = "Rocket is " .. FullPercentage .. "% full"
 end
 
 
@@ -33,6 +34,16 @@ function FuelRocketFunctions.StartFuelRocketListener(Plot)
     FuelRocketPrompt.Triggered:Connect(function(Player)
         FuelRocketFunctions.GiveRocketJuice(Plot, Player)
     end)
+end
+
+
+-- start all the logic and setup for the rocket
+function FuelRocketFunctions.StartRocketLogic(Plot)
+    -- update the screen to show
+    FuelRocketFunctions.UpdateFuelScreen(Plot)
+    -- start the prompt for players filling thier rocket
+    FuelRocketFunctions.StartFuelRocketListener(Plot)
+	
 end
 
     

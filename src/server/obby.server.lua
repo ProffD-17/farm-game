@@ -73,7 +73,8 @@ local function StartPlot(Player)
 	-- stage unlock
 	StageUnlockFunctions.StartStageUnlockListener(Plot)
 
-	FuelRocketFunctions.StartFuelRocketListener(Plot)
+	-- Fuel rocket logic
+	FuelRocketFunctions.StartRocketLogic(Plot)
 end
 
 

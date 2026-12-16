@@ -357,8 +357,11 @@ function DatastoreFunctions.GiveJuiceInRocketCounter(Player, PlayerInfo)
     JuiceInRocketCounter.Parent = Stats
     JuiceInRocketCounter.Name = "JuiceInRocket"
     if PlayerInfo then
-        JuiceInRocketCounter.Value = PlayerInfo.JuiceInRocket
-        return
+        local SavedJuiceInRocket = PlayerInfo.JuiceInRocket
+        if SavedJuiceInRocket then
+            JuiceInRocketCounter.Value = SavedJuiceInRocket
+            return
+        end
     end
     local success
     success, PlayerInfo = pcall(function()
