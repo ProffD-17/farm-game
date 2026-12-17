@@ -152,6 +152,8 @@ local function startCollectJuiceListener(plot)
 end
 
 
+
+
 function JuicerFunctions.startJuicer(plot)
     JuicerFunctions.startPlantInput(plot)
 	JuicerFunctions.resetJuicer(plot)

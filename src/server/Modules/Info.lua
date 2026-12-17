@@ -234,6 +234,17 @@ function Info.CalculateRocketJuiceFullPercentage(Plot)
 end
 
 
+-- return whether the rocket is full of juice or not
+function Info.RocketFull(Plot)
+    -- get juice in rocket
+    local Player = Info.PlayerFromPlot(Plot)
+    local JuiceInRocketCounter = Info.GetJuiceInRocketCounter(Player)
+    if not JuiceInRocketCounter then return false end
+    local JuiceInRocket = JuiceInRocketCounter.Value
+    -- compare it with full juice and return result
+    return JuiceInRocket >= Info.ROCKET_FULL_JUICE
+end
+
 -- JUICE INFO
 
 Info.JUICER_FULL_PLANTS = 10

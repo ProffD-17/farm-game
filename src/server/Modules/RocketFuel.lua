@@ -31,7 +31,7 @@ function FuelRocketFunctions.GiveRocketJuice(Plot, Player)
     local JuiceInRocketCounter = Info.GetJuiceInRocketCounter(Player)
     JuiceInRocketCounter.Value += 1
     -- activate rocket rocket launch listener when full
-    if JuiceInRocketCounter.Value >= Info.ROCKET_FULL_JUICE then
+    if Info.RocketFull(Plot) then
         FuelRocketFunctions.StartLaunchRocketListener(Plot)
     end
     -- update fuel screen
@@ -152,8 +152,15 @@ end
 function FuelRocketFunctions.StartRocketLogic(Plot)
     -- update the screen to show
     FuelRocketFunctions.UpdateFuelScreen(Plot)
-    -- start the prompt for players filling thier rocket
+    -- start the prompts
     FuelRocketFunctions.StartFuelRocketListener(Plot)
+    FuelRocketFunctions.StartLaunchRocketListener(Plot)
+    -- select the right prompt
+    if Info.RocketFull(Plot) then
+        FuelRocketFunctions.ActivateLaunchPrompt(Plot)
+    else
+        FuelRocketFunctions.ActivateFuelPrompt(Plot)
+    end
 end
 
     

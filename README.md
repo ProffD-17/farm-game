@@ -5,7 +5,14 @@ Theme: Far away
 Idea: use juice to power spaceship
 Stepps:
 - make give juice part for testing
-- make smoke dissapear
+- make rebirth counter and saving in stats
+- make screen to display rebirths
+- make logic to make rebirths do somehting
+- Ideas:
+    - multiplier on everything
+    - seed bonus
+    - less plants required for juicer
+    - new plant unlocked - THIS ONE
 - rocket used is like a rebirth and gives 2x seeds or something
 
 In the unlikly event that I finish all that in under 19 hrs:
