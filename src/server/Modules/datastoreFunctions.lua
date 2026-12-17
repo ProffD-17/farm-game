@@ -296,6 +296,7 @@ local function GiveHiddenStats(Player, PlayerInfo)
     -- give stats
     DatastoreFunctions.GiveStagesUnlockedCounter(Player, PlayerInfo)
     DatastoreFunctions.GiveJuiceInRocketCounter(Player, PlayerInfo)
+    DatastoreFunctions.GiveRebirthCounter(Player, PlayerInfo)
 end
 
 
@@ -388,6 +389,41 @@ function DatastoreFunctions.GiveJuiceInRocketCounter(Player, PlayerInfo)
 end
 
 
+-- give player a counter in stats to keep track of rebirths
+function DatastoreFunctions.GiveRebirthCounter(Player, PlayerInfo)
+    -- make counter value in stats
+    local Stats = Player.Stats
+    local RebirthCounter = Instance.new("IntValue", Stats)
+    RebirthCounter.Name = "Rebirths"
+    -- fill with given data or get data or give default
+    if PlayerInfo and PlayerInfo["Rebirths"] then
+        RebirthCounter.Value = PlayerInfo.Rebirths
+    end
+    local success
+    success, PlayerInfo = pcall(function()
+        return playerDataStore:GetAsync(Player.UserId)
+    end)
+    if not success then
+        warn("Player " .. Player.Name .. "'s data could not be loaded")
+        -- give default of no rebirths
+        RebirthCounter.Value = 0
+        return
+    end
+    if not PlayerInfo then
+        -- give default of no rebirths
+        RebirthCounter.Value = 0
+        return
+    end
+    local Rebirths = PlayerInfo["Rebirths"]
+    if not Rebirths then
+        -- give default of no rebirths
+        RebirthCounter.Value = 0
+        return
+    end
+    RebirthCounter.Value = Rebirths
+end
+
+
 -- give a player leaderstats with all thier saved data
 function DatastoreFunctions.giveLeaderstats(player)
     -- make leaderstats
@@ -471,6 +507,15 @@ function DatastoreFunctions.savePlayerDataToDataStore(player)
     end
     local JuiceInRocket = JuiceInRocketCounter.Value
 
+    -- rebirths
+    local RebirthCounter = Stats:FindFirstChild("Rebirths")
+    -- give counter if player doesnt have one
+    if not RebirthCounter then
+        DatastoreFunctions.GiveRebirthCounter(player)
+        RebirthCounter = Stats.Rebirths
+    end
+    local Rebirths = RebirthCounter.Value
+
     -- make info into player info so it can be sent in one request
     local playerInfo = {
         -- leaderstats
@@ -480,7 +525,8 @@ function DatastoreFunctions.savePlayerDataToDataStore(player)
         Juice = juice,
         -- hidden stats
         UnlockedStage = UnlockedStage,
-        JuiceInRocket = JuiceInRocket
+        JuiceInRocket = JuiceInRocket,
+        Rebirths = Rebirths
     }
     -- update datastore
     local success, error = pcall(function()
