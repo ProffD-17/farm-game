@@ -2,6 +2,7 @@ local ServerScriptService = game:GetService("ServerScriptService")
 local Modules = ServerScriptService.Server.Modules
 local Info = require(Modules.Info)
 local DatastoreFunctions = require(Modules.datastoreFunctions)
+local Functions = require(Modules.Functions)
 
 -- functions to make the juicer work
 
@@ -152,12 +153,38 @@ local function startCollectJuiceListener(plot)
 end
 
 
+-- Start a give juice part for testing
+function JuicerFunctions.StartGiveJuicePart(Plot)
+    local GiveJuicePart = Info.GetGiveJuicePart(Plot)
+    if not GiveJuicePart then return end
+    print("starting touch listener")
+    local FunctionRunning = false
+    GiveJuicePart.Touched:Connect(function(Hit)
+        if FunctionRunning then return end
+        FunctionRunning = true
+        -- check for a player hit the part
+        local Player = Functions.CheckForAlivePlayer(Hit)
+        if not Player then
+            FunctionRunning = false
+            return
+        end
+        -- give player a juice
+        local JuiceCounter = Info.GetJuiceCounter(Player)
+        if not JuiceCounter then
+            FunctionRunning = false
+            return
+        end
+        JuiceCounter.Value += 1
+        FunctionRunning = false
+    end)
+end
 
 
-function JuicerFunctions.startJuicer(plot)
-    JuicerFunctions.startPlantInput(plot)
-	JuicerFunctions.resetJuicer(plot)
-    startCollectJuiceListener(plot)
+function JuicerFunctions.startJuicer(Plot)
+    JuicerFunctions.startPlantInput(Plot)
+	JuicerFunctions.resetJuicer(Plot)
+    startCollectJuiceListener(Plot)
+    JuicerFunctions.StartGiveJuicePart(Plot)
 end
 
 

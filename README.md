@@ -4,7 +4,6 @@
 Theme: Far away
 Idea: use juice to power spaceship
 Stepps:
-- make give juice part for testing
 - make rebirth counter and saving in stats
 - make screen to display rebirths
 - make logic to make rebirths do somehting

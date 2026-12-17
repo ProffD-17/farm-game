@@ -108,6 +108,7 @@ function FuelRocketFunctions.RocketLaunchAnimation(Plot)
     local HeightOffset = Vector3.new(0, ROCKET_LAUNCH_HEIGHT, 0)
     local EndPosition = RocketPosition + HeightOffset
     FuelRocketFunctions.SpawnSmoke(Plot)
+    FuelRocketFunctions.DisableAllRocketPrompts(Plot)
     while Rocket:GetPivot().Position.Y < EndPosition.Position.Y do
         local Position = Rocket:GetPivot() + Vector3.new(0, 1, 0)
         Rocket:PivotTo(Position)
@@ -145,6 +146,17 @@ function FuelRocketFunctions.SpawnSmoke(Plot)
         -- delete smoke part
         SmokePart:Destroy()
     end)
+end
+
+
+-- dissable all prompts on the rocket
+function FuelRocketFunctions.DisableAllRocketPrompts(Plot)
+    -- dissable launch prompt
+    local LaunchRocketPrompt = Info.GetLaunchRocketPrompt(Plot)
+    LaunchRocketPrompt.Enabled = false
+    -- dissable launch prompt
+    local FuelRocketPrompt = Info.GetFuelRocketPrompt(Plot)
+    FuelRocketPrompt.Enabled = false
 end
 
 

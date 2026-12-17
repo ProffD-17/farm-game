@@ -218,6 +218,13 @@ function Info.GetLaunchRocketPrompt(Plot)
 end
 
 
+-- get the part that gives seeds when touched
+function Info.GetGiveJuicePart(Plot)
+    local Farm = Plot.farm
+    return Farm:FindFirstChild("giveJuicePart")
+end
+
+
 -- ROCKET JUICE 
 
 Info.ROCKET_FULL_JUICE = 5

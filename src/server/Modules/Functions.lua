@@ -1,3 +1,4 @@
+local Players = game:GetService("Players")
 -- TODO: this file needs a better name ---------------------------------------------------------
 local Functions = {}
 
@@ -82,6 +83,19 @@ function Functions.resetProgress(player)
 	DatastoreFunctions.updateCheckpoint(player, 0)
 	print("players checkpoint: ", player.leaderstats.Checkpoint.Value)
 end
+
+
+-- check if Hit belongs to an alive player and if so return the player
+function Functions.CheckForAlivePlayer(Hit)
+	local Character = Hit.Parent
+	local Player = Players:GetPlayerFromCharacter(Character)
+	if not Player then return end
+	local Humanoid = Character:FindFirstChild("Humanoid")
+	if not Humanoid then return end
+	if not (Humanoid.Health > 0) then return end
+	return Player
+end
+
 
 
 return Functions
