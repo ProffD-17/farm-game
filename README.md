@@ -4,8 +4,8 @@
 Theme: Far away
 Idea: use juice to power spaceship
 Stepps:
-- make rebirth counter and saving in stats
-- make screen to display rebirths
+- make screen to display plant
+- add to screen to display rebirths
 - make logic to make rebirths do somehting
 - Ideas:
     - multiplier on everything
@@ -19,6 +19,7 @@ In the unlikly event that I finish all that in under 19 hrs:
 - let user choose their upgrade by adding rebirth point
 - let the player drive the spaceship
 - seperate info file into different files and generaly organsise code
+- make juicer and plantpot part of farm for simplicity
 
 
 

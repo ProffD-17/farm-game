@@ -114,6 +114,25 @@ function Info.GetJuiceCounter(Player)
 end
 
 
+-- return players counter that keeps track of rebirths
+function Info.GetRebirthCounter(Player)
+    local Stats = Player.Stats
+    local RebirthCounter = Stats:FindFirstChild("Rebirths")
+    if not RebirthCounter then
+        DatastoreFunctions.GiveRebirthCounter(Player)
+        RebirthCounter = Stats:FindFirstChild("Rebirths")
+    end
+    return RebirthCounter
+end
+
+
+-- get players amount of rebirths
+function Info.GetRebirths(Player)
+    local RebirthCounter = Info.GetRebirthCounter(Player)
+    return RebirthCounter.value
+end
+
+
 -- SERVER STORAGE
 -- return how many stages there are in server storage
 function Info.StagesAvailable()
