@@ -54,20 +54,32 @@ local function setPlantStage(plant, plantpot, stage, plotPlantFolder)
 end
 
 
+-- switch between plant and harvest prompt without adding a new event listener
+function FarmingFunctions.ActivatePlantPrompt(Plot)
+    -- enable plant prompt
+    local plantPrompt = Info.getPlantSeedPrompt(Plot)
+    plantPrompt.Enabled = true
+    -- disable harvest prompt
+    local harvestPrompt = Info.getHarvestPrompt(Plot)
+    harvestPrompt.Enabled = false
+end
 
 
-
+function FarmingFunctions.ActivateHarvestPrompt(Plot)
+    -- disable plant prompt
+    local plantPrompt = Info.getPlantSeedPrompt(Plot)
+    plantPrompt.Enabled = false
+    -- enable harvest prompt
+    local harvestPrompt = Info.getHarvestPrompt(Plot)
+    harvestPrompt.Enabled = true
+end
 
 
 -- start the plant prompt listener on a plot
-function FarmingFunctions.startPlantPrompt(plot)
-    -- get plant prompt
-    local plantPrompt = Info.getPlantSeedPrompt(plot)
-    plantPrompt.Enabled = true
-    -- disable harvest prompt
-    local harvestPrompt = Info.getHarvestPrompt(plot)
-    harvestPrompt.Enabled = false
+function FarmingFunctions.startPlantPrompt(Plot)
+    FarmingFunctions.ActivatePlantPrompt(Plot)
     -- connnect a listener to the prompt
+    local plantPrompt = Info.getPlantSeedPrompt(Plot)
     plantPrompt.Triggered:Connect(function(player)
         -- check players has at least one seed
         local leaderstats = player:FindFirstChild("leaderstats")
@@ -87,21 +99,18 @@ function FarmingFunctions.startPlantPrompt(plot)
         plantPrompt.Enabled = false
         -- grow plant
         local plant = Info.GetPlayersPlant(player)
-        FarmingFunctions.growPlant(plot, plant)
+        FarmingFunctions.growPlant(Plot, plant)
         -- let player harves once grow has finished
-        harvestPrompt.Enabled = true
+        FarmingFunctions.ActivateHarvestPrompt(Plot)
     end)
 end
 
 
 -- start the harvest prompt listener on a plot
-function FarmingFunctions.startHarvestPrompt(plot)
-    -- get harvest prompt
-    local harvestPrompt = Info.getHarvestPrompt(plot)
-    -- dissable plant prompt
-    local plantPrompt = Info.getPlantSeedPrompt(plot)
-    plantPrompt.Enabled = false
+function FarmingFunctions.startHarvestPrompt(Plot)
+    FarmingFunctions.ActivateHarvestPrompt(Plot)
     -- connect event listener
+    local harvestPrompt = Info.getHarvestPrompt(Plot)
     harvestPrompt.Triggered:Connect(function (player)
         -- give player a plant
         local leaderstats = player:FindFirstChild("leaderstats")
@@ -113,11 +122,11 @@ function FarmingFunctions.startHarvestPrompt(plot)
         end
         plantCount.Value += 1
         -- reset the plant
-        local plotPlantFolder = plot:FindFirstChild("Plant")
-        print("hopefully this says the plant name: ", plotPlantFolder:GetAttribute("plant"))
-        if not plotPlantFolder then return end
-        clearPlant(plotPlantFolder)
-        FarmingFunctions.startPlantPrompt(plot)
+        local PlotPlantFolder = Plot:FindFirstChild("Plant")
+        print("hopefully this says the plant name: ", PlotPlantFolder:GetAttribute("plant"))
+        if not PlotPlantFolder then return end
+        clearPlant(PlotPlantFolder)
+        FarmingFunctions.ActivatePlantPrompt(Plot)
     end)
 end
 
@@ -150,7 +159,7 @@ function FarmingFunctions.growPlant(plot, plantName)
         setPlantStage(plant, plantpot, i, plotPlantFolder)
         task.wait(STAGE_CHANGE_DELAY)
     end
-    FarmingFunctions.startHarvestPrompt(plot)
+    FarmingFunctions.ActivateHarvestPrompt(plot)
 end
 
 

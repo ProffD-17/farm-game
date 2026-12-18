@@ -4,15 +4,8 @@
 Theme: Far away
 Idea: use juice to power spaceship
 Stepps:
-- make screen to display plant
 - add to screen to display rebirths
-- make logic to make rebirths do somehting
-- Ideas:
-    - multiplier on everything
-    - seed bonus
-    - less plants required for juicer
-    - new plant unlocked - THIS ONE
-- rocket used is like a rebirth and gives 2x seeds or something
+- make logic to make rebirths do plant multipliers
 
 In the unlikly event that I finish all that in under 19 hrs:
 - make upgrade board look farm themed

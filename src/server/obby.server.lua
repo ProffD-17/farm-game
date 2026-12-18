@@ -63,6 +63,8 @@ local function StartPlot(Player)
 	SeedFunctions.startSeed(Plot)
 	-- start planting/harvesting logic
 	FarmingFunctions.startPlantPrompt(Plot)
+	FarmingFunctions.startHarvestPrompt(Plot)
+	FarmingFunctions.ActivatePlantPrompt(Plot)
 
 	-- start juicer
 	JuicerFunctions.startJuicer(Plot)
