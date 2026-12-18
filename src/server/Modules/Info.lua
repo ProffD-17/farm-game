@@ -133,6 +133,21 @@ function Info.GetRebirths(Player)
 end
 
 
+-- the rebirth to plant progression
+Info.RebirthsToPlant = {
+    "Sunflower",
+    "Strawberry"
+}
+
+function Info.GetPlayersPlant(Player)
+    local Rebirths = Info.GetRebirths(Player)
+    local NumberOfPlants = #Info.RebirthsToPlant
+    local PlantIndex = Rebirths % NumberOfPlants
+    if PlantIndex == 0 then PlantIndex = 2 end -- lowkey forgot tables are 1 indexed
+    return Info.RebirthsToPlant[PlantIndex]
+end
+
+
 -- SERVER STORAGE
 -- return how many stages there are in server storage
 function Info.StagesAvailable()

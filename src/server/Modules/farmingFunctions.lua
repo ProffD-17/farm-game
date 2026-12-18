@@ -86,7 +86,7 @@ function FarmingFunctions.startPlantPrompt(plot)
         -- disable plant prompt while growing
         plantPrompt.Enabled = false
         -- grow plant
-        local plant = "Sunflower" -- MAKE THIS CHOOSABLE BY THE PLAYER LATER
+        local plant = Info.GetPlayersPlant(player)
         FarmingFunctions.growPlant(plot, plant)
         -- let player harves once grow has finished
         harvestPrompt.Enabled = true

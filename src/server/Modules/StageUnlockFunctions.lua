@@ -71,7 +71,6 @@ local function UnlockStage(Player, Plot)
     -- unlock stage
     local PlayersStageUnlocked = Info.GetPlayersUnlockedStage(Plot)
     local Stage = PlayersStageUnlocked + 1
-    print("Unlocking stage " .. Stage)
     StageFunctions.loadStage(Plot, Stage)
     SeedFunctions.removeAllSeeds(Plot)
     SeedFunctions.spawnSeed(Plot)

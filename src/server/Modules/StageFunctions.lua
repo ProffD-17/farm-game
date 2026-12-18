@@ -174,8 +174,6 @@ end
 local lastStagePosition
 
 function StageFunctions.loadStage(plot, stageNumber)
-    print("You just asked to load stage number " .. stageNumber)
-
     -- check stage is valid
     if stageNumber > Info.StagesAvailable() then return end
 
