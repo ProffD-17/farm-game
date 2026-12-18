@@ -134,16 +134,18 @@ end
 
 
 -- the rebirth to plant progression
+-- making this static so progression isnt altered palyer to player or when the server restarts
 Info.RebirthsToPlant = {
     "Sunflower",
-    "Strawberry"
+    "Strawberry",
+    "Carrot"
 }
 
 function Info.GetPlayersPlant(Player)
     local Rebirths = Info.GetRebirths(Player)
     local NumberOfPlants = #Info.RebirthsToPlant
     local PlantIndex = Rebirths % NumberOfPlants
-    if PlantIndex == 0 then PlantIndex = 2 end -- lowkey forgot tables are 1 indexed
+    if PlantIndex == 0 then PlantIndex = NumberOfPlants end -- lowkey forgot tables are 1 indexed
     return Info.RebirthsToPlant[PlantIndex]
 end
 

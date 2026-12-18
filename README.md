@@ -4,8 +4,9 @@
 Theme: Far away
 Idea: use juice to power spaceship
 Stepps:
-- add to screen to display rebirths
 - make logic to make rebirths do plant multipliers
+- add more plant models
+- make fuel rocket take all available juice from player
 
 In the unlikly event that I finish all that in under 19 hrs:
 - make upgrade board look farm themed
