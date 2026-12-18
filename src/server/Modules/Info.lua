@@ -244,6 +244,13 @@ function Info.GetGiveJuicePart(Plot)
 end
 
 
+-- get rebirth screen label
+function Info.GetRebirthScreenLabel(Plot)
+    local RebirthScreen = Plot.farm.RebirthInfoScreenModel.RebirthInfoScreen
+    return RebirthScreen.SurfaceGui.TextLabel
+end
+
+
 -- ROCKET JUICE 
 
 Info.ROCKET_FULL_JUICE = 5

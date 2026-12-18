@@ -92,7 +92,6 @@ function FuelRocketFunctions.StartLaunchRocketListener(Plot)
     -- start the event listener
     local LaunchRocketPrompt = Info.GetLaunchRocketPrompt(Plot)
     LaunchRocketPrompt.Triggered:Connect(function(Player)
-        print("launched prompt triggered")
         FuelRocketFunctions.LaunchRocket(Plot)
     end)
 end
@@ -111,16 +110,13 @@ function FuelRocketFunctions.RocketLaunchAnimation(Plot)
     while Rocket:GetPivot().Position.Y < EndPosition.Position.Y do
         local Position = Rocket:GetPivot() + Vector3.new(0, 1, 0)
         Rocket:PivotTo(Position)
-        print("moved rocket")
         task.wait(0.1)
     end
-    print("rocket launch animation finished")
 end
 
 
 -- execute all the functions to launch the rocket
 function FuelRocketFunctions.LaunchRocket(Plot)
-    print("launching rocket")
     -- reset rocket
     FuelRocketFunctions.DisableAllRocketPrompts(Plot)
     FuelRocketFunctions.ResetJuiceInRocket(Plot)
@@ -128,8 +124,8 @@ function FuelRocketFunctions.LaunchRocket(Plot)
     FuelRocketFunctions.RocketLaunchAnimation(Plot)
     -- give rebirth
     local Player = Info.PlayerFromPlot(Plot)
-    print(Player)
     RebirthFunctions.GiveRebirth(Player)
+    RebirthFunctions.UpdateRebirthScreen(Plot)
 end
 
 

@@ -17,4 +17,14 @@ function RebirthFunctions.GiveRebirth(Player)
 end
 
 
+-- update rebirth screen with amount of rebirths
+function RebirthFunctions.UpdateRebirthScreen(Plot)
+    -- get players rebirths
+    local Player = Info.PlayerFromPlot(Plot)
+    local Rebirths = Info.GetRebirths(Player)
+    -- get and update screen
+    local RebirthScreenLabel = Info .GetRebirthScreenLabel(Plot)
+    RebirthScreenLabel.Text = "Rebirths: " .. Rebirths
+end
+
 return RebirthFunctions
