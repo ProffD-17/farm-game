@@ -111,16 +111,16 @@ function FarmingFunctions.startHarvestPrompt(Plot)
     FarmingFunctions.ActivateHarvestPrompt(Plot)
     -- connect event listener
     local harvestPrompt = Info.getHarvestPrompt(Plot)
-    harvestPrompt.Triggered:Connect(function (player)
+    harvestPrompt.Triggered:Connect(function (Player)
         -- give player a plant
-        local leaderstats = player:FindFirstChild("leaderstats")
+        local leaderstats = Player:FindFirstChild("leaderstats")
         local plantCount = leaderstats:FindFirstChild("Plants")
         if not plantCount then
             -- give plant counter
-            DatastoreFunctions.givePlantCount(player)
+            DatastoreFunctions.givePlantCount(Player)
             plantCount = leaderstats:FindFirstChild("Plants")
         end
-        plantCount.Value += 1
+        plantCount.Value += math.round(1 * Info.GetPlantMultiplier(Player))
         -- reset the plant
         local PlotPlantFolder = Plot:FindFirstChild("Plant")
         print("hopefully this says the plant name: ", PlotPlantFolder:GetAttribute("plant"))
@@ -222,6 +222,14 @@ function FarmingFunctions.startGivePlantsPart(plot)
         playerPlantCount.Value += 10
         functionActive = false
     end)
+end
+
+
+-- update the plant multiplier
+function FarmingFunctions.UpdatePlantMultiplier(Player)
+    local PlantMultiplierCounter = Info.GetPlantMultiplierCounter(Player)
+    local Rebirths = Info.GetRebirths(Player)
+    PlantMultiplierCounter.Value = Info.CalcPlantMultiplier(Rebirths)
 end
 
 

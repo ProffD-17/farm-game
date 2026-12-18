@@ -137,9 +137,11 @@ end
 Info.RebirthsToPlant = {
     "Sunflower",
     "Strawberry",
-    "Carrot"
+    "Carrot",
+    "Cabbage"
 }
 
+-- get what plant player is on based or rebirths
 function Info.GetPlayersPlant(Player)
     local Rebirths = Info.GetRebirths(Player)
     local NumberOfPlants = #Info.RebirthsToPlant
@@ -147,6 +149,26 @@ function Info.GetPlayersPlant(Player)
     if PlantIndex == 0 then PlantIndex = NumberOfPlants end -- lowkey forgot tables are 1 indexed
     return Info.RebirthsToPlant[PlantIndex]
 end
+
+
+-- get players plant multiplier
+function Info.GetPlantMultiplier(Player)
+    local Stats = Player.Stats
+    local PlantMultiplierCounter = Stats.PlantMultiplier
+    return PlantMultiplierCounter.Value or 1
+end
+
+
+-- get players plant multiplier counter
+function Info.GetPlantMultiplierCounter(Player)
+    local Stats = Player.Stats
+    local PlantMultiplierCounter = Stats.PlantMultiplier
+    return PlantMultiplierCounter
+end
+
+
+
+
 
 
 -- SERVER STORAGE
@@ -157,6 +179,12 @@ function Info.StagesAvailable()
     local StageCount = #Stages
     return StageCount
 end
+
+
+
+
+
+
 
 
 -- GETING PARTS OF PLOT
@@ -312,6 +340,14 @@ function Info.calculateJuiceHeightMultiplier(plot)
     end
     return juicerHeightMultiplier
 end
+
+
+-- REBIRTHS
+-- calculate plant multipleir based on rebirths
+function Info.CalcPlantMultiplier(Rebirths)
+    return 1.2 ^ Rebirths
+end
+
 
 
 return Info

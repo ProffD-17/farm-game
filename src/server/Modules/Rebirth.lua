@@ -4,6 +4,7 @@
 local ServerScriptService = game:GetService("ServerScriptService")
 local Modules = ServerScriptService.Server.Modules
 local Info = require(Modules.Info)
+local FarmingFunctions = require(Modules.farmingFunctions)
 
 
 RebirthFunctions = {}
@@ -13,6 +14,7 @@ RebirthFunctions = {}
 function RebirthFunctions.GiveRebirth(Player)
     local RebirthCounter = Info.GetRebirthCounter(Player)
     RebirthCounter.Value += 1
+    FarmingFunctions.UpdatePlantMultiplier(Player)
 end
 
 

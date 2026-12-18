@@ -4,7 +4,6 @@ local DatastoreFunctions = {}
 local DataStoreService = game:GetService("DataStoreService")
 local ServerScriptService = game:GetService("ServerScriptService")
 local Modules = ServerScriptService.Server.Modules
-local RebirthFunctions = require(Modules.Rebirth)
 local Info = require(Modules.Info)
 
 -- datastore to store all of players info
@@ -434,10 +433,9 @@ function DatastoreFunctions.GivePlantMultiplierCounter(Player)
     local Rebirths = Info.GetRebirths(Player)
     -- make multiplier counter
     local Stats = Player.Stats
-    local PlantMultiplierCounter = Instance.new("IntValue", Stats)
+    local PlantMultiplierCounter = Instance.new("NumberValue", Stats)
     PlantMultiplierCounter.Name = "PlantMultiplier"
-    PlantMultiplierCounter.Value = math.round(1.2 ^ Rebirths)
-    print(math.round(1.2 ^ Rebirths))
+    PlantMultiplierCounter.Value = Info.CalcPlantMultiplier(Rebirths)
 end
 
 
