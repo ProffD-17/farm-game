@@ -1,7 +1,6 @@
 local Players = game:GetService("Players")
 local ServerStorage = game:GetService("ServerStorage")
 
-local DatastoreFunctions = require(game.ServerScriptService.Server.Modules.datastoreFunctions)
 
 -- functions that return info instead of doing something
 local Info = {}
@@ -74,8 +73,8 @@ function Info.GetPlayersUnlockedStage(Plot)
     local Player = Players:GetPlayerByUserId(UserId)
     local Stats = Player:FindFirstChild("Stats")
     if not Stats then
-        DatastoreFunctions.GiveStagesUnlockedCounter(Player)
-        Stats = Player:FindFirstChild("Stats")
+        warn("No stats folder for " .. Player.Name)
+        return
     end
     local UnlockedStageCounter = Stats:FindFirstChild("UnlockedStage")
     return UnlockedStageCounter and UnlockedStageCounter.Value or 1
@@ -90,8 +89,8 @@ function Info.GetPlayersUnlockedStageCounter(Plot)
     local Player = Players:GetPlayerByUserId(UserId)
     local Stats = Player:FindFirstChild("Stats")
     if not Stats then
-        DatastoreFunctions.GiveStagesUnlockedCounter(Player)
-        Stats = Player:FindFirstChild("Stats")
+        warn("No stats folder for " .. Player.Name)
+        return
     end
     local UnlockedStageCounter = Stats:FindFirstChild("UnlockedStage")
     return UnlockedStageCounter
@@ -119,8 +118,8 @@ function Info.GetRebirthCounter(Player)
     local Stats = Player.Stats
     local RebirthCounter = Stats:FindFirstChild("Rebirths")
     if not RebirthCounter then
-        DatastoreFunctions.GiveRebirthCounter(Player)
-        RebirthCounter = Stats:FindFirstChild("Rebirths")
+        warn("No stats folder for " .. Player.Name)
+        return
     end
     return RebirthCounter
 end

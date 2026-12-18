@@ -2,6 +2,10 @@ local DatastoreFunctions = {}
 
 -- services
 local DataStoreService = game:GetService("DataStoreService")
+local ServerScriptService = game:GetService("ServerScriptService")
+local Modules = ServerScriptService.Server.Modules
+local RebirthFunctions = require(Modules.Rebirth)
+local Info = require(Modules.Info)
 
 -- datastore to store all of players info
 local playerDataStore = DataStoreService:GetDataStore("PlayerDataStore")
@@ -297,6 +301,7 @@ local function GiveHiddenStats(Player, PlayerInfo)
     DatastoreFunctions.GiveStagesUnlockedCounter(Player, PlayerInfo)
     DatastoreFunctions.GiveJuiceInRocketCounter(Player, PlayerInfo)
     DatastoreFunctions.GiveRebirthCounter(Player, PlayerInfo)
+    DatastoreFunctions.GivePlantMultiplierCounter(Player)
 end
 
 
@@ -424,6 +429,18 @@ function DatastoreFunctions.GiveRebirthCounter(Player, PlayerInfo)
 end
 
 
+-- give counter that keeps track of plant multiplier
+function DatastoreFunctions.GivePlantMultiplierCounter(Player)
+    local Rebirths = Info.GetRebirths(Player)
+    -- make multiplier counter
+    local Stats = Player.Stats
+    local PlantMultiplierCounter = Instance.new("IntValue", Stats)
+    PlantMultiplierCounter.Name = "PlantMultiplier"
+    PlantMultiplierCounter.Value = math.round(1.2 ^ Rebirths)
+    print(math.round(1.2 ^ Rebirths))
+end
+
+
 -- give a player leaderstats with all thier saved data
 function DatastoreFunctions.giveLeaderstats(player)
     -- make leaderstats
@@ -447,6 +464,7 @@ function DatastoreFunctions.giveLeaderstats(player)
 end
 
 
+-- SAVING DATA
 -- save all of a players data to the datastore with one request
 function DatastoreFunctions.savePlayerDataToDataStore(player)
     local leaderstats = player:WaitForChild("leaderstats")

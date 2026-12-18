@@ -5,6 +5,9 @@ Theme: Far away
 Idea: use juice to power spaceship
 Stepps:
 - make logic to make rebirths do plant multipliers
+    - make function to give player multiplier counter in stats
+    - make function to fill multiplier counter
+    - make multiplier multiply plant harvest
 - add more plant models
 - make fuel rocket take all available juice from player
 
