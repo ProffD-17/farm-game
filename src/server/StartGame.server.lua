@@ -11,7 +11,7 @@ local JuicerFunctions = require(Modules.JuicerFunctions)
 local StageUnlockFunctions = require(Modules.StageUnlockFunctions)
 local SeedFunctions = require(Modules.SeedFunctions)
 local DatastoreFunctions = require(Modules.datastoreFunctions)
-local FuelRocketFunctions = require(Modules.RocketFuel)
+local RocketFunctions = require(Modules.Rocket)
 local RebirthFunctions = require(Modules.Rebirth)
 
 
@@ -77,7 +77,7 @@ local function StartPlot(Player)
 	StageUnlockFunctions.StartStageUnlockListener(Plot)
 
 	-- Fuel rocket logic
-	FuelRocketFunctions.StartRocketLogic(Plot)
+	RocketFunctions.StartRocketLogic(Plot)
 
 	-- rebirth screen
 	RebirthFunctions.UpdateRebirthScreen(Plot)

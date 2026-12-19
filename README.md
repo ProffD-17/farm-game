@@ -4,12 +4,8 @@
 Theme: Far away
 Idea: use juice to power spaceship
 Stepps:
-- make logic to make rebirths do plant multipliers
-    - make function to give player multiplier counter in stats
-    - make function to fill multiplier counter
-    - make multiplier multiply plant harvest
-- add more plant models
-- make fuel rocket take all available juice from player
+- make respawn rocket prompt on fuel screen
+- made rocket fade out in sky and delete
 
 In the unlikly event that I finish all that in under 19 hrs:
 - make upgrade board look farm themed
@@ -17,7 +13,8 @@ In the unlikly event that I finish all that in under 19 hrs:
 - let the player drive the spaceship
 - seperate info file into different files and generaly organsise code
 - make juicer and plantpot part of farm for simplicity
-
+- add more plant models
+- make fuel rocket take all available juice from player
 
 
 ## Description

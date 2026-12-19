@@ -102,16 +102,40 @@ local ROCKET_LAUNCH_HEIGHT = 100
 
 -- execute the launch rocket animation
 function FuelRocketFunctions.RocketLaunchAnimation(Plot)
+    -- spawn smoke on takeoff
+    FuelRocketFunctions.SpawnSmoke(Plot)
+    -- calculate movment
     local Rocket = Info.GetRocket(Plot)
     local RocketPosition = Rocket:GetPivot()
     local HeightOffset = Vector3.new(0, ROCKET_LAUNCH_HEIGHT, 0)
     local EndPosition = RocketPosition + HeightOffset
-    FuelRocketFunctions.SpawnSmoke(Plot)
     while Rocket:GetPivot().Position.Y < EndPosition.Position.Y do
+        -- move rocket
         local Position = Rocket:GetPivot() + Vector3.new(0, 1, 0)
         Rocket:PivotTo(Position)
         task.wait(0.1)
+        -- make it fade out at the end
+        local FADE_DISTANCE = 20
+        if Rocket:GetPivot().Position.Y > EndPosition.Position.Y - FADE_DISTANCE then
+            local RocketParts = Rocket:GetDescendants()
+            for _, RocketPart in RocketParts do
+                if RocketPart:IsA("BasePart") then
+                    RocketPart.Transparency += 1/FADE_DISTANCE
+                end
+            end
+        end
     end
+end
+
+
+-- destroy the rocket
+function FuelRocketFunctions.DeleteRocket(Plot)
+    local Rocket = Info.GetRocket(Plot)
+    if not Rocket then
+        warn("No rocket to destroy")
+        return
+    end
+    Rocket:Destroy()
 end
 
 
@@ -122,6 +146,8 @@ function FuelRocketFunctions.LaunchRocket(Plot)
     FuelRocketFunctions.ResetJuiceInRocket(Plot)
     -- launch anaimation
     FuelRocketFunctions.RocketLaunchAnimation(Plot)
+    -- delete the rocket
+    FuelRocketFunctions.DeleteRocket(Plot)
     -- give rebirth
     local Player = Info.PlayerFromPlot(Plot)
     RebirthFunctions.GiveRebirth(Player)
