@@ -228,8 +228,9 @@ end
 -- start an event listener on the respawn prompt
 function RocketFunctions.StartRespawnRocketListener(Plot)
     local RespawnRocketPrompt = Info.GetRespawnRocketPromtp(Plot)
-    RespawnRocketPrompt.Triggered:Connect(function(Player)
+    RespawnRocketPrompt.Triggered:Connect(function()
         RocketFunctions.SpawnRocket(Plot)
+        RocketFunctions.DeactivateRespawnRocketPrompt(Plot)
     end)
 end
 
@@ -250,6 +251,7 @@ end
 function RocketFunctions.SpawnRocket(Plot)
     print("revaling rocket")
     local HiddenRocket = Info.GetHiddenRocket(Plot)
+    if not HiddenRocket then warn("No hidden rocket") end
     -- make rocket visible and touchable
     Functions.SetCanCollideForModel(HiddenRocket, true)
     Functions.SetModelTransparency(HiddenRocket, 0)
