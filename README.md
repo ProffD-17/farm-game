@@ -4,8 +4,6 @@
 Theme: Far away
 Idea: use juice to power spaceship
 Stepps:
-- make respawn rocket prompt on fuel screen
-- made rocket fade out in sky and delete
 
 In the unlikly event that I finish all that in under 19 hrs:
 - make upgrade board look farm themed

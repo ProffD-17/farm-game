@@ -32,8 +32,8 @@ local function SetStageUnlockPrice(Plot)
     -- get players last unlocked stage
     local PlayersStageUnlocked = Info.GetPlayersUnlockedStage(Plot)
     -- get prompt
-    local UpgradeBoard = Plot.farm.UpgradeBoard
-    local UnlockStagePrompt = UpgradeBoard.UnlockStagePart.UnlockStagePrompt
+    local UpgradeHut = Plot.farm.UpgradeHut
+    local UnlockStagePrompt = UpgradeHut.UpgradeParts.UnlockStagePart.UnlockStagePrompt
     -- set to maxed if no more stages
     if Info.StageUnlockMaxed(Plot) then
         UnlockStagePrompt.ObjectText = "Maxed"
@@ -95,8 +95,8 @@ function StageUnlockFunctions.StartStageUnlockListener(Plot)
         return
     end
     SetStageUnlockPrice(Plot)
-    local UpgradeBoard = Plot.farm.UpgradeBoard
-    local UnlockStagePrompt = UpgradeBoard.UnlockStagePart.UnlockStagePrompt
+    local UpgradeHut = Plot.farm.UpgradeHut
+    local UnlockStagePrompt = UpgradeHut.UpgradeParts.UnlockStagePart.UnlockStagePrompt
     UnlockStagePrompt.Triggered:Connect(function(Player)
         UnlockStage(Player, Plot)
     end)
