@@ -5,6 +5,7 @@ Theme: Far away
 Idea: use juice to power spaceship
 Stepps:
 
+
 In the unlikly event that I finish all that in under 19 hrs:
 - let user choose their upgrade by adding rebirth point
 - seperate info file into different files and generaly organsise code

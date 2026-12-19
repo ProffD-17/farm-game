@@ -168,10 +168,6 @@ function StageFunctions.startCheckpointListener(plotFolder, stageNumber)
 end
 
 
-
--- store position of last spawned stage
-local lastStagePosition
-
 function StageFunctions.loadStage(plot, stageNumber)
     -- check stage is valid
     if stageNumber > Info.StagesAvailable() then return end
@@ -199,11 +195,17 @@ function StageFunctions.loadStage(plot, stageNumber)
         cloneStageModel:PivotTo(stagePostion)
     else
         local stageOffset = Vector3.new(-80, 0, 0)
+        local lastStagePosition = plot.LastStagePosition.Value
         stagePostion = lastStagePosition + stageOffset
         cloneStageModel:PivotTo(stagePostion)
     end
     -- store last stage position so next stage knows where to offset from
-    lastStagePosition = stagePostion
+    if not plot:FindFirstChild("LastStagePosition") then
+        -- make last stage position value in plot
+        local LastStagePosition = Instance.new("CFrameValue", plot)
+        LastStagePosition.Name = "LastStagePosition"
+    end
+    plot.LastStagePosition.Value = stagePostion
 
     -- start stage parts
     StageFunctions.startLasers(plot, stageNumber)

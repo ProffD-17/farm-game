@@ -1,5 +1,4 @@
 local ServerScriptService = game:GetService("ServerScriptService")
-local SeedFunctions = require(script.Parent.SeedFunctions)
 local Modules = ServerScriptService.Server.Modules
 local Functions = require(Modules.Functions)
 local Info = require(Modules.Info)
@@ -10,11 +9,6 @@ local StageFunctions = require(Modules.StageFunctions)
 local StageUnlockFunctions = {}
 
 
-
-
-
-
-
 -- dict of the price to unlock each stage
 local StagePrices = {
     Stage2 = {Seeds = 1},
@@ -22,9 +16,6 @@ local StagePrices = {
     Stage4 = {Plants = 3},
     Stage5 = {Juice = 1}
 }
-
-
-
 
 
 -- set the object text of the upgrade stage prompt to the price of the next stage unlock
