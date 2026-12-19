@@ -14,6 +14,8 @@ local DatastoreFunctions = require(Modules.datastoreFunctions)
 local RocketFunctions = require(Modules.Rocket)
 local RebirthFunctions = require(Modules.Rebirth)
 
+local Info = require(Modules.Info)
+
 
 -- start the touch listener on the teleport part(part at the bottom that teleports you back to the start when you fall
 local function activateTeleportPart()
@@ -81,6 +83,10 @@ local function StartPlot(Player)
 
 	-- rebirth screen
 	RebirthFunctions.UpdateRebirthScreen(Plot)
+
+	-- testing
+	local Juicer = Info.juicerFromPlot(Plot)
+	Functions.SetModelTransparency(Juicer, 1)
 end
 
 

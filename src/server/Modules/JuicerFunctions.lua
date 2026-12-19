@@ -157,7 +157,6 @@ end
 function JuicerFunctions.StartGiveJuicePart(Plot)
     local GiveJuicePart = Info.GetGiveJuicePart(Plot)
     if not GiveJuicePart then return end
-    print("starting touch listener")
     local FunctionRunning = false
     GiveJuicePart.Touched:Connect(function(Hit)
         if FunctionRunning then return end

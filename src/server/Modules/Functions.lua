@@ -97,5 +97,27 @@ function Functions.CheckForAlivePlayer(Hit)
 end
 
 
+-- change a models baseparts transparency
+function Functions.SetModelTransparency(Model, Transparency)
+	local ModelParts = Model:GetDescendants()
+	for _, ModelPart in ModelParts do
+		if ModelPart:IsA("BasePart") then
+			ModelPart.Transparency = Transparency
+		end
+	end
+end
+
+
+-- set the CanColide status of a model
+function Functions.SetCanCollideForModel(Model, CanCollide)
+	local ModelParts = Model:GetDescendants()
+	for _, ModelPart in ModelParts do
+		if ModelPart:IsA("BasePart") then
+			ModelPart.CanCollide = CanCollide
+		end
+	end
+end
+
+
 
 return Functions

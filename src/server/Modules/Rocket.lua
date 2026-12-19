@@ -3,6 +3,7 @@ local ServerScriptService = game:GetService("ServerScriptService")
 local Modules = ServerScriptService.Server.Modules
 local Info = require(Modules.Info)
 local RebirthFunctions = require(Modules.Rebirth)
+local Functions = require(Modules.Functions)
 
 local RocketFunctions = {}
 
@@ -53,11 +54,13 @@ end
 
 -- start prompt listener
 function RocketFunctions.StartFuelRocketListener(Plot)
+    print("starting fuel listener")
     -- activate prompt
     RocketFunctions.ActivateFuelPrompt(Plot)
     -- add event listener
     local FuelRocketPrompt = Info.GetFuelRocketPrompt(Plot)
     FuelRocketPrompt.Triggered:Connect(function(Player)
+        print("fuel prompt triggered")
         RocketFunctions.GiveRocketJuice(Plot, Player)
     end)
 end
@@ -88,11 +91,13 @@ end
 
 -- activate the rocket launch listener
 function RocketFunctions.StartLaunchRocketListener(Plot)
+    print("Starting launch listener")
     -- activate the prompt
     RocketFunctions.ActivateLaunchPrompt(Plot)
     -- start the event listener
     local LaunchRocketPrompt = Info.GetLaunchRocketPrompt(Plot)
     LaunchRocketPrompt.Triggered:Connect(function(Player)
+        print("launch listener triggered")
         RocketFunctions.LaunchRocket(Plot)
     end)
 end
@@ -103,6 +108,7 @@ local ROCKET_LAUNCH_HEIGHT = 100
 
 -- execute the launch rocket animation
 function RocketFunctions.RocketLaunchAnimation(Plot)
+    print("launch animation")
     -- spawn smoke on takeoff
     RocketFunctions.SpawnSmoke(Plot)
     -- calculate movment
@@ -117,13 +123,10 @@ function RocketFunctions.RocketLaunchAnimation(Plot)
         task.wait(0.1)
         -- make it fade out at the end
         local FADE_DISTANCE = 20
+        local Transparency = 0
         if Rocket:GetPivot().Position.Y > EndPosition.Position.Y - FADE_DISTANCE then
-            local RocketParts = Rocket:GetDescendants()
-            for _, RocketPart in RocketParts do
-                if RocketPart:IsA("BasePart") then
-                    RocketPart.Transparency += 1/FADE_DISTANCE
-                end
-            end
+            Transparency += 1/FADE_DISTANCE
+            Functions.SetModelTransparency(Rocket, Transparency)
         end
     end
 end
@@ -131,6 +134,7 @@ end
 
 -- destroy the rocket
 function RocketFunctions.DeleteRocket(Plot)
+    print("destroying rocket")
     local Rocket = Info.GetRocket(Plot)
     if not Rocket then
         warn("No rocket to destroy")
@@ -142,11 +146,12 @@ end
 
 -- clone and hide rocket so respawning is easier
 function RocketFunctions.SpawnHiddenRocket(Plot)
+    print("spawning a hidden rocket")
     local Rocket = Info.GetRocket(Plot)
     local RocketClone = Rocket:Clone()
     RocketClone.Parent = Rocket.Parent
-    RocketClone.Transparency = 1
-    RocketClone.CanCollide = false
+    Functions.SetModelTransparency(RocketClone, 1)
+    Functions.SetCanCollideForModel(RocketClone, false)
     RocketClone.Name = "HiddenRocket"
     -- dissable hidden rocket prompts
     local HiddenRocketLaunchPrompt = Info.GetHiddenRocketLaunchPrompt(Plot)
@@ -158,6 +163,7 @@ end
 
 -- execute all the functions to launch the rocket
 function RocketFunctions.LaunchRocket(Plot)
+    print("rocket launching")
     -- clone and hide rocket so respawning is easier
     RocketFunctions.SpawnHiddenRocket(Plot)
     -- reset rocket
@@ -171,6 +177,8 @@ function RocketFunctions.LaunchRocket(Plot)
     local Player = Info.PlayerFromPlot(Plot)
     RebirthFunctions.GiveRebirth(Player)
     RebirthFunctions.UpdateRebirthScreen(Plot)
+    -- let user respawn rocket
+    RocketFunctions.ActivateRespawnRocketPrompt(Plot)
 end
 
 
@@ -240,10 +248,11 @@ end
 
 -- reveal hidden rocket so it looks like a new one spawned
 function RocketFunctions.SpawnRocket(Plot)
+    print("revaling rocket")
     local HiddenRocket = Info.GetHiddenRocket(Plot)
     -- make rocket visible and touchable
-    HiddenRocket.Transparency = 0
-    HiddenRocket.CanCollide = true
+    Functions.SetCanCollideForModel(HiddenRocket, true)
+    Functions.SetModelTransparency(HiddenRocket, 0)
     -- rename
     HiddenRocket.Name = "RocketModel"
     -- start logic attached to rocket
@@ -255,6 +264,7 @@ end
 
 -- start a rocket
 function RocketFunctions.StartRocket(Plot)
+    print("starting current rocket")
     -- update the screen to show
     RocketFunctions.UpdateFuelScreen(Plot)
     -- start the prompts
@@ -272,7 +282,7 @@ end
 -- respawn rocket logic
 function RocketFunctions.StartRocketRespawnLogic(Plot)
     RocketFunctions.StartRespawnRocketListener(Plot)
-    RocketFunctions.ActivateRespawnRocketPrompt(Plot)
+    RocketFunctions.DeactivateRespawnRocketPrompt(Plot)
 end
 
 
