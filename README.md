@@ -7,11 +7,9 @@ Stepps:
 
 In the unlikly event that I finish all that in under 19 hrs:
 - let user choose their upgrade by adding rebirth point
-- let the player drive the spaceship
 - seperate info file into different files and generaly organsise code
 - make juicer and plantpot part of farm for simplicity
 - add more plant models
-- make fuel rocket take all available juice from player
 
 
 ## Description

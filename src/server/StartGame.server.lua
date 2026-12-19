@@ -14,8 +14,6 @@ local DatastoreFunctions = require(Modules.datastoreFunctions)
 local RocketFunctions = require(Modules.Rocket)
 local RebirthFunctions = require(Modules.Rebirth)
 
-local Info = require(Modules.Info)
-
 
 -- start the touch listener on the teleport part(part at the bottom that teleports you back to the start when you fall
 local function activateTeleportPart()
@@ -60,9 +58,6 @@ local function StartPlot(Player)
 	Functions.teleportToLastCheckpoint(Player)
 
 	-- START FARMING LOGIC
-	-- spawn seed
-	SeedFunctions.spawnSeed(Plot)
-	SeedFunctions.startSeed(Plot)
 	-- start planting/harvesting logic
 	FarmingFunctions.startPlantPrompt(Plot)
 	FarmingFunctions.startHarvestPrompt(Plot)
@@ -91,5 +86,4 @@ Players.PlayerAdded:Connect(function(Player)
 	DatastoreFunctions.giveLeaderstats(Player)
 	-- give player a plot
 	StartPlot(Player)
-	Info.GetJuiceCounter(Player).Value = 2
 end)

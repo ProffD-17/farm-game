@@ -72,9 +72,6 @@ local function UnlockStage(Player, Plot)
     local PlayersStageUnlocked = Info.GetPlayersUnlockedStage(Plot)
     local Stage = PlayersStageUnlocked + 1
     StageFunctions.loadStage(Plot, Stage)
-    SeedFunctions.removeAllSeeds(Plot)
-    SeedFunctions.spawnSeed(Plot)
-    SeedFunctions.startSeed(Plot)
     -- take stuff from player
     for Item, Amount in UnlockPrice do
         local PlayersAmount = leaderstats:FindFirstChild(Item)
@@ -127,10 +124,6 @@ function StageUnlockFunctions.ResetStageProgress(Plot)
     local Player = Info.PlayerFromPlot(Plot)
     Player.leaderstats.Checkpoint.Value = 0
     Functions.teleportToLastCheckpoint(Player)
-    -- respawn the seed
-    SeedFunctions.removeAllSeeds(Plot)
-    SeedFunctions.spawnSeed(Plot)
-    SeedFunctions.startSeed(Plot)
 end
 
 
