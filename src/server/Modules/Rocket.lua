@@ -11,6 +11,7 @@ local RocketFunctions = {}
 
 -- FUELING ROCKET
 
+-- update the fuel screen with the rockets full percentage
 function RocketFunctions.UpdateFuelScreen(Plot)
     local FuelScreen = Info.GetRocketFuelScreen(Plot)
     local FuelScreenTextLable = FuelScreen.SurfaceGui.TextLabel
@@ -139,8 +140,26 @@ function RocketFunctions.DeleteRocket(Plot)
 end
 
 
+-- clone and hide rocket so respawning is easier
+function RocketFunctions.SpawnHiddenRocket(Plot)
+    local Rocket = Info.GetRocket(Plot)
+    local RocketClone = Rocket:Clone()
+    RocketClone.Parent = Rocket.Parent
+    RocketClone.Transparency = 1
+    RocketClone.CanCollide = false
+    RocketClone.Name = "HiddenRocket"
+    -- dissable hidden rocket prompts
+    local HiddenRocketLaunchPrompt = Info.GetHiddenRocketLaunchPrompt(Plot)
+    HiddenRocketLaunchPrompt.Enabled = false
+    local HiddenRocketFuelPrompt = Info.GetHiddenRocketLaunchPrompt(Plot)
+    HiddenRocketFuelPrompt.Enabled = false
+end
+
+
 -- execute all the functions to launch the rocket
 function RocketFunctions.LaunchRocket(Plot)
+    -- clone and hide rocket so respawning is easier
+    RocketFunctions.SpawnHiddenRocket(Plot)
     -- reset rocket
     RocketFunctions.DisableAllRocketPrompts(Plot)
     RocketFunctions.ResetJuiceInRocket(Plot)
@@ -219,23 +238,48 @@ function RocketFunctions.DeactivateRespawnRocketPrompt(Plot)
 end
 
 
--- start all the logic and setup for the rocket
-function RocketFunctions.StartRocketLogic(Plot)
+-- reveal hidden rocket so it looks like a new one spawned
+function RocketFunctions.SpawnRocket(Plot)
+    local HiddenRocket = Info.GetHiddenRocket(Plot)
+    -- make rocket visible and touchable
+    HiddenRocket.Transparency = 0
+    HiddenRocket.CanCollide = true
+    -- rename
+    HiddenRocket.Name = "RocketModel"
+    -- start logic attached to rocket
+    RocketFunctions.StartRocket(Plot)
+end
+
+
+
+
+-- start a rocket
+function RocketFunctions.StartRocket(Plot)
     -- update the screen to show
     RocketFunctions.UpdateFuelScreen(Plot)
     -- start the prompts
     RocketFunctions.StartFuelRocketListener(Plot)
     RocketFunctions.StartLaunchRocketListener(Plot)
-    -- select the right prompt
+    -- enable the right prompt
     if Info.RocketFull(Plot) then
         RocketFunctions.ActivateLaunchPrompt(Plot)
     else
         RocketFunctions.ActivateFuelPrompt(Plot)
     end
-    -- respawn rocket logic
+end
+
+
+-- respawn rocket logic
+function RocketFunctions.StartRocketRespawnLogic(Plot)
     RocketFunctions.StartRespawnRocketListener(Plot)
     RocketFunctions.ActivateRespawnRocketPrompt(Plot)
 end
 
+
+-- start all the logic and setup for the rocket
+function RocketFunctions.StartRocketLogic(Plot)
+    RocketFunctions.StartRocket(Plot)
+    RocketFunctions.StartRocketRespawnLogic(Plot)
+end
     
 return RocketFunctions

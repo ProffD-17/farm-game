@@ -188,6 +188,12 @@ end
 
 
 -- GETING PARTS OF PLOT
+-- get plots farm model
+function Info.GetFarmModel(Plot)
+    return Plot.farm
+end
+
+
 -- get the last checkpoint in the plot
 function Info.findLastCheckpoint(plot)
     local lastStageNumber = Info.activeStageCount(plot)
@@ -287,6 +293,34 @@ function Info.GetRespawnRocketPromtp(Plot)
     local RespawnRocketPrompt = FuelScreen.RespawnRocketPrompt
     return RespawnRocketPrompt
 end
+
+
+-- get hidden rocket
+function Info.GetHiddenRocket(Plot)
+    local Farm = Info.GetFarmModel(Plot)
+    local HiddenRocket = Farm:FindFirstChild("HiddenRocket")
+    return HiddenRocket
+end
+
+
+-- get fuel prompt in hidden rocket
+function Info.GetHiddenRocketFuelPrompt(Plot)
+    local HiddenRocket = Info.GetHiddenRocket(Plot)
+    return HiddenRocket.RocketBody.FuelRocketPrompt
+end
+
+
+-- get fuel prompt in hidden rocket
+function Info.GetHiddenRocketLaunchPrompt(Plot)
+    local HiddenRocket = Info.GetHiddenRocket(Plot)
+    return HiddenRocket.RocketBody.LaunchRocketPrompt
+end
+
+
+
+
+
+
 
 
 -- get the part that gives seeds when touched
