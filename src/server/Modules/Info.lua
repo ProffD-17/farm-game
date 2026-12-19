@@ -281,6 +281,14 @@ function Info.GetLaunchRocketPrompt(Plot)
 end
 
 
+-- respawn rocket prompt
+function Info.GetRespawnRocketPromtp(Plot)
+    local FuelScreen = Info.GetRocketFuelScreen(Plot)
+    local RespawnRocketPrompt = FuelScreen.RespawnRocketPrompt
+    return RespawnRocketPrompt
+end
+
+
 -- get the part that gives seeds when touched
 function Info.GetGiveJuicePart(Plot)
     local Farm = Plot.farm

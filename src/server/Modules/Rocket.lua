@@ -4,14 +4,14 @@ local Modules = ServerScriptService.Server.Modules
 local Info = require(Modules.Info)
 local RebirthFunctions = require(Modules.Rebirth)
 
-local FuelRocketFunctions = {}
+local RocketFunctions = {}
 
 
 
 
 -- FUELING ROCKET
 
-function FuelRocketFunctions.UpdateFuelScreen(Plot)
+function RocketFunctions.UpdateFuelScreen(Plot)
     local FuelScreen = Info.GetRocketFuelScreen(Plot)
     local FuelScreenTextLable = FuelScreen.SurfaceGui.TextLabel
     local FullPercentage = Info.CalculateRocketJuiceFullPercentage(Plot)
@@ -20,7 +20,7 @@ end
 
 
 -- give player a juice in their rocket
-function FuelRocketFunctions.GiveRocketJuice(Plot, Player)
+function RocketFunctions.GiveRocketJuice(Plot, Player)
     -- check player has a juice
     local JuiceCounter = Info.GetJuiceCounter(Player)
     if not JuiceCounter then return end
@@ -33,37 +33,37 @@ function FuelRocketFunctions.GiveRocketJuice(Plot, Player)
     JuiceInRocketCounter.Value += 1
     -- activate rocket rocket launch listener when full
     if Info.RocketFull(Plot) then
-        FuelRocketFunctions.ActivateLaunchPrompt(Plot)
+        RocketFunctions.ActivateLaunchPrompt(Plot)
     end
     -- update fuel screen
-    FuelRocketFunctions.UpdateFuelScreen(Plot)
+    RocketFunctions.UpdateFuelScreen(Plot)
 end
 
 
 -- reset the juice in the rocket
-function FuelRocketFunctions.ResetJuiceInRocket(Plot)
+function RocketFunctions.ResetJuiceInRocket(Plot)
     local Player = Info.PlayerFromPlot(Plot)
     local JuiceInRocketFunction = Info.GetJuiceInRocketCounter(Player)
     JuiceInRocketFunction.Value = 0
-    FuelRocketFunctions.UpdateFuelScreen(Plot)
-    FuelRocketFunctions.ActivateFuelPrompt(Plot)
+    RocketFunctions.UpdateFuelScreen(Plot)
+    RocketFunctions.ActivateFuelPrompt(Plot)
 end
 
 
 -- start prompt listener
-function FuelRocketFunctions.StartFuelRocketListener(Plot)
+function RocketFunctions.StartFuelRocketListener(Plot)
     -- activate prompt
-    FuelRocketFunctions.ActivateFuelPrompt(Plot)
+    RocketFunctions.ActivateFuelPrompt(Plot)
     -- add event listener
     local FuelRocketPrompt = Info.GetFuelRocketPrompt(Plot)
     FuelRocketPrompt.Triggered:Connect(function(Player)
-        FuelRocketFunctions.GiveRocketJuice(Plot, Player)
+        RocketFunctions.GiveRocketJuice(Plot, Player)
     end)
 end
 
 
 -- activate the fuel prompt and dissable others
-function FuelRocketFunctions.ActivateFuelPrompt(Plot)
+function RocketFunctions.ActivateFuelPrompt(Plot)
     -- enable fuel prompt
     local FuelRocketPrompt = Info.GetFuelRocketPrompt(Plot)
     FuelRocketPrompt.Enabled = true
@@ -75,7 +75,7 @@ end
 
 -- LAUNCH ROCKET 
 -- activate the launch prompt and dissable others
-function FuelRocketFunctions.ActivateLaunchPrompt(Plot)
+function RocketFunctions.ActivateLaunchPrompt(Plot)
     -- enable launch prompt
     local LaunchRocketPrompt = Info.GetLaunchRocketPrompt(Plot)
     LaunchRocketPrompt.Enabled = true
@@ -86,13 +86,13 @@ end
 
 
 -- activate the rocket launch listener
-function FuelRocketFunctions.StartLaunchRocketListener(Plot)
+function RocketFunctions.StartLaunchRocketListener(Plot)
     -- activate the prompt
-    FuelRocketFunctions.ActivateLaunchPrompt(Plot)
+    RocketFunctions.ActivateLaunchPrompt(Plot)
     -- start the event listener
     local LaunchRocketPrompt = Info.GetLaunchRocketPrompt(Plot)
     LaunchRocketPrompt.Triggered:Connect(function(Player)
-        FuelRocketFunctions.LaunchRocket(Plot)
+        RocketFunctions.LaunchRocket(Plot)
     end)
 end
 
@@ -101,9 +101,9 @@ end
 local ROCKET_LAUNCH_HEIGHT = 100
 
 -- execute the launch rocket animation
-function FuelRocketFunctions.RocketLaunchAnimation(Plot)
+function RocketFunctions.RocketLaunchAnimation(Plot)
     -- spawn smoke on takeoff
-    FuelRocketFunctions.SpawnSmoke(Plot)
+    RocketFunctions.SpawnSmoke(Plot)
     -- calculate movment
     local Rocket = Info.GetRocket(Plot)
     local RocketPosition = Rocket:GetPivot()
@@ -129,7 +129,7 @@ end
 
 
 -- destroy the rocket
-function FuelRocketFunctions.DeleteRocket(Plot)
+function RocketFunctions.DeleteRocket(Plot)
     local Rocket = Info.GetRocket(Plot)
     if not Rocket then
         warn("No rocket to destroy")
@@ -140,14 +140,14 @@ end
 
 
 -- execute all the functions to launch the rocket
-function FuelRocketFunctions.LaunchRocket(Plot)
+function RocketFunctions.LaunchRocket(Plot)
     -- reset rocket
-    FuelRocketFunctions.DisableAllRocketPrompts(Plot)
-    FuelRocketFunctions.ResetJuiceInRocket(Plot)
+    RocketFunctions.DisableAllRocketPrompts(Plot)
+    RocketFunctions.ResetJuiceInRocket(Plot)
     -- launch anaimation
-    FuelRocketFunctions.RocketLaunchAnimation(Plot)
+    RocketFunctions.RocketLaunchAnimation(Plot)
     -- delete the rocket
-    FuelRocketFunctions.DeleteRocket(Plot)
+    RocketFunctions.DeleteRocket(Plot)
     -- give rebirth
     local Player = Info.PlayerFromPlot(Plot)
     RebirthFunctions.GiveRebirth(Player)
@@ -156,7 +156,7 @@ end
 
 
 -- make smoke appear when the rocket takes off
-function FuelRocketFunctions.SpawnSmoke(Plot)
+function RocketFunctions.SpawnSmoke(Plot)
     local Rocket = Info.GetRocket(Plot)
     -- make smoke part
     local SmokePart = Instance.new("Part")
@@ -187,7 +187,7 @@ end
 
 
 -- dissable all prompts on the rocket
-function FuelRocketFunctions.DisableAllRocketPrompts(Plot)
+function RocketFunctions.DisableAllRocketPrompts(Plot)
     -- dissable launch prompt
     local LaunchRocketPrompt = Info.GetLaunchRocketPrompt(Plot)
     LaunchRocketPrompt.Enabled = false
@@ -197,20 +197,45 @@ function FuelRocketFunctions.DisableAllRocketPrompts(Plot)
 end
 
 
+-- ROCKET RESPAWN LOGIC
+-- start an event listener on the respawn prompt
+function RocketFunctions.StartRespawnRocketListener(Plot)
+    local RespawnRocketPrompt = Info.GetRespawnRocketPromtp(Plot)
+    RespawnRocketPrompt.Triggered:Connect(function(Player)
+        RocketFunctions.SpawnRocket(Plot)
+    end)
+end
+
+
+-- activate/deactivate the respawn rocket prompt
+function RocketFunctions.ActivateRespawnRocketPrompt(Plot)
+    local RespawnRocketPrompt = Info.GetRespawnRocketPromtp(Plot)
+    RespawnRocketPrompt.Enabled = true
+end
+
+function RocketFunctions.DeactivateRespawnRocketPrompt(Plot)
+    local RespawnRocketPrompt = Info.GetRespawnRocketPromtp(Plot)
+    RespawnRocketPrompt.Enabled = false
+end
+
+
 -- start all the logic and setup for the rocket
-function FuelRocketFunctions.StartRocketLogic(Plot)
+function RocketFunctions.StartRocketLogic(Plot)
     -- update the screen to show
-    FuelRocketFunctions.UpdateFuelScreen(Plot)
+    RocketFunctions.UpdateFuelScreen(Plot)
     -- start the prompts
-    FuelRocketFunctions.StartFuelRocketListener(Plot)
-    FuelRocketFunctions.StartLaunchRocketListener(Plot)
+    RocketFunctions.StartFuelRocketListener(Plot)
+    RocketFunctions.StartLaunchRocketListener(Plot)
     -- select the right prompt
     if Info.RocketFull(Plot) then
-        FuelRocketFunctions.ActivateLaunchPrompt(Plot)
+        RocketFunctions.ActivateLaunchPrompt(Plot)
     else
-        FuelRocketFunctions.ActivateFuelPrompt(Plot)
+        RocketFunctions.ActivateFuelPrompt(Plot)
     end
+    -- respawn rocket logic
+    RocketFunctions.StartRespawnRocketListener(Plot)
+    RocketFunctions.ActivateRespawnRocketPrompt(Plot)
 end
 
     
-return FuelRocketFunctions
+return RocketFunctions
