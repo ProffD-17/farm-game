@@ -14,6 +14,8 @@ local DatastoreFunctions = require(Modules.datastoreFunctions)
 local RocketFunctions = require(Modules.Rocket)
 local RebirthFunctions = require(Modules.Rebirth)
 
+local Info = require(Modules.Info)
+
 
 -- start the touch listener on the teleport part(part at the bottom that teleports you back to the start when you fall
 local function activateTeleportPart()
@@ -89,4 +91,5 @@ Players.PlayerAdded:Connect(function(Player)
 	DatastoreFunctions.giveLeaderstats(Player)
 	-- give player a plot
 	StartPlot(Player)
+	Info.GetJuiceCounter(Player).Value = 2
 end)

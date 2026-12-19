@@ -6,7 +6,6 @@ Idea: use juice to power spaceship
 Stepps:
 
 In the unlikly event that I finish all that in under 19 hrs:
-- make upgrade board look farm themed
 - let user choose their upgrade by adding rebirth point
 - let the player drive the spaceship
 - seperate info file into different files and generaly organsise code
