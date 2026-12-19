@@ -167,8 +167,8 @@ function RocketFunctions.LaunchRocket(Plot)
     -- clone and hide rocket so respawning is easier
     RocketFunctions.SpawnHiddenRocket(Plot)
     -- reset rocket
-    RocketFunctions.DisableAllRocketPrompts(Plot)
     RocketFunctions.ResetJuiceInRocket(Plot)
+    RocketFunctions.DisableAllRocketPrompts(Plot)
     -- launch anaimation
     RocketFunctions.RocketLaunchAnimation(Plot)
     -- delete the rocket
