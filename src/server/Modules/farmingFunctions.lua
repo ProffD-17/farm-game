@@ -146,7 +146,7 @@ function FarmingFunctions.growPlant(plot, plantName)
     -- set plant folder to have an attirube of the planted plant
     plotPlantFolder:SetAttribute("plant", plantName)
     -- get plant pot
-    local plantpot = plot:FindFirstChild("plantpot")
+    local plantpot = plot.farm:FindFirstChild("plantpot")
     if not plantpot then return end
     -- get plant folder containing the plant stages
     local plantsFolder = game.ServerStorage.PlantStorage.Plants

@@ -68,29 +68,7 @@ function PlotManagementFunctions.newPlot()
         local stagesFolder = Instance.new("Folder")
         stagesFolder.Name = "Stages"
         stagesFolder.Parent = newPlot
-
-        -- put plantpot in farm
-        local plantpot = game.ServerStorage.PlantStorage.plantpot
-        local newPlantpot = plantpot:Clone()
-        newPlantpot.Parent = newPlot
-        newPlantpot.Name = "plantpot"
-        local plantpotPositionOffset = Vector3.new(0, 0.5, 10)
-        newPlantpot:PivotTo(newFarmPosition + plantpotPositionOffset)
-
-        -- put juicer in farm
-        -- clone juicer
-        local juicerModel = game.ServerStorage.PlotStorage.juicer
-        local newJuicer = juicerModel:Clone()
-        newJuicer.Name = "juicer"
-        -- position juicer in plot
-        newJuicer.Parent = newPlot
-        local juicerHeight = newJuicer:GetExtentsSize().Y
-        local farmDirt = newFarm.Dirt
-        local farmDirtPosition = farmDirt.CFrame
-        local farmDirtHeight = farmDirt.Size.Y
-        local juicerPositionOffset = Vector3.new(10, (juicerHeight / 2) + (farmDirtHeight / 2), 0)
-        newJuicer:PivotTo(farmDirtPosition + juicerPositionOffset)
-
+        
         return newPlot
     end
     return

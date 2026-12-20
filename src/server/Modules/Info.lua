@@ -54,9 +54,7 @@ function Info.PlayerFromPlot(Plot)
 end
 
 
--- PLAYER INFO
-
--- VALUE TRACKERS
+-- GET PLAYER VALUES
 -- return the counter that keeps track of players plants
 function Info.getPlayersPlantCounter(player)
     local leaderstats = player:FindFirstChild("leaderstats")
@@ -212,7 +210,7 @@ end
 
 -- get juicer from a plot
 function Info.juicerFromPlot(plot)
-    return plot:FindFirstChild("juicer")
+    return plot.farm:FindFirstChild("juicer")
 end
 
 
@@ -238,7 +236,7 @@ end
 
 -- get a plots plantSeedPrompt
 function Info.getPlantSeedPrompt(plot)
-    local plantpot = plot.plantpot
+    local plantpot = plot.farm.plantpot
     local plantPrompt = plantpot.plantPotFront.plantSeedPrompt
     return plantPrompt
 end
@@ -246,7 +244,7 @@ end
 
 -- get a plots harvestPrompt
 function Info.getHarvestPrompt(plot)
-    local plantpot = plot.plantpot
+    local plantpot = plot.farm.plantpot
     local harvestPrompt = plantpot.plantPotFront.harvestPrompt
     return harvestPrompt
 end
