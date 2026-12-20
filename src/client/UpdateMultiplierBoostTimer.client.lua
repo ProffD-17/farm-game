@@ -16,7 +16,6 @@ local MultiplierBoostTimeLeft = Stats:WaitForChild("MultiplierBoostTimeLeft")
 
 -- update gui on time left being changed
 MultiplierBoostTimeLeft.Changed:Connect(function()
-    print("Timer value changed")
     local TimeLeft = MultiplierBoostTimeLeft.Value
     if TimeLeft <= 0 then
         -- hide gui because timer ended

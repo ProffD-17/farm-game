@@ -70,7 +70,6 @@ function MultiplierBoostFunctions.StartTimer(Player)
     task.spawn(function()
         while MultiplierBoostTimeLeftValue.Value > 0 do
             MultiplierBoostTimeLeftValue.Value -= 1
-            print("made timer smaller")
             task.wait(1)
         end
     end)
