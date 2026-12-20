@@ -315,8 +315,21 @@ function Info.GetHiddenRocketLaunchPrompt(Plot)
 end
 
 
+-- UPGRADES
+-- get upgrade hut model
+function Info.GetUpgradeHut(Plot)
+    local Farm = Plot.farm
+    local UpgradeHut = Farm.UpgradeHut
+    return UpgradeHut
+end
 
 
+-- get the folder that contains the parts that contain prompts for upgrades
+function Info.GetUpgradePartsFolder(Plot)
+    local UpgradeHut = Info.GetUpgradeHut(Plot)
+    local UpgradePartsFolder = UpgradeHut.UpgradeParts
+    return UpgradePartsFolder
+end
 
 
 
@@ -387,6 +400,18 @@ end
 function Info.CalcPlantMultiplier(Rebirths)
     return 1.2 ^ Rebirths
 end
+
+
+-- MULTIPLEIR BOOST
+-- get the multiplier boost buy prompt
+function Info.GetBuyMultiplierBoostPrompt(Plot)
+    local UpgradePartsFolder = Info.GetUpgradePartsFolder(Plot)
+    local MultiplierBoostPart = UpgradePartsFolder.MultiplierBoostPart
+    local BuyMultiplierBoostPrompt = MultiplierBoostPart.MultiplierBoostPrompt
+    return BuyMultiplierBoostPrompt
+end
+
+
 
 
 

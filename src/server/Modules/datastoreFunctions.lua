@@ -301,6 +301,7 @@ local function GiveHiddenStats(Player, PlayerInfo)
     DatastoreFunctions.GiveJuiceInRocketCounter(Player, PlayerInfo)
     DatastoreFunctions.GiveRebirthCounter(Player, PlayerInfo)
     DatastoreFunctions.GivePlantMultiplierCounter(Player)
+    DatastoreFunctions.GiveMultiplierBoostActiveValue(Player)
 end
 
 
@@ -437,6 +438,18 @@ function DatastoreFunctions.GivePlantMultiplierCounter(Player)
     PlantMultiplierCounter.Name = "PlantMultiplier"
     PlantMultiplierCounter.Value = Info.CalcPlantMultiplier(Rebirths)
 end
+
+
+-- give counter that tells if player has global 2x boost upgrade active
+function DatastoreFunctions.GiveMultiplierBoostActiveValue(Player)
+    -- make value
+    local Stats = Player.Stats
+    local MultiplierBoostActiveValue = Instance.new("BoolValue", Stats)
+    MultiplierBoostActiveValue.Name = "MultiplierBoostActive"
+    -- set false by default
+    MultiplierBoostActiveValue.Value = false
+end
+
 
 
 -- give a player leaderstats with all thier saved data
