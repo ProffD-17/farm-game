@@ -412,6 +412,7 @@ function Info.GetBuyMultiplierBoostPrompt(Plot)
 end
 
 
+Info.MultiplierBoostCost = {Rebirth = 3}
 
 
 

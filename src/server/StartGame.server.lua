@@ -12,6 +12,7 @@ local StageUnlockFunctions = require(Modules.StageUnlockFunctions)
 local DatastoreFunctions = require(Modules.datastoreFunctions)
 local RocketFunctions = require(Modules.Rocket)
 local RebirthFunctions = require(Modules.Rebirth)
+local MultiplierBoostFunctions = require(Modules.MultiplierBoostUpgrade)
 
 
 -- start the touch listener on the teleport part(part at the bottom that teleports you back to the start when you fall
@@ -77,6 +78,8 @@ local function StartPlot(Player)
 
 	-- rebirth screen
 	RebirthFunctions.UpdateRebirthScreen(Plot)
+
+	MultiplierBoostFunctions.StartBuyPromptListener(Plot)
 end
 
 
