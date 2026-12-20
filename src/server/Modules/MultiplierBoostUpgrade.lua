@@ -38,6 +38,8 @@ function MultiplierBoostFunctions.StartBuyPromptListener(Plot)
         MultiplierBoostFunctions.DeactivateBuyBoostPrompt(Plot)
         -- update players multiplier active value in stats
         Info.GetMultiplierBoostActiveBool(Player).Value = true
+        -- start timer counter
+        MultiplierBoostFunctions.StartTimer(Player)
         -- use task.delay to make it false after 1 min
         task.delay(Info.MULTIPLIER_BOOST_DURATION, function()
             Info.GetMultiplierBoostActiveBool(Player).Value = false
@@ -58,6 +60,20 @@ end
 function MultiplierBoostFunctions.DeactivateBuyBoostPrompt(Plot)
     local Prompt = Info.GetBuyMultiplierBoostPrompt(Plot)
     Prompt.Enabled = false
+end
+
+
+function MultiplierBoostFunctions.StartTimer(Player)
+    local MultiplierBoostTimeLeftValue = Info.GetMultiplierBoostTimeLeftValue(Player)
+    MultiplierBoostTimeLeftValue.Value = Info.MULTIPLIER_BOOST_DURATION
+    -- start a new thread so timer can count down while rest of script remains running
+    task.spawn(function()
+        while MultiplierBoostTimeLeftValue.Value > 0 do
+            MultiplierBoostTimeLeftValue.Value -= 1
+            print("made timer smaller")
+            task.wait(1)
+        end
+    end)
 end
 
 

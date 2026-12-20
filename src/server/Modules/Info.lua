@@ -450,6 +450,13 @@ function Info.MultiplierBoostMultiplier(Player)
 end
 
 
+-- return the multiplier boost time left value
+function Info.GetMultiplierBoostTimeLeftValue(Player)
+    local Stats = Player.Stats
+    return Stats.MultiplierBoostTimeLeft
+end
+
+
 
 
 -- check if a player can afford all the things in a table e.g. {Seeds = 1, Rebirths = 4}
