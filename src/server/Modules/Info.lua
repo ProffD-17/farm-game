@@ -412,8 +412,28 @@ function Info.GetBuyMultiplierBoostPrompt(Plot)
 end
 
 
+-- the cost of the multiplier boost upgrade as a table(items should be put without plural)
 Info.MultiplierBoostCost = {Rebirth = 3}
 
+
+-- how long the boost lasts for in seconds
+Info.MULTIPLIER_BOOST_DURATION = 60
+
+
+-- return if the player has the multiplier boost active
+function Info.MultiplierBoostActive(Player)
+    local Stats = Player.Stats
+    local MultiplierBoostActiveValue = Stats.MultiplierBoostActive
+    return MultiplierBoostActiveValue.Value
+end
+
+
+-- get the value that tracks if the player has the multiplier boost active
+function Info.GetMultiplierBoostActiveBool(Player)
+    local Stats = Player.Stats
+    local MultiplierBoostActiveBool = Stats.MultiplierBoostActive
+    return MultiplierBoostActiveBool
+end
 
 
 return Info

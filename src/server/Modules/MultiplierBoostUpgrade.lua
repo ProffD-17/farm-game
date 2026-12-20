@@ -30,9 +30,17 @@ function MultiplierBoostFunctions.StartBuyPromptListener(Plot)
     BuyPrompt.Triggered:Connect(function(Player)
         print("Clicked")
         -- check if player has multiplier boost active in stats
+        if Info.MultiplierBoostActive(Player) then return end
+        print("giving multiplier for 1 min")
         -- update players multiplier active value in stats
+        Info.GetMultiplierBoostActiveBool(Player).Value = true
         -- use task.delay to make it false after 1 min
+        task.delay(Info.MULTIPLIER_BOOST_DURATION, function()
+            print("multiplier ended")
+            Info.GetMultiplierBoostActiveBool(Player).Value = false
+        end)
         -- update the cost
+        -- not going to do this yet but might make it more expensive the more you use it or make it upgradable like better multiplier or longer duration
     end)
 end
 
