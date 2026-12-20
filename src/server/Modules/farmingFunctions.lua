@@ -123,7 +123,6 @@ function FarmingFunctions.startHarvestPrompt(Plot)
         plantCount.Value += math.round(1 * Info.GetPlantMultiplier(Player))
         -- reset the plant
         local PlotPlantFolder = Plot:FindFirstChild("Plant")
-        print("hopefully this says the plant name: ", PlotPlantFolder:GetAttribute("plant"))
         if not PlotPlantFolder then return end
         clearPlant(PlotPlantFolder)
         FarmingFunctions.ActivatePlantPrompt(Plot)

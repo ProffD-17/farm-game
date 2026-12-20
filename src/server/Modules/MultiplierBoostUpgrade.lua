@@ -10,6 +10,7 @@ MultiplierBoostFunctions = {}
 
 -- start event listener on buy prompt
 function MultiplierBoostFunctions.StartBuyPromptListener(Plot)
+    MultiplierBoostFunctions.ActivateBuyBoostPrompt(Plot)
     local BuyPrompt = Info.GetBuyMultiplierBoostPrompt(Plot)
     -- set object text to cost
     local BoostCost = ""
@@ -28,20 +29,32 @@ function MultiplierBoostFunctions.StartBuyPromptListener(Plot)
     -- set object text as cost
     BuyPrompt.ObjectText = BoostCost
     BuyPrompt.Triggered:Connect(function(Player)
-        print("Clicked")
         -- check if player has multiplier boost active in stats
         if Info.MultiplierBoostActive(Player) then return end
-        print("giving multiplier for 1 min")
+        -- dont let player buy twice at once
+        MultiplierBoostFunctions.DeactivateBuyBoostPrompt(Plot)
         -- update players multiplier active value in stats
         Info.GetMultiplierBoostActiveBool(Player).Value = true
         -- use task.delay to make it false after 1 min
         task.delay(Info.MULTIPLIER_BOOST_DURATION, function()
-            print("multiplier ended")
             Info.GetMultiplierBoostActiveBool(Player).Value = false
+            MultiplierBoostFunctions.ActivateBuyBoostPrompt(Plot)
         end)
         -- update the cost
         -- not going to do this yet but might make it more expensive the more you use it or make it upgradable like better multiplier or longer duration
     end)
+end
+
+
+-- enable/disable the multiplier boost prompt
+function MultiplierBoostFunctions.ActivateBuyBoostPrompt(Plot)
+    local Prompt = Info.GetBuyMultiplierBoostPrompt(Plot)
+    Prompt.Enabled = true
+end
+
+function MultiplierBoostFunctions.DeactivateBuyBoostPrompt(Plot)
+    local Prompt = Info.GetBuyMultiplierBoostPrompt(Plot)
+    Prompt.Enabled = false
 end
 
 

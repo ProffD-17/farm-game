@@ -74,7 +74,6 @@ function JuicerFunctions.startPlantInput(plot)
     juicePrompt.Triggered:Connect(function(player)
         if functionRunning then return end
         functionRunning = true
-        print("clicked")
         -- check player has a plant
         local playersPlantCounter = Info.getPlayersPlantCounter(player)
         if playersPlantCounter.Value < 1 then

@@ -55,13 +55,11 @@ end
 
 -- start prompt listener
 function RocketFunctions.StartFuelRocketListener(Plot)
-    print("starting fuel listener")
     -- activate prompt
     RocketFunctions.ActivateFuelPrompt(Plot)
     -- add event listener
     local FuelRocketPrompt = Info.GetFuelRocketPrompt(Plot)
     FuelRocketPrompt.Triggered:Connect(function(Player)
-        print("fuel prompt triggered")
         RocketFunctions.GiveRocketJuice(Plot, Player)
     end)
 end
@@ -92,13 +90,11 @@ end
 
 -- activate the rocket launch listener
 function RocketFunctions.StartLaunchRocketListener(Plot)
-    print("Starting launch listener")
     -- activate the prompt
     RocketFunctions.ActivateLaunchPrompt(Plot)
     -- start the event listener
     local LaunchRocketPrompt = Info.GetLaunchRocketPrompt(Plot)
     LaunchRocketPrompt.Triggered:Connect(function(Player)
-        print("launch listener triggered")
         RocketFunctions.LaunchRocket(Plot)
     end)
 end
@@ -109,7 +105,6 @@ local ROCKET_LAUNCH_HEIGHT = 100
 
 -- execute the launch rocket animation
 function RocketFunctions.RocketLaunchAnimation(Plot)
-    print("launch animation")
     -- spawn smoke on takeoff
     RocketFunctions.SpawnSmoke(Plot)
     -- calculate movment
@@ -135,7 +130,6 @@ end
 
 -- destroy the rocket
 function RocketFunctions.DeleteRocket(Plot)
-    print("destroying rocket")
     local Rocket = Info.GetRocket(Plot)
     if not Rocket then
         warn("No rocket to destroy")
@@ -147,7 +141,6 @@ end
 
 -- clone and hide rocket so respawning is easier
 function RocketFunctions.SpawnHiddenRocket(Plot)
-    print("spawning a hidden rocket")
     local Rocket = Info.GetRocket(Plot)
     local RocketClone = Rocket:Clone()
     RocketClone.Parent = Rocket.Parent
@@ -164,7 +157,6 @@ end
 
 -- execute all the functions to launch the rocket
 function RocketFunctions.LaunchRocket(Plot)
-    print("rocket launching")
     -- clone and hide rocket so respawning is easier
     RocketFunctions.SpawnHiddenRocket(Plot)
     -- reset rocket
@@ -250,7 +242,6 @@ end
 
 -- reveal hidden rocket so it looks like a new one spawned
 function RocketFunctions.SpawnRocket(Plot)
-    print("revaling rocket")
     local HiddenRocket = Info.GetHiddenRocket(Plot)
     if not HiddenRocket then warn("No hidden rocket") end
     -- make rocket visible and touchable
@@ -267,7 +258,6 @@ end
 
 -- start a rocket
 function RocketFunctions.StartRocket(Plot)
-    print("starting current rocket")
     -- update the screen to show
     RocketFunctions.UpdateFuelScreen(Plot)
     -- start the prompts

@@ -73,15 +73,12 @@ end
 
 -- reset players progress in the obby by reseting thier checkpoint and moving them back to the start
 function Functions.resetProgress(player)
-	print("reseting progress")
 	-- teleport to start first so players checkpoint isnt reset before they are teleported
 	Functions.teleportToStart(player)
-	print("teleport should be finished")
 	-- delay because player is touching after/while being teleported and it is setting it after it is reset
 	task.wait(1)
 	-- reset checkpoint to start
 	DatastoreFunctions.updateCheckpoint(player, 0)
-	print("players checkpoint: ", player.leaderstats.Checkpoint.Value)
 end
 
 
