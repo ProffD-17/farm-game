@@ -9,14 +9,6 @@ local Functions = require(Modules.Functions)
 local JuicerFunctions = {}
 
 
-
-
-
-
-
-
-
-
 -- set the juice level of a juicer depending on plants in juicer or an optional juice level perameter
 local function setJuiceLevel(plot, juiceLevel)
     -- get juice part
@@ -47,9 +39,6 @@ local function setJuiceLevel(plot, juiceLevel)
     local juiceOffsetY = (juiceHeight / 2) + (juicePlateSizeY / 2)
     juicePart:PivotTo(juicePlatePosition + Vector3.new(0, juiceOffsetY, 0))
 end
-
-
-
 
 
 -- switch between available actions
@@ -147,7 +136,7 @@ local function startCollectJuiceListener(plot)
         if not juiceCounter then
             DatastoreFunctions.giveJuiceCounter(player)
         end
-        juiceCounter.Value += 1
+        juiceCounter.Value += 1 * Info.MultiplierBoostMultiplier(player)
     end)
 end
 

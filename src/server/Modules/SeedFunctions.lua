@@ -60,7 +60,7 @@ function SeedFunctions.startSeed(Plot)
         local Stats = Player:FindFirstChild("Stats")
         local SeedStage = Stats.UnlockedStage.Value
         -- increment it
-        PlayerSeedCount.Value += StageSeedRewards[SeedStage]
+        PlayerSeedCount.Value += StageSeedRewards[SeedStage] * Info.MultiplierBoostMultiplier(Player)
 
         Functions.resetProgress(Player)
         -- make Seed visible again

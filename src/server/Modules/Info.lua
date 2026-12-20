@@ -420,6 +420,10 @@ Info.MultiplierBoostCost = {Rebirth = 3}
 Info.MULTIPLIER_BOOST_DURATION = 60
 
 
+-- the power of the multiplier
+Info.MULTIPLIER_BOOST_STRENGTH = 2
+
+
 -- return if the player has the multiplier boost active
 function Info.MultiplierBoostActive(Player)
     local Stats = Player.Stats
@@ -433,6 +437,16 @@ function Info.GetMultiplierBoostActiveBool(Player)
     local Stats = Player.Stats
     local MultiplierBoostActiveBool = Stats.MultiplierBoostActive
     return MultiplierBoostActiveBool
+end
+
+
+-- return 1 if the multiplier boost is not active and the multiplier if it is acitve
+function Info.MultiplierBoostMultiplier(Player)
+    if not Info.MultiplierBoostActive(Player) then
+        -- no multiplier
+        return 1
+    end
+    return Info.MULTIPLIER_BOOST_STRENGTH
 end
 
 

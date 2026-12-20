@@ -13,7 +13,7 @@ RebirthFunctions = {}
 -- increment a players rebirth counter
 function RebirthFunctions.GiveRebirth(Player)
     local RebirthCounter = Info.GetRebirthCounter(Player)
-    RebirthCounter.Value += 1
+    RebirthCounter.Value += 1 * Info.MultiplierBoostMultiplier(Player)
     FarmingFunctions.UpdatePlantMultiplier(Player)
 end
 
