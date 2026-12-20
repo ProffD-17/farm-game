@@ -116,5 +116,18 @@ function Functions.SetCanCollideForModel(Model, CanCollide)
 end
 
 
+-- take all the things in a table(e.g. {Seeds = 1, Rebirths = 2}) from a player
+function Functions.TakeFromPlayer(Player, CostTable)
+	for Item, Amount in CostTable do
+		if Item == "Plants" or Item == "Juice" or Item == "Seeds" then
+			-- in leaderstats
+			Player.leaderstats:FindFirstChild(Item).Value -= Amount
+		else
+			-- in stats
+			Player.Stats:FindFirstChild(Item).Value -= Amount
+		end
+	end
+end
+
 
 return Functions

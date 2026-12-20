@@ -450,4 +450,23 @@ function Info.MultiplierBoostMultiplier(Player)
 end
 
 
+
+
+-- check if a player can afford all the things in a table e.g. {Seeds = 1, Rebirths = 4}
+function Info.CanAfford(Player, CostTable)
+    for Item, Amount in CostTable do
+        local PlayersAmountOfItem
+        if Item == "Plants" or Item == "Juice" or Item == "Seeds" then
+            -- in leaderstats
+            PlayersAmountOfItem = Player.leaderstats:FindFirstChild(Item).Value
+        else
+            -- in stats
+            PlayersAmountOfItem = Player.Stats:FindFirstChild(Item).Value
+        end
+        if PlayersAmountOfItem < Amount then return false end
+    end
+    return true
+end
+
+
 return Info

@@ -1,8 +1,9 @@
 -- get info module
 local ServerScriptService = game:GetService("ServerScriptService")
+local Functions = require(script.Parent.Functions)
 local Modules = ServerScriptService.Server.Modules
 local Info = require(Modules.Info)
-
+local RebirthFunctions = require(Modules.Rebirth)
 
 -- add upgrade to let user spend rebirths to buy 5 min 2x multiplier for everything
 
@@ -29,28 +30,10 @@ function MultiplierBoostFunctions.StartBuyPromptListener(Plot)
         if Info.MultiplierBoostActive(Player) then return end
         -- check player can afford and take items from them
         -- check
-        for Item, Amount in Info.MultiplierBoostCost do
-            local PlayersAmountOfItem
-            if Item == "Plants" or Item == "Juice" or Item == "Seeds" then
-                -- in leaderstats
-                PlayersAmountOfItem = Player.leaderstats:FindFirstChild(Item).Value
-            else
-                -- in stats
-                PlayersAmountOfItem = Player.Stats:FindFirstChild(Item).Value
-            end
-            if PlayersAmountOfItem < Amount then return end
-        end
+        if not Info.CanAfford(Player, Info.MultiplierBoostCost) then return end
         -- take
-        for Item, Amount in Info.MultiplierBoostCost do
-            if Item == "Plants" or Item == "Juice" or Item == "Seeds" then
-                -- in leaderstats
-                Player.leaderstats:FindFirstChild(Item).Value -= Amount
-            else
-                -- in stats
-                Player.Stats:FindFirstChild(Item).Value -= Amount
-            end
-        end
-
+        Functions.TakeFromPlayer(Player, Info.MultiplierBoostCost)
+        RebirthFunctions.UpdateRebirthScreen(Plot)
         -- dont let player buy twice at once
         MultiplierBoostFunctions.DeactivateBuyBoostPrompt(Plot)
         -- update players multiplier active value in stats
