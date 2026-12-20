@@ -103,17 +103,35 @@ I dont think I will continue this game because I'm feeling pretty burnt out but 
 - Experiment with some more screen gui
 
 ## Screenshots
-TODO: UPDATE SCREENSHOTS
-The start of the obby
-![The start of the obby](readme_images/obby_start.png)
-Me doing the obby
-![Me doing the obby](readme_images/obby_middle.png)
-A grown sunflower ready to be harvested
-![A grown sunflower ready to be harvested](readme_images/sunflower.png)
-The servers view of 2 players joined
-![The servers view of 2 players joined](readme_images/Server2Players.png)
-Player filling up juicer
+### The plot
+![The plot](readme_images\Plot.png)
+
+
+### Me doing the obby
+![Me doing the obby](readme_images\obby_middle.png)
+
+
+### Player filling up juicer
 ![Player filling up juicer](readme_images/PlayerFillingJuicer.png)
+
+
+### Player launching rocket
+![Rocket Launching](readme_images/RocketLaunching.png)
+
+
+### View of all the stages from the start
+![Stages](readme_images/Stages.png)
+
+
+### The upgrade hut
+![Upgrade hut](readme_images/UpgradeHut.png)
+
+
+### Servers point of view of 2 players playing(right has more progress than left)
+![Server POV of 2 player](readme_images/ServerPOV2Player.png)
+
+
+
 
 ## For reviewers
 I put in some features for testing and decided to keep them in to make it easier to review. The green part gives +10 plants when touched which will let you make a juice. The brown part gives +1 seed when touched. The yellow part will give juice. The parts give at fast speeds though so you will probably end up with alot of both but that doesnt matter.
