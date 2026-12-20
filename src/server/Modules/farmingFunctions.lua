@@ -120,7 +120,7 @@ function FarmingFunctions.startHarvestPrompt(Plot)
             DatastoreFunctions.givePlantCount(Player)
             plantCount = leaderstats:FindFirstChild("Plants")
         end
-        plantCount.Value += math.round(1 * Info.GetPlantMultiplier(Player))
+        plantCount.Value += math.round(1 * Info.GetPlantMultiplier(Player)) * Info.MultiplierBoostMultiplier(Player)
         -- reset the plant
         local PlotPlantFolder = Plot:FindFirstChild("Plant")
         if not PlotPlantFolder then return end

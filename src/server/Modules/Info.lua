@@ -75,6 +75,12 @@ function Info.GetPlayersUnlockedStage(Plot)
         return
     end
     local UnlockedStageCounter = Stats:FindFirstChild("UnlockedStage")
+    -- cant be 0
+    if UnlockedStageCounter then
+        if UnlockedStageCounter.Value == 0 then
+            UnlockedStageCounter.Value = 1
+        end
+    end
     return UnlockedStageCounter and UnlockedStageCounter.Value or 1
 end
 

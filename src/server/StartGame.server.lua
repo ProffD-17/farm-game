@@ -50,9 +50,6 @@ startGame()
 
 
 local function StartPlot(Player)
-	-- reset all my progress for demo vid
-	Functions.ResetAllProgress(Player)
-
 	-- LOAD PLOT
 	-- give player a plot when they join
 	local Plot = PlotManagementFunctions.givePlot(Player)
