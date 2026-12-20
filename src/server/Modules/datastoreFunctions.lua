@@ -302,6 +302,7 @@ local function GiveHiddenStats(Player, PlayerInfo)
     DatastoreFunctions.GiveRebirthCounter(Player, PlayerInfo)
     DatastoreFunctions.GivePlantMultiplierCounter(Player)
     DatastoreFunctions.GiveMultiplierBoostActiveValue(Player)
+    DatastoreFunctions.GiveMultiplierBoostTimeLeftValue(Player)
 end
 
 
@@ -450,6 +451,14 @@ function DatastoreFunctions.GiveMultiplierBoostActiveValue(Player)
     MultiplierBoostActiveValue.Value = false
 end
 
+
+-- give value that tracks time left of multiplier boost
+function DatastoreFunctions.GiveMultiplierBoostTimeLeftValue(Player)
+    local Stats = Player.Stats
+    local MultiplayerBoostTimeLeftValue = Instance.new("IntValue", Stats)
+    MultiplayerBoostTimeLeftValue.Name = "MultiplierBoostTimeLeft"
+    MultiplayerBoostTimeLeftValue.Value = 0
+end
 
 
 -- give a player leaderstats with all thier saved data
