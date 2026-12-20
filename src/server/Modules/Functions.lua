@@ -130,4 +130,17 @@ function Functions.TakeFromPlayer(Player, CostTable)
 end
 
 
+-- reset all of a players progress
+function Functions.ResetAllProgress(Player)
+	local leaderstats = Player.leaderstats
+	for _, Counter in leaderstats:GetChildren() do
+		Counter.Value = 0
+	end
+	local Stats = Player.Stats
+	for _, Counter in Stats:GetChildren() do
+		Counter.Value = 0
+	end
+end
+
+
 return Functions
