@@ -21,16 +21,36 @@ function MultiplierBoostFunctions.StartBuyPromptListener(Plot)
             BoostCost ..= ", "
         end
         BoostCost ..= Amount .. " " .. Item
-        -- handle plurals
-        if Amount > 1 then
-            BoostCost ..= "s"
-        end
     end
     -- set object text as cost
     BuyPrompt.ObjectText = BoostCost
     BuyPrompt.Triggered:Connect(function(Player)
         -- check if player has multiplier boost active in stats
         if Info.MultiplierBoostActive(Player) then return end
+        -- check player can afford and take items from them
+        -- check
+        for Item, Amount in Info.MultiplierBoostCost do
+            local PlayersAmountOfItem
+            if Item == "Plants" or Item == "Juice" or Item == "Seeds" then
+                -- in leaderstats
+                PlayersAmountOfItem = Player.leaderstats:FindFirstChild(Item).Value
+            else
+                -- in stats
+                PlayersAmountOfItem = Player.Stats:FindFirstChild(Item).Value
+            end
+            if PlayersAmountOfItem < Amount then return end
+        end
+        -- take
+        for Item, Amount in Info.MultiplierBoostCost do
+            if Item == "Plants" or Item == "Juice" or Item == "Seeds" then
+                -- in leaderstats
+                Player.leaderstats:FindFirstChild(Item).Value -= Amount
+            else
+                -- in stats
+                Player.Stats:FindFirstChild(Item).Value -= Amount
+            end
+        end
+
         -- dont let player buy twice at once
         MultiplierBoostFunctions.DeactivateBuyBoostPrompt(Plot)
         -- update players multiplier active value in stats

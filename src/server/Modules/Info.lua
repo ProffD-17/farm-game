@@ -412,8 +412,8 @@ function Info.GetBuyMultiplierBoostPrompt(Plot)
 end
 
 
--- the cost of the multiplier boost upgrade as a table(items should be put without plural)
-Info.MultiplierBoostCost = {Rebirth = 3}
+-- the cost of the multiplier boost upgrade as a table(items should be put as they are in leaderstats/stats)
+Info.MultiplierBoostCost = {Rebirths = 3}
 
 
 -- how long the boost lasts for in seconds
